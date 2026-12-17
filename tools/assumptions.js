@@ -65,6 +65,7 @@ const SRC = {
   fextra: ['choice', { de: 'Null, wenn die Kurse den Erfolg der KI-Firmen beim Kauf schon enthalten.', en: 'Zero if share prices already contain the success of the AI companies at the time of purchase.' }],
   fpay: ['choice', FREE],
   fspeed: ['choice', NONE],
+  fbrake: ['choice', { de: 'Ausgangswert 0: das Ausland bremst nicht. Die Bremsen des Auslands werden aus den österreichischen abgeleitet, nicht aus einem eigenen Arbeitsmarkt.', en: 'Starting value 0: other countries do not brake. Their brakes are derived from the Austrian ones, not from a labour market of their own.' }],
   eadv: ['choice', { de: 'Überschlag: 30 % Anteil der Denkarbeit an den Kosten mal 70 % Ersparnis.', en: 'Rough calculation: cognitive work is 30% of costs, times a 70% saving.' }],
   elast: ['choice', { de: 'Übliche Schätzungen liegen etwa zwischen 1 und 2.', en: 'Usual estimates lie roughly between 1 and 2.' }],
   eshare: ['memory', { de: 'Inländische Wertschöpfung in den Exporten.', en: 'Domestic value added in exports.' }],

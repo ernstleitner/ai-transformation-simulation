@@ -126,6 +126,7 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
 |---|---|---|---|---|
 | Verzögerung im Ausland im Vergleich zu Österreich | `fspeed` | 70 % | Setzung | Keine empirische Grundlage. |
+| Bremsen wirken auch im Ausland | `fbrake` | 0 % | Setzung | Ausgangswert 0: das Ausland bremst nicht. Die Bremsen des Auslands werden aus den österreichischen abgeleitet, nicht aus einem eigenen Arbeitsmarkt. |
 | Kostenvorteil bei voller Umstellung | `eadv` | 20 % | Setzung | Überschlag: 30 % Anteil der Denkarbeit an den Kosten mal 70 % Ersparnis. |
 | Preisempfindlichkeit der Exporte | `elast` | 1,5 | Setzung | Übliche Schätzungen liegen etwa zwischen 1 und 2. |
 | Anteil des BIP, der an Exporten hängt | `eshare` | 37 % | Aus dem Gedächtnis, nicht geprüft | Inländische Wertschöpfung in den Exporten. |

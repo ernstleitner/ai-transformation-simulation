@@ -126,6 +126,7 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Control | Id | Starting value | Status | Rationale |
 |---|---|---|---|---|
 | Delay abroad compared with Austria | `fspeed` | 70% | Judgement call | No empirical basis. |
+| Brakes also apply abroad | `fbrake` | 0% | Judgement call | Starting value 0: other countries do not brake. Their brakes are derived from the Austrian ones, not from a labour market of their own. |
 | Cost advantage at full conversion | `eadv` | 20% | Judgement call | Rough calculation: cognitive work is 30% of costs, times a 70% saving. |
 | Price sensitivity of exports | `elast` | 1.5 | Judgement call | Usual estimates lie roughly between 1 and 2. |
 | Share of GDP that depends on exports | `eshare` | 37% | From memory, not verified | Domestic value added in exports. |

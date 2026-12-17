@@ -160,6 +160,23 @@ test('switches: turning a mechanism off collapses it, hides its chart and change
   await close();
 });
 
+test('exports: a lead over the export markets is shown as a gain', opts, async () => {
+  const { page, errors, close } = await open('en');
+  assert.ok((await tiles(page))[8].startsWith(I18N.en.tiles.exp + ' |'));
+  assert.match(await page.locator('#c7 svg').textContent(), /−\d/, 'a loss is drawn below zero');
+  await setRange(page, 'fspeed', 200);
+  await setRange(page, 'fbrake', 100);
+  const t = (await tiles(page))[8];
+  assert.ok(t.startsWith(I18N.en.tiles.expGain + ' | +'), t);
+  const axis = await page.locator('#c7 svg').textContent();
+  assert.match(axis, /\+\d/);
+  assert.match(await page.locator('#tbl tr:last-child td:nth-child(11)').textContent(), /^\+/);
+  await page.hover('#c7');
+  assert.ok((await page.locator('#c7 .tip').innerText()).includes('Lead of the private sector'));
+  assert.deepEqual(errors, []);
+  await close();
+});
+
 test('groups: open and close with the header button', opts, async () => {
   const { page, close } = await open('en');
   assert.equal(await page.getAttribute('#grp0', 'aria-expanded'), 'true');

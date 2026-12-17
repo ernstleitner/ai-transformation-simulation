@@ -34,9 +34,10 @@ function simulate(p){
     Ui.forEach((u,i)=>out.Us[i].push(u));
     out.om.push(om);out.Hs.push(Hs/Y);out.Yl.push(1-Y/Yp);out.S.push(S/Y);out.P.push(pay/Y);out.ret.push(ret);out.Fr.push(Fr);out.Cr.push(Cr);out.Ur.push(UrT);Ur.forEach((u,i)=>out.Urs[i].push(u));out.V.push(Math.max(0,-Ar));out.Uf.push(Uf[0]);out.X.push(X);out.A.push(A);out.G.push(G);out.T.push(T/Y);out.B.push(B/Y);out.D.push(D/Y);out.R.push(R/Y);out.L.push(L/Y);out.E.push(E/Y);out.Z.push(Z/Y);out.Y.push(Y);out.Yt.push(Yt);out.qe.push(qe);out.brake.push(br);D+=(B+contrib)*dt;S+=(ret*S-pay+contrib)*dt;
     Ui=Ui.map((u,i)=>u+d[i]*sC); dU*=sC;
-    const df=Uf.map((u,i)=>Math.max(0,F-u)/((tau[i]+p.law)*p.fspeed)*mF*dt),Ufs=w[0]*Uf[0]+w[1]*Uf[1]+w[2]*Uf[2],dfs=w[0]*df[0]+w[1]*df[1]+w[2]*df[2];
+    const fb=1-p.fbrake*(1-mD*mP); // share of the domestic brakes that also applies abroad
+    const df=Uf.map((u,i)=>Math.max(0,F-u)/((tau[i]+p.law)*p.fspeed)*mF*fb*dt),Ufs=w[0]*Uf[0]+w[1]*Uf[1]+w[2]*Uf[2],dfs=w[0]*df[0]+w[1]*df[1]+w[2]*df[2];
     const sf=dfs>0&&Ufs+dfs>C?Math.max(0,C-Ufs)/dfs:1;
-    const dr=Ur.map((u,i)=>Math.max(0,Fr-u)/(p.tr*(i+1)+p.law)*mD*mP*om*dt),drf=Urf.map((u,i)=>Math.max(0,Fr-u)/((p.tr*(i+1)+p.law)*p.fspeed)*dt);
+    const dr=Ur.map((u,i)=>Math.max(0,Fr-u)/(p.tr*(i+1)+p.law)*mD*mP*om*dt),drf=Urf.map((u,i)=>Math.max(0,Fr-u)/((p.tr*(i+1)+p.law)*p.fspeed)*fb*dt);
     let dUr=sum3(wr,dr);const sr=dUr>0&&UrT+dUr>Cr?Math.max(0,Cr-UrT)/dUr:1,drfs=sum3(wr,drf),UrfT=sum3(wr,Urf),srf=drfs>0&&UrfT+drfs>Cr?Math.max(0,Cr-UrfT)/drfs:1;
     Ur=Ur.map((u,i)=>u+dr[i]*sr);Urf=Urf.map((u,i)=>u+drf[i]*srf);dUr*=sr;
     const xT=Math.max(-.5,Math.min(.9,p.elast*(p.eadv*(Uf[0]-Ui[0])+p.eadvR*(Urf[0]-Ur[0])))),dX=(xT-X)/3*dt;

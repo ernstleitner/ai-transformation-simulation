@@ -9,6 +9,7 @@ function pickLang(){
 }
 const nf=d=>new Intl.NumberFormat(T.locale,{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(x,d=0)=>nf(d).format(x*100)+T.pctSign;
+const spct=(x,d=0)=>{const r=Math.abs(x*100)<.5*Math.pow(10,-d)?0:x;return (r>0?'+':r<0?'−':'')+pct(Math.abs(r),d);};// signed, for gains and losses
 const $=id=>document.getElementById(id);
 function el(tag,attrs,text){const e=document.createElement(tag);for(const k in attrs||{})e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
 function sv(tag,attrs,style){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs||{})e.setAttribute(k,attrs[k]);for(const k in style||{})e.style[k]=style[k];return e;}
@@ -91,11 +92,11 @@ const YEARS=[];for(let y=2027;y<=2050;y++)YEARS.push(y);
 function chart(host,cfg){
   const W=Math.max(300,host.clientWidth),H=260,m={l:44,r:52,t:12,b:26};
   const pw=W-m.l-m.r,ph=H-m.t-m.b,n=cfg.t.length;
-  const x=i=>m.l+pw*i/(n-1),y=v=>m.t+ph*(1-Math.min(v,cfg.ymax)/cfg.ymax);
+  const y0=cfg.ymin||0,x=i=>m.l+pw*i/(n-1),y=v=>m.t+ph*(1-(Math.max(y0,Math.min(v,cfg.ymax))-y0)/(cfg.ymax-y0));
   host.querySelector('svg')?.remove();
   const svg=sv('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H,'aria-hidden':'true'});
-  for(let k=0;k<=4;k++){const v=cfg.ymax*k/4,yy=y(v);
-    svg.append(sv('line',{x1:m.l,x2:m.l+pw,y1:yy,y2:yy,'stroke-width':1},{stroke:k?'var(--grid)':'var(--axis)'}));
+  const nt=cfg.nticks||4;for(let k=0;k<=nt;k++){const v=y0+(cfg.ymax-y0)*k/nt,yy=y(v);
+    svg.append(sv('line',{x1:m.l,x2:m.l+pw,y1:yy,y2:yy,'stroke-width':1},{stroke:Math.abs(v)>1e-9?'var(--grid)':'var(--axis)'}));
     const t=sv('text',{x:m.l-8,y:yy+4,'text-anchor':'end'},{fill:'var(--ink2)'});t.textContent=cfg.tick?cfg.tick(v):nf((cfg.ymax*25)%1>1e-9?1:0).format(v*100)+T.pctSign;svg.append(t);}
   for(const yr of [2027,2030,2035,2040,2045,2050]){const i=(yr-2027)*10;
     const t=sv('text',{x:x(i),y:H-6,'text-anchor':yr===2027?'start':'middle'},{fill:'var(--ink2)'});t.textContent=yr;svg.append(t);}
@@ -143,7 +144,7 @@ function update(){
   const Fe=o.F[n-1];const when=f=>{const i=o.U.findIndex(u=>u>=f*Fe-1e-9);return i<0?null:i;};
   const i50=when(.5),i90=when(.9);
   const yr=i=>i==null?T.after2050:String(Math.floor(o.t[i]+1e-9));
-  const xm=Math.max(...o.X),ix=o.X.indexOf(xm),gp=o.Uf.map((u,i)=>u-o.Us[0][i]);const am=Math.max(...o.A),ia=o.A.indexOf(am),bm=Math.max(...o.B),qm=Math.min(...o.qe),gmx=Math.max(...o.G);
+  const xm=Math.max(...o.X),ix=o.X.indexOf(xm),xn=Math.min(...o.X),in_=o.X.indexOf(xn),gain=-xn>xm,gp=o.Uf.map((u,i)=>u-o.Us[0][i]);const am=Math.max(...o.A),ia=o.A.indexOf(am),bm=Math.max(...o.B),qm=Math.min(...o.qe),gmx=Math.max(...o.G);
   const lim=i90==null?n:Math.max(i90,1),cnt={};
   for(let i=0;i<lim;i++)cnt[o.brake[i]]=(cnt[o.brake[i]]||0)+1;
   const top=Object.entries(cnt).filter(e=>e[0]!=='none').sort((a,b)=>b[1]-a[1])[0]||['none',0];
@@ -156,14 +157,15 @@ function update(){
     ON.fund?tile(L.fund,L.ofGdp(pct(o.S[n-1])),L.fundSub(pct(o.P[n-1],1))):tile(L.fund,T.off,L.fundOff),
     tile(L.debt,L.ofGdp(pct(o.D[n-1])),ON.fund?L.debtSubFund:L.debtSub),
     tile(L.repl,pct(qm),qm<p.q-1e-6?L.replCut(pct(p.q)):ON.limit?L.replOk:L.replOff),
-    !ON.exp?tile(L.exp,T.off,L.expOff):tile(L.exp,pct(Math.max(0,xm),1),L.expSub(Math.floor(o.t[ix]),pct(Math.max(0,xm)*p.eshare,1))),
+    !ON.exp?tile(L.exp,T.off,L.expOff):gain?tile(L.expGain,spct(-xn,1),L.expSub(Math.floor(o.t[in_]),pct(-xn*p.eshare,1))):tile(L.exp,pct(Math.max(0,xm),1),L.expSub(Math.floor(o.t[ix]),pct(Math.max(0,xm)*p.eshare,1))),
     !ON.cons?tile(L.gap,T.off,L.gapOff):tile(L.gap,L.ofGdp(pct(gmx,1)),L.gapSub(Math.floor(o.t[o.G.indexOf(gmx)]),pct(Math.max(...o.Yl),1))),
     !ON.wage?tile(L.wage,T.off,L.wageOff):tile(L.wage,'−'+pct(1-o.om[n-1],1),L.wageSub(pct(p.prem/(1+p.prem),1))),
     tile(L.gdp,L.gdpVal(pct(o.Y[n-1]-1)),L.gdpSub(pct(o.Yt[n-1]-1))));
   const s1=[{name:S.F,color:'var(--s2)',v:o.F},{name:S.C,color:'var(--s3)',v:o.C},{name:S.U,color:'var(--s1)',v:o.U,area:true,end:true}];
   const s2=[{name:S.priv,color:'var(--s5)',v:o.Us[0]},{name:S.reg,color:'var(--s6)',v:o.Us[1]},{name:S.pub,color:'var(--s7)',v:o.Us[2]},{name:S.abroad,color:'var(--ink2)',v:o.Uf,dash:true}];
   const sR=[{name:S.Fr,color:'var(--s2)',v:o.Fr},{name:S.Cr,color:'var(--s3)',v:o.Cr},{name:S.U,color:'var(--s1)',v:o.Ur,area:true,end:true}];
-  const s7=[{name:S.X,color:'var(--s3)',v:o.X.map(x=>Math.max(0,x)),area:true,end:true}];
+  const xc=o.X.map(x=>-x),s7=[{name:S.X,color:'var(--s3)',v:xc,area:true,end:true}];
+  const xs=[.02,.04,.05,.1,.2,.25].find(s=>(Math.max(.04,xm)+Math.max(0,-xn))*1.1/s<=5),x7lo=-Math.max(1,Math.ceil(xm*1.1/xs))*xs,x7hi=Math.max(xn<-1e-4?1:0,Math.ceil(-xn*1.1/xs))*xs;
   const s3=[{name:S.A,color:'var(--s4)',v:o.A,area:true,end:true}];
   const ref=ON.pol?{name:S.polRef,value:p.theta}:undefined;
   const s4=[{name:S.B,color:'var(--s8)',v:o.B,area:true,end:true}],ref4=ON.limit?{name:S.limRef,value:p.defmax}:undefined;
@@ -180,7 +182,7 @@ function update(){
   chart($('c2'),{t:o.t,series:s2,ymax:1});
   chart($('c3'),{t:o.t,series:s3,ymax:y3,ref,note:i=>[N.gap(pct(o.G[i],1)),N.vac(pct(o.V[i],1))]});
   legend('lgR',sR);chart($('cR'),{t:o.t,series:sR,ymax:1,note:i=>[N.fab(pct(o.Urs[0][i])),N.build(pct(o.Urs[1][i])),N.care(pct(o.Urs[2][i]))]});
-  chart($('c7'),{t:o.t,series:s7,ymax:Math.max(.08,Math.ceil(xm*1.15*25)/25),note:i=>[N.lag(nf(0).format(gp[i]*100)),N.loss(pct(Math.max(0,o.X[i])*p.eshare,1))]});
+  chart($('c7'),{t:o.t,series:s7,ymin:x7lo,ymax:x7hi,nticks:Math.round((x7hi-x7lo)/xs),fmt:v=>spct(v,1),tick:v=>spct(v),note:i=>[gp[i]<-.005?N.lead(nf(0).format(-gp[i]*100)):N.lag(nf(0).format(Math.max(0,gp[i])*100)),N.loss(spct(-o.X[i]*p.eshare,1))]});
   const s9=[{name:S.G,color:'var(--s5)',v:o.G,area:true,end:true}];
   chart($('c9'),{t:o.t,series:s9,ymax:Math.max(.04,Math.ceil(gmx*1.15*50)/50),note:i=>[N.inc(pct(o.Hs[i],1)),N.gdpLoss(pct(o.Yl[i],1)),N.wages(pct(1-o.om[i],1))]});
   chart($('c4'),{t:o.t,series:s4,ymax:y4,ref:ref4,note:i=>[N.repl(pct(o.T[i],1)),N.levies(pct(o.L[i],1)),N.rev(pct(o.R[i],1)),N.revFund(pct(o.P[i],1)),N.int(pct(o.Z[i],1)),N.cuts(pct(o.E[i],1))]});
@@ -188,7 +190,7 @@ function update(){
   const tb=$('tbl');tb.replaceChildren();
   const hr=el('tr');T.cols.forEach(h=>hr.append(el('th',{scope:'col'},h)));tb.append(hr);
   YEARS.forEach((y,k)=>{const i=k*10,tr=el('tr');
-    [String(y),pct(o.F[i]),pct(o.C[i]),pct(o.U[i]),pct(o.Us[0][i]),pct(o.Us[1][i]),pct(o.Us[2][i]),pct(o.Uf[i]),pct(o.Fr[i]),pct(o.Ur[i]),pct(Math.max(0,o.X[i]),1),pct(o.A[i],1),pct(o.G[i],1),pct(1-o.om[i],1),pct(o.qe[i]),pct(o.B[i],1),pct(o.Z[i],1),pct(o.D[i]),pct(o.S[i]),pct(o.P[i],1),nf(0).format(o.Y[i]*100),T.brakes[o.brake[i]]].forEach(c=>tr.append(el('td',null,c)));tb.append(tr);});
+    [String(y),pct(o.F[i]),pct(o.C[i]),pct(o.U[i]),pct(o.Us[0][i]),pct(o.Us[1][i]),pct(o.Us[2][i]),pct(o.Uf[i]),pct(o.Fr[i]),pct(o.Ur[i]),spct(-o.X[i],1),pct(o.A[i],1),pct(o.G[i],1),pct(1-o.om[i],1),pct(o.qe[i]),pct(o.B[i],1),pct(o.Z[i],1),pct(o.D[i]),pct(o.S[i]),pct(o.P[i],1),nf(0).format(o.Y[i]*100),T.brakes[o.brake[i]]].forEach(c=>tr.append(el('td',null,c)));tb.append(tr);});
 }
 buildControls();
 for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>{setLang(b.dataset.lang);try{history.replaceState(null,'','#'+b.dataset.lang);}catch(e){}});

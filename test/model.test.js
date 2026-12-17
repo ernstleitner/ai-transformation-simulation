@@ -293,6 +293,25 @@ test('exports: no loss when other countries are not ahead, larger loss when they
   assert.ok(all(fast.X, (v) => v >= -0.5 - EPS && v <= 0.9 + EPS), 'loss is bounded');
 });
 
+test('exports: Austria gains exports, GDP and jobs when it converts faster than its markets', () => {
+  const lead = run({ fspeed: 2, fbrake: 1 }), even = run({ elast: 0, fspeed: 2, fbrake: 1 });
+  assert.ok(Math.min(...lead.X) < -0.05, 'exports grow');
+  assert.ok(max(lead.X) < 1e-9, 'no loss at any time');
+  assert.ok(all(lead.X, (v) => v >= -0.5 - EPS), 'the gain is capped at 50%');
+  assert.ok(last(lead.Y) > last(even.Y), 'higher GDP than without export competition');
+  assert.ok(max(lead.A) < max(even.A), 'lower unemployment than without export competition');
+  assert.ok(lead.Uf[at(null, 2040)] < lead.Us[0][at(null, 2040)], 'the private sector abroad is behind');
+  assert.ok(Math.min(...run({ fspeed: 3, fbrake: 1 }).X) < Math.min(...lead.X), 'a larger lead gains more');
+});
+
+test('exports: brakes abroad slow other countries, and 0 leaves them unbraked', () => {
+  const none = run({ fbrake: 0 }), full = run({ fbrake: 1 });
+  assert.ok(full.Uf[at(null, 2040)] < none.Uf[at(null, 2040)]);
+  assert.ok(max(full.X) < max(none.X));
+  const noBrakes = { pol: 0, phi: 0 };
+  assert.deepEqual(run({ ...noBrakes, fbrake: 1 }).Uf, run({ ...noBrakes, fbrake: 0 }).Uf, 'nothing to pass on when Austria does not brake');
+});
+
 test('exports: losses lower GDP and raise unemployment', () => {
   const off = run({ elast: 0 }), on = run({ elast: 3 });
   assert.ok(max(on.X) > 0.05);
