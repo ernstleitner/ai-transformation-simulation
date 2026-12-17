@@ -86,6 +86,13 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Largest additional budget gap | `defmax` | 1% | Judgement call | The deficit was recently above the 3% limit, and an EU excessive deficit procedure is under way. |
 | Wage replacement does not fall below | `qmin` | 40% | Judgement call | A political floor, roughly of the order of a minimum income scheme. Not researched. |
 
+## Pensions
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Pension spending today | `psh` | 15% | Calculated from search results | Pension spending of 15.2% of GDP according to a media report (ORF). Unclear whether civil servants’ pensions are included. |
+| Pensions do not fall below | `pmin` | 65% | Calculated from search results | Minimum pension top-up level 2026 (1,308 euros) relative to the average old-age pension (about 2,000 euros, December 2024, Statistics Austria). A rough approximation: the distribution of pensions is not taken into account. |
+
 ## Economic growth and interest
 
 | Control | Id | Starting value | Status | Rationale |
@@ -147,4 +154,5 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Delay of the wage adjustment | 4 years | Judgement call | Existing contracts continue. |
 | Jobs lost per percent of GDP lost | 0.5% | Judgement call | Based on Okun’s law. |
 | Floor of the demand brake | 0.2 | Judgement call | Prevents the changeover from stopping completely. |
+| Growth of pensions | in real terms with trend GDP | Judgement call | Ageing would raise spending and is not included. |
 | Unfilled jobs at most | 10% of the workforce | Judgement call | Technical floor. |

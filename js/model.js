@@ -8,7 +8,7 @@ function simulate(p){
   const w=[0.40,0.35,0.25],tau=[p.tauP,p.tauR,p.tauO];
   const cog=0.55,wage=0.58;
   let Ui=[p.U0,p.U0,p.U0],A=0,Ar=-p.vac,Fr=p.R0,Ur=[0,0,0],Urf=[0,0,0];let Cs=0,pr=p.prem,om=1,Ac=0;const phys=1-cog,wr=[.35,.35,.30],sum3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-  let D=0,X=0,Uf=[p.U0,p.U0,p.U0];let S=0,WfP=null;const out={om:[],Hs:[],Yl:[],S:[],P:[],ret:[],Fr:[],Cr:[],Ur:[],Urs:[[],[],[]],V:[],Uf:[],X:[],t:[],F:[],C:[],U:[],Us:[[],[],[]],A:[],G:[],T:[],B:[],D:[],R:[],L:[],E:[],Z:[],Y:[],Yt:[],qe:[],brake:[]};
+  let D=0,X=0,Uf=[p.U0,p.U0,p.U0];let S=0,WfP=null;const out={Pc:[],pen:[],om:[],Hs:[],Yl:[],S:[],P:[],ret:[],Fr:[],Cr:[],Ur:[],Urs:[[],[],[]],V:[],Uf:[],X:[],t:[],F:[],C:[],U:[],Us:[[],[],[]],A:[],G:[],T:[],B:[],D:[],R:[],L:[],E:[],Z:[],Y:[],Yt:[],qe:[],brake:[]};
   const Fat=t=>{const k=[[2027,p.F0],[2028,p.F1],[2029,p.Fm],[2030,p.F2]];
     if(t>=2030)return p.half>0?1-(1-p.F2)*Math.pow(.5,(t-2030)/p.half):p.F2;
     const i=Math.min(2,Math.floor(t-2027+1e-9));const a=k[i],b=k[i+1];
@@ -20,8 +20,8 @@ function simulate(p){
     const Wf=cog*sum3(w,Uf)+phys*sum3(wr,Urf),ga=WfP==null?0:(Wf-WfP)/dt,ret=p.fbase+p.fextra*ga;WfP=Wf;
     const paying=t-t0>=p.fyears-1e-9,pay=paying?p.fpay*S:0,contrib=paying?0:p.fin*Yp;
     const W=wage*A*Yt,W2=wage*(1-A)*(1-om)*Yt,R=(W+W2+dY)*(1-p.pass)*p.dom*p.tax+pay,L=p.abg*(W+W2),Tw=p.q*W*(1-p.abg),cap=p.defmax*Yp;
-    const T=Math.min(Tw,Math.max(p.qmin/p.q*Tw||0,cap+R-L-Z)),E=Math.max(0,T+L+Z-R-cap),B=T+L+Z-R-E;
-    const Hs=(W+W2)*(1-p.abg)-T,Gabs=Math.max(0,Cs+E-p.resp*p.pass*(W+W2+dY)),Y=Math.max(.3*Yp,Yp-p.mult*Gabs),G=Gabs/Y,qe=Tw>1e-9?p.q*T/Tw:p.q;
+    const T=Math.min(Tw,Math.max(p.qmin/p.q*Tw||0,cap+R-L-Z)),need=Math.max(0,T+L+Z-R-cap),Pn=p.psh*Yt,Pc=Math.min(need,(1-p.pmin)*Pn),E=need-Pc,B=T+L+Z-R-Pc-E; // cuts: wage replacement first, then pensions, then other spending
+    const Hs=(W+W2)*(1-p.abg)-T+Pc,Gabs=Math.max(0,Cs+E-p.resp*p.pass*(W+W2+dY)),Y=Math.max(.3*Yp,Yp-p.mult*Gabs),G=Gabs/Y,qe=Tw>1e-9?p.q*T/Tw:p.q;
     const mF=1-p.sigma*(1-F), mD=Math.max(0.2,1-p.phi*G), mP=1/(1+p.pol*Math.max(0,1-p.eshare*Math.max(0,X)/p.egive)*Math.max(0,A-p.theta)/p.theta);
     const d=Ui.map((u,i)=>Math.max(0,F-u)/(tau[i]+p.law)*mF*mD*mP*om*dt);
     let dU=w[0]*d[0]+w[1]*d[1]+w[2]*d[2];
@@ -32,7 +32,7 @@ function simulate(p){
     if(dU<1e-6&&F-U<0.02) br='none';
     out.t.push(t);out.F.push(F);out.C.push(C);out.U.push(U);
     Ui.forEach((u,i)=>out.Us[i].push(u));
-    out.om.push(om);out.Hs.push(Hs/Y);out.Yl.push(1-Y/Yp);out.S.push(S/Y);out.P.push(pay/Y);out.ret.push(ret);out.Fr.push(Fr);out.Cr.push(Cr);out.Ur.push(UrT);Ur.forEach((u,i)=>out.Urs[i].push(u));out.V.push(Math.max(0,-Ar));out.Uf.push(Uf[0]);out.X.push(X);out.A.push(A);out.G.push(G);out.T.push(T/Y);out.B.push(B/Y);out.D.push(D/Y);out.R.push(R/Y);out.L.push(L/Y);out.E.push(E/Y);out.Z.push(Z/Y);out.Y.push(Y);out.Yt.push(Yt);out.qe.push(qe);out.brake.push(br);D+=(B+contrib)*dt;S+=(ret*S-pay+contrib)*dt;
+    out.om.push(om);out.Hs.push(Hs/Y);out.Yl.push(1-Y/Yp);out.S.push(S/Y);out.P.push(pay/Y);out.ret.push(ret);out.Fr.push(Fr);out.Cr.push(Cr);out.Ur.push(UrT);Ur.forEach((u,i)=>out.Urs[i].push(u));out.V.push(Math.max(0,-Ar));out.Uf.push(Uf[0]);out.X.push(X);out.A.push(A);out.G.push(G);out.T.push(T/Y);out.B.push(B/Y);out.D.push(D/Y);out.R.push(R/Y);out.L.push(L/Y);out.E.push(E/Y);out.Pc.push(Pc/Y);out.pen.push(Pn>0?1-Pc/Pn:1);out.Z.push(Z/Y);out.Y.push(Y);out.Yt.push(Yt);out.qe.push(qe);out.brake.push(br);D+=(B+contrib)*dt;S+=(ret*S-pay+contrib)*dt;
     Ui=Ui.map((u,i)=>u+d[i]*sC); dU*=sC;
     const fb=1-p.fbrake*(1-mD*mP); // share of the domestic brakes that also applies abroad
     const df=Uf.map((u,i)=>Math.max(0,F-u)/((tau[i]+p.law)*p.fspeed)*mF*fb*dt),Ufs=w[0]*Uf[0]+w[1]*Uf[1]+w[2]*Uf[2],dfs=w[0]*df[0]+w[1]*df[1]+w[2]*df[2];

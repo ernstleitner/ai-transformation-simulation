@@ -49,6 +49,8 @@ const SRC = {
   tax: ['choice', { de: 'Zwischen Körperschaftsteuer (23 %) und Gesamtbelastung ausgeschütteter Gewinne (rund 44 %).', en: 'Between corporate income tax (23%) and the total burden on distributed profits (about 44%).' }],
   defmax: ['choice', { de: 'Das Defizit lag zuletzt über der 3-%-Grenze, ein EU-Defizitverfahren läuft.', en: 'The deficit was recently above the 3% limit, and an EU excessive deficit procedure is under way.' }],
   qmin: ['choice', { de: 'Politische Untergrenze, etwa in der Größenordnung einer Mindestsicherung. Nicht recherchiert.', en: 'A political floor, roughly of the order of a minimum income scheme. Not researched.' }],
+  psh: ['search', { de: 'Pensionsausgaben von 15,2 % des BIP laut Medienbericht (ORF). Unklar, ob Beamtenpensionen enthalten sind.', en: 'Pension spending of 15.2% of GDP according to a media report (ORF). Unclear whether civil servants’ pensions are included.' }],
+  pmin: ['search', { de: 'Ausgleichszulagenrichtsatz 2026 (1.308 Euro) im Verhältnis zur durchschnittlichen Alterspension (rund 2.000 Euro, Dezember 2024, Statistik Austria). Grobe Näherung: Die Verteilung der Pensionen ist nicht berücksichtigt.', en: 'Minimum pension top-up level 2026 (1,308 euros) relative to the average old-age pension (about 2,000 euros, December 2024, Statistics Austria). A rough approximation: the distribution of pensions is not taken into account.' }],
   trend: ['memory', { de: 'Etwa das geschätzte Potenzialwachstum.', en: 'Roughly the estimated potential growth.' }],
   beta: ['choice', { de: 'Die einflussreichste Annahme im Finanzteil. Deutlich vorsichtiger als Modelle wie GATE von Epoch AI.', en: 'The most influential assumption in the fiscal part. Much more cautious than models such as GATE by Epoch AI.' }],
   zins: ['memory', { de: 'Rendite der Bundesanleihen abzüglich Inflation.', en: 'Yield of federal government bonds minus inflation.' }],
@@ -84,6 +86,7 @@ const FIXED = [
   [{ de: 'Verzögerung der Lohnanpassung', en: 'Delay of the wage adjustment' }, { de: '4 Jahre', en: '4 years' }, 'choice', { de: 'Bestehende Verträge laufen weiter.', en: 'Existing contracts continue.' }],
   [{ de: 'Stellenverlust je Prozent BIP-Verlust', en: 'Jobs lost per percent of GDP lost' }, { de: '0,5 %', en: '0.5%' }, 'choice', { de: 'Angelehnt an das Okunsche Gesetz.', en: 'Based on Okun’s law.' }],
   [{ de: 'Untergrenze der Nachfragebremse', en: 'Floor of the demand brake' }, { de: '0,2', en: '0.2' }, 'choice', { de: 'Verhindert, dass die Umstellung ganz stehen bleibt.', en: 'Prevents the changeover from stopping completely.' }],
+  [{ de: 'Wachstum der Pensionen', en: 'Growth of pensions' }, { de: 'real mit dem Trend des BIP', en: 'in real terms with trend GDP' }, 'choice', { de: 'Die Alterung würde den Aufwand erhöhen und ist nicht eingerechnet.', en: 'Ageing would raise spending and is not included.' }],
   [{ de: 'Unbesetzte Stellen höchstens', en: 'Unfilled jobs at most' }, { de: '10 % der Erwerbstätigen', en: '10% of the workforce' }, 'choice', { de: 'Technische Untergrenze.', en: 'Technical floor.' }],
 ];
 const TXT = {

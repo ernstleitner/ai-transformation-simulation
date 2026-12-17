@@ -13,6 +13,7 @@ const CTL=[
  ['pol',[['theta',3,25,1,6,'%'],['pol',0,3,.25,.5,'']]],
  ['budget',[['abg',20,60,1,47,'%'],['q',0,100,5,55,'%'],['pass',0,100,5,30,'%'],['dom',0,100,5,50,'%'],['tax',0,90,5,30,'%']]],
  ['limit',[['defmax',0,15,.5,1,'%'],['qmin',0,100,5,40,'%']]],
+ ['pens',[['psh',5,20,.5,15,'%'],['pmin',30,100,5,65,'%']]],
  ['growth',[['trend',0,3,.25,1,'%'],['beta',0,3,.1,.5,''],['zins',0,6,.5,1,'%']]],
  ['rob',[['R0',0,50,1,5,'%'],['hr',2,25,.5,6,'H'],['Cr0',0,30,.5,2,'%'],['gr',5,100,5,30,'%'],['tr',1,15,.5,4,'J'],['eadvR',0,50,1,25,'%']]],
  ['demo',[['demog',0,1.5,.1,.4,'%'],['vac',0,8,.5,3,'%']]],
@@ -22,6 +23,6 @@ const CTL=[
 // Capability scenarios, in slider units.
 const PRESETS=[['asym',{F0:40,F1:60,Fm:80,F2:90,half:1}],['p95',{F0:40,F1:60,Fm:77.5,F2:95,half:0}],['p100',{F0:40,F1:60,Fm:80,F2:100,half:0}],['p80',{F0:40,F1:60,Fm:70,F2:80,half:0}]];
 // Mechanisms that can be switched off: group -> values the model receives while the switch is off.
-const SWITCH={comp:{C0:1},cons:{mult:0,phi:0},wage:{prem:0},pol:{pol:0},limit:{defmax:1e9},rob:{Cr0:0},demo:{demog:0,vac:0},fund:{fin:0},exp:{elast:0}};
+const SWITCH={comp:{C0:1},cons:{mult:0,phi:0},wage:{prem:0},pol:{pol:0},limit:{defmax:1e9},pens:{pmin:1},rob:{Cr0:0},demo:{demog:0,vac:0},fund:{fin:0},exp:{elast:0}};
 function defaultParams(){const p={U0:.03};for(const [,items] of CTL)for(const [id,,,,def,unit] of items)p[id]=unit==='%'?def/100:def;return p;}
 if(typeof module!=='undefined')module.exports={CTL,PRESETS,SWITCH,defaultParams};

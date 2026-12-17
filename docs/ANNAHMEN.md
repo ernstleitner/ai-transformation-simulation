@@ -86,6 +86,13 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Höchste zusätzliche Haushaltslücke | `defmax` | 1 % | Setzung | Das Defizit lag zuletzt über der 3-%-Grenze, ein EU-Defizitverfahren läuft. |
 | Lohnersatz sinkt nicht unter | `qmin` | 40 % | Setzung | Politische Untergrenze, etwa in der Größenordnung einer Mindestsicherung. Nicht recherchiert. |
 
+## Pensionen
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Pensionsaufwand heute | `psh` | 15 % | Aus Suchergebnissen berechnet | Pensionsausgaben von 15,2 % des BIP laut Medienbericht (ORF). Unklar, ob Beamtenpensionen enthalten sind. |
+| Pensionen sinken nicht unter | `pmin` | 65 % | Aus Suchergebnissen berechnet | Ausgleichszulagenrichtsatz 2026 (1.308 Euro) im Verhältnis zur durchschnittlichen Alterspension (rund 2.000 Euro, Dezember 2024, Statistik Austria). Grobe Näherung: Die Verteilung der Pensionen ist nicht berücksichtigt. |
+
 ## Wirtschaftswachstum und Zinsen
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
@@ -147,4 +154,5 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Verzögerung der Lohnanpassung | 4 Jahre | Setzung | Bestehende Verträge laufen weiter. |
 | Stellenverlust je Prozent BIP-Verlust | 0,5 % | Setzung | Angelehnt an das Okunsche Gesetz. |
 | Untergrenze der Nachfragebremse | 0,2 | Setzung | Verhindert, dass die Umstellung ganz stehen bleibt. |
+| Wachstum der Pensionen | real mit dem Trend des BIP | Setzung | Die Alterung würde den Aufwand erhöhen und ist nicht eingerechnet. |
 | Unbesetzte Stellen höchstens | 10 % der Erwerbstätigen | Setzung | Technische Untergrenze. |
