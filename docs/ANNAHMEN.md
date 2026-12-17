@@ -74,7 +74,7 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
 |---|---|---|---|---|
-| Überzahlung über Kollektivvertrag heute | `prem` | 15 % | Setzung | Durchschnittliche Überzahlung über Kollektivvertrag, nicht recherchiert. |
+| Überzahlung über Kollektivvertrag heute | `prem` | 15 % | Überschlag | In der Industrie lagen die Überzahlungen der Angestellten zuletzt bei rund 20 bis 26 % (WIFO, Daten bis 2018). Gesamtwirtschaftlich dürfte der Wert niedriger sein; eine aktuelle Zahl für alle Branchen fehlt. |
 | Arbeitslosigkeit, bei der die Überzahlung verschwindet | `afull` | 15 % | Setzung | Keine empirische Grundlage. |
 
 ## Politische Reaktion
@@ -88,8 +88,8 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
 |---|---|---|---|---|
-| Abgaben auf Löhne | `abg` | 47 % | Aus dem Gedächtnis, nicht geprüft | Steuer- und Abgabenkeil auf Arbeit laut OECD. |
-| Staat will vom verlorenen Nettolohn ersetzen | `q` | 55 % | Aus dem Gedächtnis, nicht geprüft | Nettoersatzrate des Arbeitslosengeldes in Österreich. |
+| Abgaben auf Löhne | `abg` | 47 % | Aus Suchergebnissen berechnet | Steuerkeil für Durchschnittsverdiener 47,1 % (OECD, Taxing Wages 2026, zitiert nach WKO). |
+| Staat will vom verlorenen Nettolohn ersetzen | `q` | 55 % | Aus dem Gedächtnis, nicht geprüft | Grundbetrag des Arbeitslosengeldes: 55 % des Nettoeinkommens. |
 | Ersparnis geht über Preise an Kunden | `pass` | 30 % | Setzung | Hängt vom Wettbewerb ab. |
 | Gewinne im Inland besteuerbar | `dom` | 50 % | Setzung | Offen, ob die Gewinne bei ausländischen KI-Anbietern oder bei inländischen Anwendern anfallen. |
 | Steuersatz auf diese Gewinne | `tax` | 30 % | Setzung | Zwischen Körperschaftsteuer (23 %) und Gesamtbelastung ausgeschütteter Gewinne (rund 44 %). |
@@ -107,7 +107,7 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
 |---|---|---|---|---|
-| Höchste zusätzliche Haushaltslücke | `defmax` | 1 % | Setzung | Das Defizit lag zuletzt über der 3-%-Grenze, ein EU-Defizitverfahren läuft. |
+| Höchste zusätzliche Haushaltslücke | `defmax` | 1 % | Setzung | Das Defizit liegt 2026 bei rund 4 % des BIP und soll bis 2028 auf 3 % sinken; ein EU-Defizitverfahren läuft, die Schuldenquote beträgt rund 82 %. Der Spielraum für zusätzliche Lücken ist daher klein. |
 | Lohnersatz sinkt nicht unter | `qmin` | 40 % | Setzung | Politische Untergrenze, etwa in der Größenordnung einer Mindestsicherung. Nicht recherchiert. |
 
 ## Pensionen
@@ -121,9 +121,9 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
 |---|---|---|---|---|
-| Wachstum ohne KI pro Jahr | `trend` | 1 % | Aus dem Gedächtnis, nicht geprüft | Etwa das geschätzte Potenzialwachstum. |
+| Wachstum ohne KI pro Jahr | `trend` | 1 % | Aus Suchergebnissen berechnet | WIFO erwartet mittelfristig 1,0 bis 1,1 % Wachstum pro Jahr und ein Trendwachstum von 0,9 %; das IHS schätzt das Potenzialwachstum auf 0,8 %. |
 | BIP-Zuwachs je Prozentpunkt Umsetzung | `beta` | 0,5 | Setzung | Die einflussreichste Annahme im Finanzteil. Deutlich vorsichtiger als Modelle wie GATE von Epoch AI. |
-| Realzins auf die Staatsschuld | `zins` | 1 % | Aus dem Gedächtnis, nicht geprüft | Rendite der Bundesanleihen abzüglich Inflation. |
+| Realzins auf die Staatsschuld | `zins` | 0,5 % | Aus Suchergebnissen berechnet | Rendite zehnjähriger Bundesanleihen 2,7 % (Jänner 2026) abzüglich der für 2026 erwarteten Inflation von 2,2 bis 2,4 %. |
 
 ## Roboter
 
@@ -140,8 +140,8 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
 |---|---|---|---|---|
-| Erwerbsbevölkerung schrumpft pro Jahr | `demog` | 0,4 % | Aus dem Gedächtnis, nicht geprüft | Bevölkerungsprognose für das Erwerbsalter. |
-| Offene Stellen heute | `vac` | 3 % | Aus dem Gedächtnis, nicht geprüft | Offene-Stellen-Erhebung. |
+| Erwerbsbevölkerung schrumpft pro Jahr | `demog` | 0,2 % | Aus Suchergebnissen berechnet | Die Bevölkerung von 15 bis 64 Jahren sinkt laut Bevölkerungsprognose 2025 (Hauptvariante) bis 2050 um 6,1 % gegenüber 2024, das sind rund 0,24 % pro Jahr. |
+| Offene Stellen heute | `vac` | 3 % | Aus Suchergebnissen berechnet | Offene-Stellen-Quote 2,8 % im 3. Quartal 2026, 3,2 % im Jahresdurchschnitt 2025 (Statistik Austria). |
 
 ## Staatsfonds
 
@@ -161,7 +161,7 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Bremsen wirken auch im Ausland | `fbrake` | 0 % | Setzung | Ausgangswert 0: das Ausland bremst nicht. Die Bremsen des Auslands werden aus den österreichischen abgeleitet, nicht aus einem eigenen Arbeitsmarkt. |
 | Kostenvorteil bei voller Umstellung | `eadv` | 20 % | Setzung | Überschlag: 30 % Anteil der Denkarbeit an den Kosten mal 70 % Ersparnis. |
 | Preisempfindlichkeit der Exporte | `elast` | 1,5 | Setzung | Übliche Schätzungen liegen etwa zwischen 1 und 2. |
-| Anteil des BIP, der an Exporten hängt | `eshare` | 37 % | Aus dem Gedächtnis, nicht geprüft | Inländische Wertschöpfung in den Exporten. |
+| Anteil des BIP, der an Exporten hängt | `eshare` | 38 % | Aus Suchergebnissen berechnet | Exporte von Waren und Dienstleistungen 2025 rund 55 % des BIP, davon rund 70 % heimische Wertschöpfung. Der Wertschöpfungsanteil stammt aus einem älteren Bericht. |
 | BIP-Verlust, bei dem die Politik die Bremse aufgibt | `egive` | 3 % | Setzung | Keine empirische Grundlage. |
 
 ## Feste Annahmen im Modell

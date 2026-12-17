@@ -74,7 +74,7 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 
 | Control | Id | Starting value | Status | Rationale |
 |---|---|---|---|---|
-| Premium above collective agreements today | `prem` | 15% | Judgement call | Average premium above collective agreements, not researched. |
+| Premium above collective agreements today | `prem` | 15% | Rough estimate | In industry the premiums of salaried employees were most recently about 20 to 26% (WIFO, data up to 2018). Across the whole economy the value is probably lower; a current figure for all industries is missing. |
 | Unemployment at which the premium disappears | `afull` | 15% | Judgement call | No empirical basis. |
 
 ## Political response
@@ -88,8 +88,8 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 
 | Control | Id | Starting value | Status | Rationale |
 |---|---|---|---|---|
-| Levies on wages | `abg` | 47% | From memory, not verified | Tax wedge on labour according to the OECD. |
-| Share of the lost net wage the state wants to replace | `q` | 55% | From memory, not verified | Net replacement rate of unemployment benefit in Austria. |
+| Levies on wages | `abg` | 47% | Calculated from search results | Tax wedge for an average earner of 47.1% (OECD, Taxing Wages 2026, as cited by the Austrian Economic Chamber). |
+| Share of the lost net wage the state wants to replace | `q` | 55% | From memory, not verified | Basic amount of unemployment benefit: 55% of net income. |
 | Savings passed on to customers through prices | `pass` | 30% | Judgement call | Depends on competition. |
 | Profits taxable at home | `dom` | 50% | Judgement call | Open whether the profits accrue to foreign AI providers or to domestic users. |
 | Tax rate on these profits | `tax` | 30% | Judgement call | Between corporate income tax (23%) and the total burden on distributed profits (about 44%). |
@@ -107,7 +107,7 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 
 | Control | Id | Starting value | Status | Rationale |
 |---|---|---|---|---|
-| Largest additional budget gap | `defmax` | 1% | Judgement call | The deficit was recently above the 3% limit, and an EU excessive deficit procedure is under way. |
+| Largest additional budget gap | `defmax` | 1% | Judgement call | The deficit is about 4% of GDP in 2026 and is to fall to 3% by 2028; an EU excessive deficit procedure is under way, and the debt ratio is about 82%. There is therefore little room for additional gaps. |
 | Wage replacement does not fall below | `qmin` | 40% | Judgement call | A political floor, roughly of the order of a minimum income scheme. Not researched. |
 
 ## Pensions
@@ -121,9 +121,9 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 
 | Control | Id | Starting value | Status | Rationale |
 |---|---|---|---|---|
-| Growth without AI per year | `trend` | 1% | From memory, not verified | Roughly the estimated potential growth. |
+| Growth without AI per year | `trend` | 1% | Calculated from search results | WIFO expects medium-term growth of 1.0 to 1.1% a year and trend growth of 0.9%; IHS estimates potential growth at 0.8%. |
 | GDP gain per percentage point of adoption | `beta` | 0.5 | Judgement call | The most influential assumption in the fiscal part. Much more cautious than models such as GATE by Epoch AI. |
-| Real interest rate on public debt | `zins` | 1% | From memory, not verified | Yield of federal government bonds minus inflation. |
+| Real interest rate on public debt | `zins` | 0.5% | Calculated from search results | Yield of ten-year federal bonds of 2.7% (January 2026) minus the inflation of 2.2 to 2.4% expected for 2026. |
 
 ## Robots
 
@@ -140,8 +140,8 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 
 | Control | Id | Starting value | Status | Rationale |
 |---|---|---|---|---|
-| Workforce shrinks per year | `demog` | 0.4% | From memory, not verified | Population projection for working age. |
-| Vacancies today | `vac` | 3% | From memory, not verified | Job vacancy survey. |
+| Workforce shrinks per year | `demog` | 0.2% | Calculated from search results | According to the 2025 population projection (main variant) the population aged 15 to 64 falls by 6.1% between 2024 and 2050, about 0.24% a year. |
+| Vacancies today | `vac` | 3% | Calculated from search results | Job vacancy rate of 2.8% in the third quarter of 2026, 3.2% on average in 2025 (Statistics Austria). |
 
 ## Sovereign wealth fund
 
@@ -161,7 +161,7 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Brakes also apply abroad | `fbrake` | 0% | Judgement call | Starting value 0: other countries do not brake. Their brakes are derived from the Austrian ones, not from a labour market of their own. |
 | Cost advantage at full conversion | `eadv` | 20% | Judgement call | Rough calculation: cognitive work is 30% of costs, times a 70% saving. |
 | Price sensitivity of exports | `elast` | 1.5 | Judgement call | Usual estimates lie roughly between 1 and 2. |
-| Share of GDP that depends on exports | `eshare` | 37% | From memory, not verified | Domestic value added in exports. |
+| Share of GDP that depends on exports | `eshare` | 38% | Calculated from search results | Exports of goods and services in 2025 about 55% of GDP, of which about 70% is domestic value added. The value-added share comes from an older report. |
 | GDP loss at which politics gives up the brake | `egive` | 3% | Judgement call | No empirical basis. |
 
 ## Assumptions fixed in the model

@@ -270,7 +270,7 @@ test('budget: the limit is respected, replacement is cut first, other spending s
   const o = tight({ pmin: 0.9 });
   assert.ok(max(o.Pc) > 0 && max(o.E) > 0, 'the scenario reaches every stage of cuts');
   o.t.forEach((_, i) => {
-    assert.ok(o.B[i] <= p.defmax * 1.05 + 1e-9, `gap above the limit at ${o.t[i]}`); // B is measured against Y, the limit against potential GDP
+    assert.ok(o.B[i] <= p.defmax / (1 - o.Yl[i]) + 1e-9, `gap above the limit at ${o.t[i]}`); // B is measured against GDP, the limit against GDP before the consumption gap
     assert.ok(o.qe[i] <= p.q + EPS);
     if (o.Pc[i] > 1e-12) near(o.qe[i], p.qmin, 1e-9, 'pensions are only cut once replacement is at its minimum');
     if (o.E[i] > 1e-12) near(o.pen[i], 0.9, 1e-9, 'other spending is only cut once pensions are at their minimum');
@@ -284,7 +284,7 @@ test('budget: the minimum wage replacement shifts the cuts to other spending', (
   near(Math.min(...none.qe), 0, 1e-9);
   near(Math.min(...floor.qe), 0.4, 1e-9);
   assert.ok(max(floor.E) > max(none.E));
-  assert.ok(max(floor.B) <= 0.0105, 'the limit still holds');
+  floor.B.forEach((b, i) => assert.ok(b <= 0.01 / (1 - floor.Yl[i]) + 1e-9, 'the limit still holds'));
   near(Math.min(...tight({ qmin: 1 }).qe), 0.55, 1e-9, 'a minimum above the intended value pays the intended value');
   assert.ok(run({ q: 0 }).Y.every(Number.isFinite), 'no replacement at all stays valid');
 });
@@ -472,32 +472,32 @@ test('regression: key results of the default scenario', () => {
   assert.equal(Math.floor(o.t[half] + 1e-9), 2035);
   near(last(o.U), 0.901, 0.005, 'cognitive work replaced');
   near(last(o.Ur), 0.653, 0.005, 'physical work replaced');
-  near(max(o.A), 0.292, 0.001, 'peak unemployment');
+  near(max(o.A), 0.312, 0.001, 'peak unemployment');
   near(last(o.h), 0.2, 1e-9, 'working hours');
-  near(last(o.Hj), 0.079, 0.001, 'jobs from shorter hours');
+  near(last(o.Hj), 0.076, 0.001, 'jobs from shorter hours');
   near(last(o.NJ), 0.076, 0.001, 'new work');
   near(Math.min(...o.qe), 0.55, 1e-9, 'lowest wage replacement');
   near(Math.min(...o.pen), 1, 1e-9, 'lowest pensions');
   near(last(o.Gs), 0.020, 0.001, 'saved wages of the state');
   near(last(o.Lv), 0.020, 0.001, 'automation levy');
   near(last(o.S), 0.14, 0.005, 'fund');
-  near(max(o.D), 0.031, 0.005, 'peak debt');
-  near(last(o.D), -0.031, 0.005, 'debt');
+  near(max(o.D), 0.051, 0.005, 'peak debt');
+  near(last(o.D), 0.031, 0.005, 'debt');
   near(max(o.X), 0.073, 0.001, 'export loss');
-  near(max(o.G), 0, 0.001, 'consumption gap');
+  near(max(o.G), 0.001, 0.001, 'consumption gap');
   near(1 - last(o.om), 0.128, 0.001, 'wage decline');
   near(last(o.Y) - 1, 1.09, 0.01, 'GDP');
 });
 
 test('regression: key results without the automation levy', () => {
   const o = noLevy();
-  near(last(o.U), 0.893, 0.005, 'cognitive work replaced');
-  near(max(o.A), 0.281, 0.001, 'peak unemployment');
-  near(Math.min(...o.qe), 0.401, 0.002, 'lowest wage replacement');
-  near(Math.min(...o.pen), 1, 1e-9, 'lowest pensions');
-  near(last(o.D), 0.163, 0.005, 'debt');
-  near(max(o.G), 0.006, 0.001, 'consumption gap');
-  near(last(o.Y) - 1, 1.07, 0.01, 'GDP');
+  near(last(o.U), 0.891, 0.005, 'cognitive work replaced');
+  near(max(o.A), 0.302, 0.001, 'peak unemployment');
+  near(Math.min(...o.qe), 0.4, 0.002, 'lowest wage replacement');
+  near(Math.min(...o.pen), 0.965, 0.003, 'lowest pensions');
+  near(last(o.D), 0.185, 0.005, 'debt');
+  near(max(o.G), 0.011, 0.001, 'consumption gap');
+  near(last(o.Y) - 1, 1.06, 0.01, 'GDP');
 });
 
 test('regression: key results with all mechanisms switched off', () => {
@@ -505,6 +505,6 @@ test('regression: key results with all mechanisms switched off', () => {
   near(last(o.U), 0.95, 0.005);
   near(max(o.A), 0.231, 0.001);
   near(last(o.A), 0.162, 0.001);
-  near(last(o.D), 0.186, 0.005);
+  near(last(o.D), 0.170, 0.005);
   near(last(o.Y) - 1, 0.84, 0.01);
 });
