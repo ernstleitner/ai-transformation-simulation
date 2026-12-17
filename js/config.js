@@ -10,10 +10,11 @@ const CTL=[
  ['labour',[['r',0,80,5,20,'%'],['rho',0,25,1,6,'%']]],
  ['newwork',[['eta',0,1.5,.1,.5,'']]],
  ['hours',[['hmax',0,40,2.5,20,'%'],['hthr',2,30,1,8,'%'],['hcomp',0,100,10,50,'%'],['heff',0,100,10,50,'%']]],
- ['cons',[['sav',.5,8,.5,2,'J'],['resp',0,100,5,30,'%'],['mult',0,2,.1,1,''],['phi',0,5,.5,2,'']]],
+ ['cons',[['sav',.5,8,.5,2,'J'],['resp',0,100,5,80,'%'],['cprof',0,100,5,60,'%'],['mult',0,2,.1,1,''],['phi',0,5,.5,2,'']]],
  ['wage',[['prem',0,40,1,15,'%'],['afull',5,40,1,15,'%']]],
  ['pol',[['theta',3,25,1,6,'%'],['pol',0,3,.25,.5,'']]],
- ['budget',[['abg',20,60,1,47,'%'],['q',0,100,5,55,'%'],['pass',0,100,5,30,'%'],['dom',0,100,5,50,'%'],['tax',0,90,5,30,'%'],['gsave',0,100,5,70,'%']]],
+ ['budget',[['abg',20,60,1,47,'%'],['q',0,100,5,55,'%'],['pass',0,100,5,30,'%'],['dom',0,100,5,50,'%'],['tax',0,90,5,30,'%'],['gsave',0,100,5,70,'%'],['debt0',0,150,1,82,'%'],['def0',-3,6,.25,1.5,'%']]],
+ ['div',[['gsp',0,100,5,100,'%']]],
  ['levy',[['lrate',0,60,2.5,5,'%'],['lbrake',0,100,10,50,'%'],['lexp',0,100,10,50,'%']]],
  ['limit',[['defmax',0,15,.5,1,'%'],['qmin',0,100,5,40,'%']]],
  ['pens',[['psh',5,20,.5,15,'%'],['pmin',30,100,5,65,'%']]],
@@ -28,9 +29,9 @@ const CTL=[
 // Capability scenarios, in slider units.
 const PRESETS=[['asym',{F0:40,F1:60,Fm:80,F2:90,half:1}],['p95',{F0:40,F1:60,Fm:77.5,F2:95,half:0}],['p100',{F0:40,F1:60,Fm:80,F2:100,half:0}],['p80',{F0:40,F1:60,Fm:70,F2:80,half:0}]];
 // Policy scenarios, in slider units: found by tools/optimize.js. Only levers that politics can decide are set; all starting values stay.
-const POLICY=[['maxni',{law:0,hmax:40,hthr:2,hcomp:100,theta:6,pol:0,q:55,tax:30,lrate:0,lexp:50,defmax:1,qmin:40,pmin:65,kdomT:100,fin:5,fyears:23,fpay:4}],
- ['minun',{law:5,hmax:40,hthr:2,hcomp:0,theta:3,pol:3,q:100,tax:30,lrate:60,lexp:0,defmax:1,qmin:40,pmin:65,kdomT:60,fin:5,fyears:23,fpay:4}]];
+const POLICY=[['maxni',{law:0,hmax:40,hthr:2,hcomp:100,theta:6,pol:0,q:100,tax:90,lrate:0,lexp:50,defmax:1,qmin:40,pmin:65,kdomT:100,fin:5,fyears:23,fpay:4,gsp:100}],
+ ['minun',{law:5,hmax:40,hthr:2,hcomp:0,theta:5,pol:3,q:95,tax:60,lrate:60,lexp:0,defmax:1,qmin:40,pmin:65,kdomT:85,fin:4.75,fyears:13,fpay:6,gsp:55}]];
 // Mechanisms that can be switched off: group -> values the model receives while the switch is off.
-const SWITCH={comp:{C0:1},newwork:{eta:0},hours:{hmax:0},cons:{mult:0,phi:0},wage:{prem:0},pol:{pol:0},levy:{lrate:0},limit:{defmax:1e9},pens:{pmin:1},innov:{ix:0,iacc:0},nat:{kfall:0,khalf:1e9},rob:{Cr0:0},demo:{demog:0,vac:0},fund:{fin:0},exp:{elast:0}};
+const SWITCH={comp:{C0:1},newwork:{eta:0},hours:{hmax:0},cons:{mult:0,phi:0},wage:{prem:0},pol:{pol:0},levy:{lrate:0},limit:{defmax:1e9},pens:{pmin:1},div:{gsp:0},innov:{ix:0,iacc:0},nat:{kfall:0,khalf:1e9},rob:{Cr0:0},demo:{demog:0,vac:0},fund:{fin:0},exp:{elast:0}};
 function defaultParams(){const p={U0:.03};for(const [,items] of CTL)for(const [id,,,,def,unit] of items)p[id]=unit==='%'?def/100:def;return p;}
 if(typeof module!=='undefined')module.exports={CTL,PRESETS,POLICY,SWITCH,defaultParams};

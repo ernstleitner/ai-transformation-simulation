@@ -36,11 +36,11 @@ for (const lang of ['de', 'en']) {
     assert.equal(await page.title(), 'AI Transformation Simulation');
     assert.equal(await page.innerText('h1'), 'AI Transformation Simulation');
     assert.equal(await page.innerText('header .tag'), T.tagline);
-    assert.equal((await tiles(page)).length, 20);
+    assert.equal((await tiles(page)).length, 21);
     assert.equal(await page.locator('.plot svg').count(), 9);
     assert.equal(await page.locator('#tbl tr').count(), 25);
     assert.equal(await page.locator('#tbl th').count(), T.cols.length);
-    assert.equal(await page.locator('.model li').count(), 22);
+    assert.equal(await page.locator('.model li').count(), 23);
     assert.equal(await page.locator('.grp').count(), CTL.length);
     assert.equal(await page.locator('.sw').count(), Object.keys(SWITCH).length);
     assert.equal(await page.locator('input[type=range]').count(), CTL.reduce((s, [, l]) => s + l.length, 0));
@@ -174,7 +174,7 @@ test('policy scenarios: the buttons set the levers, switch everything on and mar
     assert.equal(await page.getAttribute('#preset0', 'aria-pressed'), 'true', 'capability stays');
   }
   const t = await tiles(page);
-  assert.match(t[4], /12\.9%/);
+  assert.match(t[4], /10\.0%/);
   await page.click('#sw_hours');
   assert.equal(await page.getAttribute('#policy1', 'aria-pressed'), 'false', 'a switched-off mechanism is no longer the scenario');
   await page.click('#reset');
@@ -188,26 +188,26 @@ test('profit outflow: national income is shown next to GDP, and the switch freez
   const { page, errors, close } = await open('en');
   const L = I18N.en.tiles;
   let t = await tiles(page);
-  assert.ok(t[17].startsWith(L.out + ' | '), t[17]);
-  assert.ok(t[19].startsWith(L.ni + ' | +'), t[19]);
-  const ni = t[19];
+  assert.ok(t[18].startsWith(L.out + ' | '), t[18]);
+  assert.ok(t[20].startsWith(L.ni + ' | +'), t[20]);
+  const ni = t[20];
   assert.equal(await page.locator('#c5 svg path[fill=none]').count(), 3, 'trend, GDP and national income');
   await page.click('#sw_nat');
   t = await tiles(page);
-  assert.ok(t[17].includes('| off |') && t[17].includes('50%'), t[17]);
-  assert.notEqual(t[19], ni, 'national income changes');
-  assert.equal(await page.locator('#tbl th').nth(26).textContent(), I18N.en.cols[26]);
+  assert.ok(t[18].includes('| off |') && t[18].includes('50%'), t[18]);
+  assert.notEqual(t[20], ni, 'national income changes');
+  assert.equal(await page.locator('#tbl th').nth(27).textContent(), I18N.en.cols[27]);
   assert.deepEqual(errors, []);
   await close();
 });
 
 test('exports: a lead over the export markets is shown as a gain', opts, async () => {
   const { page, errors, close } = await open('en');
-  assert.ok((await tiles(page))[12].startsWith(I18N.en.tiles.exp + ' |'));
+  assert.ok((await tiles(page))[13].startsWith(I18N.en.tiles.exp + ' |'));
   assert.match(await page.locator('#c7 svg').textContent(), /−\d/, 'a loss is drawn below zero');
   await setRange(page, 'fspeed', 200);
   await setRange(page, 'fbrake', 100);
-  const t = (await tiles(page))[12];
+  const t = (await tiles(page))[13];
   assert.ok(t.startsWith(I18N.en.tiles.expGain + ' | +'), t);
   const axis = await page.locator('#c7 svg').textContent();
   assert.match(axis, /\+\d/);

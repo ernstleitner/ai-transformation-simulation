@@ -6,7 +6,7 @@
 const { simulate } = require('../js/model.js');
 const { CTL, defaultParams } = require('../js/config.js');
 
-const LEVERS = ['law', 'hmax', 'hthr', 'hcomp', 'theta', 'pol', 'q', 'tax', 'lrate', 'lexp', 'defmax', 'qmin', 'pmin', 'kdomT', 'fin', 'fyears', 'fpay'];
+const LEVERS = ['law', 'hmax', 'hthr', 'hcomp', 'theta', 'pol', 'q', 'tax', 'lrate', 'lexp', 'defmax', 'qmin', 'pmin', 'kdomT', 'fin', 'fyears', 'fpay', 'gsp'];
 const META = {};
 for (const [, items] of CTL) for (const [id, min, max, step, def, unit] of items) META[id] = { min, max, step, def, unit };
 const grid = (id) => {

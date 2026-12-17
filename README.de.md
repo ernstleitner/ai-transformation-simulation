@@ -31,11 +31,12 @@ Das Modell rechnet in Schritten von einem Zehnteljahr von Anfang 2027 bis 2050.
 | Arbeitszeitverkürzung | Über einer Schwelle der Arbeitslosigkeit wird die verbleibende Arbeit verteilt, mit oder ohne Lohnausgleich. |
 | Demografie | Offene Stellen und Pensionierungen nehmen Freigesetzte auf. |
 | Löhne | Die Überzahlung über Kollektivvertrag sinkt mit der Arbeitslosigkeit, die Kollektivvertragslöhne bleiben real gleich. |
-| Konsum | Folgt dem Einkommensverlust verzögert, weil Ersparnisse überbrücken. Die Konsumlücke senkt das BIP und bremst die Umstellung. |
-| Staatshaushalt | Entgangene Abgaben, Lohnersatz, Zinsen, neue Einnahmen aus Automatisierungsgewinnen, Obergrenze für die Haushaltslücke. |
+| Konsum und Nachfrage | Zusätzliche Produktion braucht Käufer: Haushalte (verzögert), niedrigere Preise und die im Inland ausgegebenen Gewinne. Was keinen Käufer findet, wird nicht produziert; die Nachfragelücke senkt BIP, Gewinne und Steuern und bremst die Umstellung. |
+| Staatshaushalt | Die heutige Staatsschuld und die bestehende Haushaltslücke als Ausgangspunkt. Entgangene Abgaben, Lohnersatz, Zinsen, neue Einnahmen aus Automatisierungsgewinnen, Obergrenze für die Haushaltslücke. |
 | Automatisierungsabgabe | Zusätzliche Abgabe auf Automatisierungsgewinne, gleich wo sie anfallen; sie bremst die Umstellung und kostet Exporte. |
 | Denkleistung und Innovation | Rechenkapazität über der heutigen menschlichen Denkarbeit: Jede Verdopplung hebt die Wirtschaftsleistung durch neue Produkte und Märkte und beschleunigt die Umstellung; Engpässe der physischen Welt, Exporte und Stellen in jungen Märkten. |
 | Gewinnabfluss und Nationaleinkommen | Der Anteil der Automatisierungsgewinne, der an KI-Anbieter im Ausland geht, sinkt mit billigerer KI und eigenen Rechenzentren; das Nationaleinkommen ist das BIP minus diesen Abfluss plus Fondserträge. |
+| Überschüsse an die Haushalte | Nimmt der Staat durch die Umstellung mehr ein, als er braucht, deckt er seine bestehende Lücke und zahlt den Rest an die Haushalte aus. |
 | Pensionen | Werden nach dem Lohnersatz und vor anderen Ausgaben gekürzt, höchstens bis zum Existenzminimum, wenn die Haushaltsgrenze greift. |
 | Staatsfonds | Schuldenfinanzierte Einzahlungen, Rendite abhängig von der weltweiten Umsetzung, Ausschüttung an den Haushalt. |
 | Exportwettbewerb | Rückstand gegenüber einem schneller umstellenden Ausland kostet Exporte, BIP und Stellen. |

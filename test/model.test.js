@@ -263,7 +263,7 @@ test('politics: the brake slows adoption and gives way under export pressure', (
 test('budget: the gap is replacement + lost levies + interest − revenue − cuts', () => {
   for (const over of [{}, { defmax: 0.05 }, { pmin: 1 }, ALL_OFF]) {
     const o = run(over);
-    o.t.forEach((_, i) => near(o.B[i], o.T[i] + o.L[i] + o.Z[i] - o.R[i] - o.Pc[i] - o.E[i], 1e-12));
+    o.t.forEach((_, i) => near(o.B[i], o.T[i] + o.L[i] + o.Z[i] - o.R[i] - o.Pc[i] - o.E[i] + o.Div[i], 1e-12));
   }
 });
 
@@ -327,7 +327,7 @@ test('public sector: the state keeps the wages of the posts it replaces itself',
   assert.ok(last(o.Gs) > 0.015);
   const none = noLevy({ gsave: 0, qmin: 0 }), full = noLevy({ gsave: 1, qmin: 0 }), mid = noLevy({ qmin: 0 });
   assert.ok(all(none.Gs, (v) => v === 0));
-  assert.ok(Math.min(...full.qe) > Math.min(...mid.qe) && Math.min(...mid.qe) > Math.min(...none.qe), 'more saving, smaller cuts');
+  assert.ok(Math.min(...full.pen) > Math.min(...mid.pen) && Math.min(...mid.pen) > Math.min(...none.pen), 'more saving, smaller cuts');
   assert.ok(last(full.D) < last(none.D));
   // wage replacement for the people affected is still due
   assert.ok(max(o.T) > 0 && max(o.L) > 0);
@@ -472,27 +472,30 @@ test('regression: key results of the default scenario', () => {
   const o = run();
   const half = o.U.findIndex((u) => u >= 0.5 * last(o.F));
   assert.equal(Math.floor(o.t[half] + 1e-9), 2035);
-  near(last(o.U), 0.932, 0.005, 'cognitive work replaced');
-  near(last(o.Ur), 0.714, 0.005, 'physical work replaced');
+  near(last(o.U), 0.930, 0.005, 'cognitive work replaced');
+  near(last(o.Ur), 0.716, 0.005, 'physical work replaced');
   near(last(o.M), 115, 2, 'thinking power');
-  near(max(o.A), 0.313, 0.001, 'peak unemployment');
+  near(max(o.A), 0.306, 0.001, 'peak unemployment');
   near(last(o.h), 0.2, 1e-9, 'working hours');
-  near(last(o.Hj), 0.076, 0.001, 'jobs from shorter hours');
-  near(last(o.NJ), 0.082, 0.001, 'new work');
+  near(last(o.Hj), 0.077, 0.001, 'jobs from shorter hours');
+  near(last(o.NJ), 0.081, 0.001, 'new work');
   near(Math.min(...o.qe), 0.55, 1e-9, 'lowest wage replacement');
   near(Math.min(...o.pen), 1, 1e-9, 'lowest pensions');
   near(last(o.Gs), 0.018, 0.001, 'saved wages of the state');
   near(last(o.Lv), 0.022, 0.001, 'automation levy');
   near(last(o.S), 0.121, 0.005, 'fund');
-  near(max(o.D), 0.012, 0.005, 'peak debt');
-  near(last(o.D), -0.663, 0.01, 'debt');
+  near(max(o.D), 0.036, 0.005, 'peak additional debt');
+  near(last(o.D), -0.107, 0.01, 'additional debt');
+  near(last(o.Dt), 0.428, 0.01, 'public debt');
+  near(last(o.Dn), 1.058, 0.01, 'public debt without AI');
+  near(last(o.Div), 0.074, 0.003, 'payout to households');
   near(last(o.In), 0.138, 0.002, 'new products and markets');
   near(last(o.IJ), 0.032, 0.001, 'jobs in young markets');
   near(last(o.fo), 0.033, 0.002, 'foreign share of profits');
-  near(max(o.Po), 0.036, 0.002, 'peak outflow');
+  near(max(o.Po), 0.033, 0.002, 'peak outflow');
   near(last(o.NI) - 1, 1.47, 0.01, 'national income');
-  near(max(o.X), 0.071, 0.001, 'export loss');
-  near(max(o.G), 0.001, 0.001, 'consumption gap');
+  near(max(o.X), 0.078, 0.001, 'export loss');
+  near(max(o.G), 0.043, 0.002, 'demand gap');
   near(1 - last(o.om), 0.128, 0.001, 'wage decline');
   near(last(o.Y) - 1, 1.49, 0.01, 'GDP');
 });
@@ -501,7 +504,7 @@ test('thinking power: switched off, computing capacity beyond human level achiev
   const o = run(SWITCH.innov);
   assert.ok(all(o.In, (v) => v === 0) && all(o.IJ, (v) => v === 0) && all(o.Nx, (v) => v === 0));
   near(last(o.Y) - 1, 1.09, 0.01, 'GDP as before the mechanism existed');
-  near(max(o.A), 0.312, 0.001, 'unemployment as before the mechanism existed');
+  near(max(o.A), 0.307, 0.001, 'unemployment');
   assert.ok(last(o.M) > 100, 'the thinking power is still reported');
 });
 
@@ -571,14 +574,16 @@ test('thinking power: the exported part follows export competition', () => {
   const abroad = run({ iexp: 1 });
   assert.ok(all(home.Nx, (v) => v === 0));
   near(last(abroad.Nx), last(abroad.In), EPS, 'everything is exported');
-  assert.ok(last(abroad.Y) < last(home.Y), 'lagging behind costs the exported part');
-  const lead = { fspeed: 3 };
+  // with demand switched off only competition counts; with demand on, exported products find their buyers abroad
+  assert.ok(last(run({ iexp: 1, ...SWITCH.cons }).Y) < last(run({ iexp: 0, ...SWITCH.cons }).Y), 'lagging behind costs the exported part');
+  const lead = { fspeed: 3, ...SWITCH.cons };
   assert.ok(last(run({ ...lead, iexp: 1 }).Y) > last(run({ ...lead, iexp: 0 }).Y), 'a lead abroad pays more when the new products are exported');
+  assert.ok(max(abroad.G) < max(home.G) && last(abroad.Y) > last(home.Y), 'what is exported needs no buyers at home');
 });
 
 test('thinking power: the gain is taxed like the gain from adoption', () => {
-  const off = run({ ...SWITCH.innov, lbrake: 0, lexp: 0 });
-  const on = run({ iacc: 0, lbrake: 0, lexp: 0 });
+  const off = run({ ...SWITCH.innov, ...SWITCH.div, lbrake: 0, lexp: 0 });
+  const on = run({ iacc: 0, ...SWITCH.div, lbrake: 0, lexp: 0 });
   assert.ok(last(on.Lv) * last(on.Y) > last(off.Lv) * last(off.Y), 'more levy revenue');
   assert.ok(last(on.D) < last(off.D), 'less debt');
 });
@@ -588,7 +593,7 @@ test('outflow: switched off, the foreign share of the profits stays at the value
   const o = run({ ...SWITCH.nat, ...SWITCH.innov });
   assert.ok(all(o.fo, (v) => Math.abs(v - (1 - p.dom)) < 1e-6));
   assert.ok(all(o.Ks, (v) => Math.abs(v - p.kdom) < 1e-6));
-  near(last(o.D), 0.031, 0.005, 'debt as before the mechanism existed');
+  near(last(o.D), 0.258, 0.01, 'when half the profits keep flowing abroad, demand is missing and debt rises');
 });
 
 test('outflow: the foreign share starts at the value of today and falls with cheaper AI and domestic data centres', () => {
@@ -651,13 +656,13 @@ test('outflow: extreme settings stay within bounds', () => {
 
 test('regression: key results without the automation levy', () => {
   const o = noLevy();
-  near(last(o.U), 0.891, 0.005, 'cognitive work replaced');
-  near(max(o.A), 0.302, 0.001, 'peak unemployment');
+  near(last(o.U), 0.835, 0.005, 'cognitive work replaced');
+  near(max(o.A), 0.296, 0.002, 'peak unemployment');
   near(Math.min(...o.qe), 0.4, 0.002, 'lowest wage replacement');
-  near(Math.min(...o.pen), 0.965, 0.003, 'lowest pensions');
-  near(last(o.D), 0.185, 0.005, 'debt');
-  near(max(o.G), 0.011, 0.001, 'consumption gap');
-  near(last(o.Y) - 1, 1.06, 0.01, 'GDP');
+  near(Math.min(...o.pen), 0.656, 0.005, 'lowest pensions');
+  near(last(o.D), 0.268, 0.01, 'additional debt');
+  near(max(o.G), 0.266, 0.005, 'demand gap');
+  near(last(o.Y) - 1, 0.57, 0.01, 'GDP');
 });
 
 test('regression: key results with all mechanisms switched off', () => {
@@ -672,8 +677,8 @@ test('regression: key results with all mechanisms switched off', () => {
 test('policy scenarios: each one beats the starting values and the other scenario on its own goal', () => {
   const base = stats({});
   const [ni, un] = POLICY.map(([, vals]) => stats(vals));
-  near(ni.income, 1.87, 0.01, 'highest national income');
-  near(un.unemployment, 0.129, 0.002, 'lowest peak unemployment');
+  near(ni.income, 1.88, 0.01, 'highest national income');
+  near(un.unemployment, 0.100, 0.002, 'lowest peak unemployment');
   assert.ok(ni.income > base.income + 0.3 && ni.income > un.income);
   assert.ok(un.unemployment < base.unemployment - 0.15 && un.unemployment < ni.unemployment);
   assert.ok(un.income < base.income, 'low unemployment is bought with less income');
@@ -694,4 +699,82 @@ test('policy scenarios: the search reproduces them and several starts never do w
     assert.ok(two.score <= GOALS[key](vals) + 1e-9, 'the stored scenario is at least as good');
     assert.deepEqual(Object.keys(two.vals), LEVERS);
   }
+});
+
+test('demand: additional output needs buyers, and what is not bought is not produced', () => {
+  const o = run();
+  assert.ok(all(o.sold, (v) => v >= -EPS && v <= 1 + EPS));
+  assert.ok(max(o.G) > 0.02, 'a demand gap opens during the changeover');
+  near(last(o.sold), 1, 1e-6, 'with the payout of surpluses everything is sold in the end');
+  const off = run(SWITCH.cons);
+  assert.ok(all(off.sold, (v) => Math.abs(v - 1) < EPS) && all(off.Yl, (v) => Math.abs(v) < EPS), 'switched off, everything finds buyers');
+  assert.ok(o.Y.every((y, i) => y <= off.Y[i] * 1.05), 'demand never adds output beyond what can be produced');
+});
+
+test('demand: spending out of price cuts and profits decides whether the gap closes', () => {
+  const lowPrice = run({ resp: 0.3 }), highPrice = run({ resp: 1 });
+  const lowProfit = run({ cprof: 0.3 }), highProfit = run({ cprof: 1 });
+  assert.ok(max(lowPrice.G) > max(run().G) && max(run().G) > max(highPrice.G));
+  assert.ok(max(lowProfit.G) > max(run().G) && max(run().G) > max(highProfit.G));
+  assert.ok(last(lowProfit.Y) < 0.85 * last(highProfit.Y), 'unspent profits leave output unused');
+  assert.ok(last(lowProfit.sold) < 0.8 && last(lowProfit.G) > 0.15, 'and the gap stays');
+  assert.ok(last(lowProfit.Lv) * last(lowProfit.Y) < last(highProfit.Lv) * last(highProfit.Y), 'unsold output brings neither profit nor tax');
+  assert.ok(max(lowProfit.A) !== max(highProfit.A));
+});
+
+test('demand: profits that flow abroad are missing as demand at home', () => {
+  const leak = run({ ...SWITCH.nat, ...SWITCH.div });
+  const home = run({ ...SWITCH.div });
+  assert.ok(max(leak.G) > max(home.G) + 0.05);
+  assert.ok(last(leak.Y) < last(home.Y));
+  assert.ok(all(run({ pass: 1, resp: 1, ...SWITCH.exp, lrate: 0, lbrake: 0 }).Pd, (v) => v === 0), 'everything passed on in prices: no profit left');
+  assert.ok(all(run({ tax: 0.9, lrate: 0.6 }).Pd, (v) => v >= 0), 'never negative, even when taxes exceed the profit');
+});
+
+test('payout: the state covers its existing gap first and pays out the rest', () => {
+  const p = defaultParams();
+  const o = run();
+  assert.ok(all(o.Div, (v) => v >= 0));
+  const first = o.Div.findIndex((v) => v > 1e-6);
+  assert.ok(first > 50, 'no payout in the first years');
+  o.t.forEach((_, i) => {
+    if (o.Div[i] > 1e-6) near(o.B[i] + o.Bn[i], 0, 1e-9, 'with a full payout the whole budget is balanced');
+    else assert.ok(o.B[i] + o.Bn[i] > -1e-9, 'without a payout there is no surplus');
+  });
+  const half = run({ gsp: 0.5 });
+  const j = half.Div.findIndex((v) => v > 1e-6);
+  near(half.Div[j + 20], -(half.B[j + 20] + half.Bn[j + 20]), 1e-9, 'half is paid out, half reduces debt');
+  assert.equal(p.gsp, 1);
+});
+
+test('payout: it raises household income and demand; without it the state reduces debt', () => {
+  const on = run();
+  const off = run(SWITCH.div);
+  assert.ok(all(off.Div, (v) => v === 0));
+  assert.ok(last(on.Hs) < last(off.Hs) && last(on.Hs) < 0, 'households end up with more income than on the trend');
+  assert.ok(last(on.G) < last(off.G) - 0.05 && last(on.Y) > 1.1 * last(off.Y));
+  assert.ok(last(off.Dt) < last(on.Dt), 'kept surpluses lower the debt');
+});
+
+test('public debt: the debt of today grows with the existing gap and shrinks relative to a growing economy', () => {
+  const p = defaultParams();
+  const o = run();
+  near(o.Dt[0], p.debt0, EPS);
+  near(o.Dn[0], p.debt0, EPS);
+  let d0 = p.debt0;
+  o.t.forEach((_, i) => {
+    near(o.Dn[i] * o.Yt[i], d0, 1e-9, 'path without AI');
+    near(o.Dt[i] * o.Y[i], d0 + o.D[i] * o.Y[i], 1e-9, 'total = old debt + additional debt');
+    near(o.Bn[i] * o.Y[i], p.def0 * o.Yt[i] + p.zins * d0, 1e-9);
+    near(o.Z[i] * o.Y[i], p.zins * Math.max(o.D[i] * o.Y[i], -d0), 1e-9, 'a surplus saves interest on the old debt, but not more');
+    d0 += o.Bn[i] * o.Y[i] * DT;
+  });
+  assert.ok(last(o.Dn) > p.debt0, 'without AI the ratio rises');
+  assert.ok(last(o.Dt) < p.debt0, 'with AI growth outpaces the debt');
+  const none = run({ debt0: 0, def0: 0 });
+  none.t.forEach((_, i) => near(none.Dt[i], none.D[i], 1e-12));
+  assert.ok(all(none.Dn, (v) => v === 0) && all(none.Bn, (v) => v === 0));
+  const surplus = run({ def0: -0.02, ...SWITCH.div });
+  assert.ok(last(surplus.Dn) < p.debt0 && last(surplus.Dt) < last(run(SWITCH.div).Dt));
+  assert.ok(Math.min(...run({ ...SWITCH.div, debt0: 0.05, lrate: 0.3 }).Z) < 0, 'interest saved');
 });

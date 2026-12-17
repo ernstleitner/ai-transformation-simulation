@@ -7,10 +7,11 @@ function simulate(p){
   const t0=2027,t1=2050,dt=0.1,n=Math.round((t1-t0)/dt);
   const w=[0.40,0.35,0.25],tau=[p.tauP,p.tauR,p.tauO];
   const cog=0.55,wage=0.58;
-  let Ui=[p.U0,p.U0,p.U0],A=0,Ar=-p.vac,Fr=p.R0,Ur=[0,0,0],Urf=[0,0,0];let Cs=0,pr=p.prem,om=1,Ac=0;const phys=1-cog,wr=[.35,.35,.30],sum3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  // ys: share of the extra output that found buyers in the last step; D0: today's public debt on its path without AI
+  let Ui=[p.U0,p.U0,p.U0],A=0,Ar=-p.vac,Fr=p.R0,Ur=[0,0,0],Urf=[0,0,0];let Cs=0,pr=p.prem,om=1,Ac=0,ys=1,D0=p.debt0;const phys=1-cog,wr=[.35,.35,.30],sum3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   let h=0,NJ=0; // working-time reduction so far, new jobs from growth
   let Q=1,Qy=0,IJ=0; // thinking power and innovation: output level from new products and markets, the part younger than about five years, jobs in it
-  let D=0,X=0,Uf=[p.U0,p.U0,p.U0];let S=0,WfP=null;const out={M:[],In:[],Nx:[],IJ:[],fo:[],Ks:[],Po:[],Fi:[],NI:[],h:[],Hj:[],NJ:[],Gs:[],Lv:[],Pc:[],pen:[],om:[],Hs:[],Yl:[],S:[],P:[],ret:[],Fr:[],Cr:[],Ur:[],Urs:[[],[],[]],V:[],Uf:[],X:[],t:[],F:[],C:[],U:[],Us:[[],[],[]],A:[],G:[],T:[],B:[],D:[],R:[],L:[],E:[],Z:[],Y:[],Yt:[],qe:[],brake:[]};
+  let D=0,X=0,Uf=[p.U0,p.U0,p.U0];let S=0,WfP=null;const out={Dt:[],Dn:[],Bn:[],Div:[],Pd:[],sold:[],M:[],In:[],Nx:[],IJ:[],fo:[],Ks:[],Po:[],Fi:[],NI:[],h:[],Hj:[],NJ:[],Gs:[],Lv:[],Pc:[],pen:[],om:[],Hs:[],Yl:[],S:[],P:[],ret:[],Fr:[],Cr:[],Ur:[],Urs:[[],[],[]],V:[],Uf:[],X:[],t:[],F:[],C:[],U:[],Us:[[],[],[]],A:[],G:[],T:[],B:[],D:[],R:[],L:[],E:[],Z:[],Y:[],Yt:[],qe:[],brake:[]};
   const Fat=t=>{const k=[[2027,p.F0],[2028,p.F1],[2029,p.Fm],[2030,p.F2]];
     if(t>=2030)return p.half>0?1-(1-p.F2)*Math.pow(.5,(t-2030)/p.half):p.F2;
     const i=Math.min(2,Math.floor(t-2027+1e-9));const a=k[i],b=k[i+1];
@@ -21,7 +22,7 @@ function simulate(p){
     // Thinking power of society, today = 1: people plus whatever computing capacity is left once AI has replaced their work.
     // dbl counts its doublings; they speed up the changeover (mS) and, further down, raise output.
     const M=1+Math.max(0,p.C0*Math.pow(1+p.g,t-t0)*F-U),dbl=Math.log2(M),mS=1+p.iacc*dbl;
-    const Yt=Math.pow(1+p.trend,t-t0),dY=Yt*p.beta*(Math.max(0,U-p.U0)+phys/cog*UrT),N=(Yt+dY)*(Q-1),Yp=(Yt+dY)*(1-p.eshare*X)+N*(1-p.iexp*X),Z=p.zins*Math.max(0,D);
+    const Yt=Math.pow(1+p.trend,t-t0),dY=Yt*p.beta*(Math.max(0,U-p.U0)+phys/cog*UrT),N=(Yt+dY)*(Q-1),Yp=(Yt+dY)*(1-p.eshare*X)+N*(1-p.iexp*X),bn=p.def0*Yt+p.zins*D0,Z=p.zins*Math.max(D,-D0); // bn: budget gap the state has anyway; additional debt bears interest, a surplus saves interest on the old debt
     const Wf=cog*sum3(w,Uf)+phys*sum3(wr,Urf),ga=WfP==null?0:(Wf-WfP)/dt,ret=p.fbase+p.fextra*ga;WfP=Wf;
     const paying=t-t0>=p.fyears-1e-9,pay=paying?p.fpay*S:0,contrib=paying?0:p.fin*Yp;
     const W=wage*A*Yt,W2=wage*(1-A)*(1-om*(1-h*(1-p.hcomp)))*Yt;
@@ -32,9 +33,14 @@ function simulate(p){
     // and as domestic data centres take over (Ks); of what they earn, the share kleak still goes abroad for chips and licences.
     const Ks=p.kdomT-(p.kdomT-p.kdom)*Math.pow(.5,(t-t0)/p.khalf),fo=Math.min(1,(1-p.dom)*Math.pow(1-p.kfall,t-t0)*(1-Ks*(1-p.kleak))/Math.max(1e-9,1-p.kdom*(1-p.kleak)));
     // Innovation output is a gain like the extra output from adoption, less the wages of the people who still work in the young markets.
-    const Ni=N-wage*IJ*Yt,base=W-Wp+W2+dY+Ni,Lv=base*(1-p.pass)*p.lrate,Po=(base*(1-p.pass)-Lv)*fo,R=base*(1-p.pass)*(1-fo)*p.tax+pay+Lv+Gs,L=p.abg*(W+W2),Tw=p.q*W*(1-p.abg),cap=p.defmax*Yp;
-    const T=Math.min(Tw,Math.max(p.qmin/p.q*Tw||0,cap+R-L-Z)),need=Math.max(0,T+L+Z-R-cap),Pn=p.psh*Yt,Pc=Math.min(need,(1-p.pmin)*Pn),E=need-Pc,B=T+L+Z-R-Pc-E; // cuts: wage replacement first, then pensions, then other spending
-    const Hs=(W+W2)*(1-p.abg)-T+Pc,Gabs=Math.max(0,Cs+E-p.resp*p.pass*(base-p.iexp*Ni)),Y=Math.max(.3*Yp,Yp-p.mult*Gabs),G=Gabs/Y,qe=Tw>1e-9?p.q*T/Tw:p.q;
+    // Only output that found buyers turns into profit: the extra output counts with the share sold in the last step.
+    const Ni=(N-wage*IJ*Yt)*ys,base=W-Wp+W2+dY*ys+Ni,Lv=base*(1-p.pass)*p.lrate,Po=(base*(1-p.pass)-Lv)*fo,Pt=base*(1-p.pass)*(1-fo)*p.tax,Pd=Math.max(0,base*(1-p.pass)-Lv-Po-Pt),R=Pt+pay+Lv+Gs,L=p.abg*(W+W2),Tw=p.q*W*(1-p.abg),cap=p.defmax*Yp;
+    const T=Math.min(Tw,Math.max(p.qmin/p.q*Tw||0,cap+R-L-Z)),need=Math.max(0,T+L+Z-R-cap),Pn=p.psh*Yt,Pc=Math.min(need,(1-p.pmin)*Pn),E=need-Pc,B0=T+L+Z-R-Pc-E; // cuts: wage replacement first, then pensions, then other spending
+    // A surplus beyond the gap the state has anyway is paid out to households.
+    const Div=p.gsp*Math.max(0,-B0-bn),B=B0+Div;
+    // Demand: the extra output for the home market needs buyers. Households buy less (or more, with the payout), the state cuts,
+    // lower prices and the profits that stay at home and are spent buy the rest. What is left over is the demand gap.
+    const Hs=(W+W2)*(1-p.abg)-T+Pc-Div,Xs=dY*(1-p.eshare)+N*(1-p.iexp),Gabs=Math.max(0,Xs+Cs+E-p.resp*p.pass*(base-p.iexp*Ni)-p.cprof*Pd),Y=Math.max(.3*Yp,Yp-p.mult*Gabs),G=Gabs/Y,qe=Tw>1e-9?p.q*T/Tw:p.q;
     const mF=1-p.sigma*(1-F), mD=Math.max(0.2,1-p.phi*G), mP=1/(1+p.pol*Math.max(0,1-p.eshare*Math.max(0,X)/p.egive)*Math.max(0,A-p.theta)/p.theta);
     const mL=1-p.lbrake*p.lrate,kx=1-p.lexp*p.lrate; // automation levy: slows the changeover and reduces the cost advantage in exports
     const d=Ui.map((u,i)=>Math.max(0,F-u)/(tau[i]+p.law)*mF*mD*mP*mL*mH*mS*om*dt);
@@ -46,7 +52,7 @@ function simulate(p){
     if(dU<1e-6&&F-U<0.02) br='none';
     out.t.push(t);out.F.push(F);out.C.push(C);out.U.push(U);
     Ui.forEach((u,i)=>out.Us[i].push(u));
-    out.om.push(om);out.Hs.push(Hs/Y);out.Yl.push(1-Y/Yp);out.S.push(S/Y);out.P.push(pay/Y);out.ret.push(ret);out.Fr.push(Fr);out.Cr.push(Cr);out.Ur.push(UrT);Ur.forEach((u,i)=>out.Urs[i].push(u));out.V.push(Math.max(0,-Ar));out.Uf.push(Uf[0]);out.X.push(X);out.A.push(A);out.G.push(G);out.T.push(T/Y);out.B.push(B/Y);out.D.push(D/Y);out.R.push(R/Y);out.L.push(L/Y);out.E.push(E/Y);out.M.push(M);out.In.push(N/Y);out.Nx.push(p.iexp*N/Y);out.IJ.push(IJ);out.fo.push(fo);out.Ks.push(Ks);out.Po.push(Po/Y);out.Fi.push(ret*S/Y);out.NI.push(Y-Po+ret*S);out.h.push(h);out.Hj.push(Hj);out.NJ.push(NJ);out.Gs.push(Gs/Y);out.Lv.push(Lv/Y);out.Pc.push(Pc/Y);out.pen.push(Pn>0?1-Pc/Pn:1);out.Z.push(Z/Y);out.Y.push(Y);out.Yt.push(Yt);out.qe.push(qe);out.brake.push(br);D+=(B+contrib)*dt;S+=(ret*S-pay+contrib)*dt;
+    out.om.push(om);out.Hs.push(Hs/Y);out.Yl.push(1-Y/Yp);out.S.push(S/Y);out.P.push(pay/Y);out.ret.push(ret);out.Fr.push(Fr);out.Cr.push(Cr);out.Ur.push(UrT);Ur.forEach((u,i)=>out.Urs[i].push(u));out.V.push(Math.max(0,-Ar));out.Uf.push(Uf[0]);out.X.push(X);out.A.push(A);out.G.push(G);out.T.push(T/Y);out.B.push(B/Y);out.D.push(D/Y);out.R.push(R/Y);out.L.push(L/Y);out.E.push(E/Y);out.Dt.push((D0+D)/Y);out.Dn.push(D0/Yt);out.Bn.push(bn/Y);out.Div.push(Div/Y);out.Pd.push(Pd/Y);out.sold.push(dY+N>0?1-(Yp-Y)/(dY+N):1);out.M.push(M);out.In.push(N/Y);out.Nx.push(p.iexp*N/Y);out.IJ.push(IJ);out.fo.push(fo);out.Ks.push(Ks);out.Po.push(Po/Y);out.Fi.push(ret*S/Y);out.NI.push(Y-Po+ret*S);out.h.push(h);out.Hj.push(Hj);out.NJ.push(NJ);out.Gs.push(Gs/Y);out.Lv.push(Lv/Y);out.Pc.push(Pc/Y);out.pen.push(Pn>0?1-Pc/Pn:1);out.Z.push(Z/Y);out.Y.push(Y);out.Yt.push(Yt);out.qe.push(qe);out.brake.push(br);D+=(B+contrib)*dt;D0+=bn*dt;ys=dY+N>0?Math.max(0,1-p.mult*Gabs/(dY+N)):1;S+=(ret*S-pay+contrib)*dt;
     Ui=Ui.map((u,i)=>u+d[i]*sC); dU*=sC;
     const fb=1-p.fbrake*(1-mD*mP); // share of the domestic brakes that also applies abroad
     const df=Uf.map((u,i)=>Math.max(0,F-u)/((tau[i]+p.law)*p.fspeed)*mF*fb*mS*dt),Ufs=w[0]*Uf[0]+w[1]*Uf[1]+w[2]*Uf[2],dfs=w[0]*df[0]+w[1]*df[1]+w[2]*df[2];
@@ -56,14 +62,14 @@ function simulate(p){
     Ur=Ur.map((u,i)=>u+dr[i]*sr);Urf=Urf.map((u,i)=>u+drf[i]*srf);dUr*=sr;
     const xT=Math.max(-.5,Math.min(.9,p.elast*(p.eadv*(Uf[0]-kx*Ui[0])+p.eadvR*(Urf[0]-kx*Ur[0])))),dX=(xT-X)/3*dt;
     Uf=Uf.map((u,i)=>u+df[i]*sf);X+=dX;
-    Ar=Math.max(-.1,Ar+cog*(1-p.r)*dU+phys*(1-p.r)*dUr-p.rho*(1-UrT)*A*dt+p.eshare*dX-p.demog*(1-cog*U-phys*UrT)*dt+(.5*p.mult*Gabs/Yp-Ac));
+    Ar=Math.max(-.1,Ar+cog*(1-p.r)*dU+phys*(1-p.r)*dUr-p.rho*(1-UrT)*A*dt+p.eshare*dX-p.demog*(1-cog*U-phys*UrT)*dt+(.5*p.mult*Gabs/Yp*(1-cog*U-phys*UrT)-Ac));
     const dNJ=(p.eta*Math.max(0,Y/Yt-1-Qy)*(1-cog*U-phys*UrT)-NJ)/2*dt;NJ+=dNJ;Ar-=dNJ; // new work from growth, as far as people still do the work
     // New products and markets: growth on top of the trend that rises with adoption. Young markets employ people until they are automated too.
     // Every doubling lifts output by a fixed percentage, with a delay of about two years; the part that depends on the physical world only arrives as far as robots are in use.
     const dQ=(Math.pow(1+p.ix,dbl*(1-p.iphys*(1-UrT)))-Q)/2*dt;Q+=dQ;Qy+=Math.max(0,dQ)-Qy/5*dt;
     const dIJ=p.ihum*Math.min(Qy,Q-1)-IJ;IJ+=dIJ;Ar-=dIJ;
     if(A>p.hthr)h=Math.min(p.hmax,h+.02*dt);
-    Ac=.5*p.mult*Gabs/Yp;Cs+=(Hs-Cs)/p.sav*dt;pr+=(p.prem*Math.max(0,1-A/p.afull)-pr)/4*dt;om=(1+pr)/(1+p.prem);
+    Ac=.5*p.mult*Gabs/Yp*(1-cog*U-phys*UrT);Cs+=(Hs-Cs)/p.sav*dt;pr+=(p.prem*Math.max(0,1-A/p.afull)-pr)/4*dt;om=(1+pr)/(1+p.prem);
     Fr+=Math.LN2/p.hr*F*(1-Fr)*dt;
   }
   return out;

@@ -66,8 +66,9 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
 |---|---|---|---|---|
 | Ersparnisse überbrücken | `sav` | 2 Jahre | Setzung | Keine empirische Grundlage. |
-| Preissenkungen kommen im Konsum an | `resp` | 30 % | Setzung | Preissenkungen nützen nur Haushalten mit Einkommen, und diese geben den Gewinn nur teilweise aus. Entscheidet, ob eine Konsumlücke entsteht. |
-| Wirkung der Konsumlücke auf das BIP | `mult` | 1 | Setzung | Üblicher Bereich für Multiplikatoren liegt etwa zwischen 0,5 und 1,5. |
+| Preissenkungen kommen im Konsum an | `resp` | 80 % | Überschlag | Grobe Schätzung: Haushalte geben den größten Teil eines Kaufkraftgewinns wieder aus. Entscheidet mit darüber, ob die zusätzliche Produktion Käufer findet. |
+| Gewinne im Inland werden wieder ausgegeben | `cprof` | 60 % | Überschlag | Grobe Schätzung ohne Quelle. Entscheidet mit darüber, ob die zusätzliche Produktion Käufer findet: Bei 30 % bleibt dauerhaft ein Fünftel des BIP ungenutzt. |
+| Wirkung der Nachfragelücke auf das BIP | `mult` | 1 | Setzung | Üblicher Bereich für Multiplikatoren liegt etwa zwischen 0,5 und 1,5. |
 | Stärke der Nachfragebremse | `phi` | 2 | Setzung | Keine empirische Grundlage. |
 
 ## Löhne
@@ -94,6 +95,14 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Gewinne im Inland besteuerbar, heute | `dom` | 50 % | Setzung | Offen, ob die Gewinne bei ausländischen KI-Anbietern oder bei inländischen Anwendern anfallen. |
 | Steuersatz auf diese Gewinne | `tax` | 30 % | Setzung | Zwischen Körperschaftsteuer (23 %) und Gesamtbelastung ausgeschütteter Gewinne (rund 44 %). |
 | Staat behält von eingesparten eigenen Löhnen | `gsave` | 70 % | Setzung | Entspricht der Annahme im Export, dass KI rund 70 % der Lohnkosten spart. |
+| Staatsschuld heute | `debt0` | 82 % | Aus Suchergebnissen berechnet | Schuldenquote rund 82 % des BIP (Fiskalrat und BMF, Herbst 2026, aus Suchergebnissen). |
+| Haushaltslücke ohne KI, ohne Zinsen | `def0` | 1,5 % | Überschlag | Überschlag: Defizit rund 4 % des BIP, davon gleicht die Inflation real etwa 2 Punkte aus; abzüglich der realen Zinsen bleiben rund 1,5 %. Bleibt im Modell bis 2050 gleich. |
+
+## Überschüsse an die Haushalte
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Anteil der Überschüsse, der ausgezahlt wird | `gsp` | 100 % | Setzung | Politische Entscheidung. |
 
 ## Automatisierungsabgabe
 

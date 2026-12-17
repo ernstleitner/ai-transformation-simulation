@@ -66,8 +66,9 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Control | Id | Starting value | Status | Rationale |
 |---|---|---|---|---|
 | Savings bridge the gap | `sav` | 2 years | Judgement call | No empirical basis. |
-| Price cuts that reach consumption | `resp` | 30% | Judgement call | Price cuts only help households that have an income, and these spend only part of the gain. Decides whether a consumption gap appears at all. |
-| Effect of the consumption gap on GDP | `mult` | 1 | Judgement call | The usual range for multipliers is roughly 0.5 to 1.5. |
+| Price cuts that reach consumption | `resp` | 80% | Rough estimate | A rough estimate: households spend most of a gain in purchasing power again. One of the values that decide whether the additional output finds buyers. |
+| Profits at home that are spent again | `cprof` | 60% | Rough estimate | A rough estimate without a source. One of the values that decide whether the additional output finds buyers: at 30%, a fifth of GDP remains permanently unused. |
+| Effect of the demand gap on GDP | `mult` | 1 | Judgement call | The usual range for multipliers is roughly 0.5 to 1.5. |
 | Strength of the demand brake | `phi` | 2 | Judgement call | No empirical basis. |
 
 ## Wages
@@ -94,6 +95,14 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Profits taxable at home, today | `dom` | 50% | Judgement call | Open whether the profits accrue to foreign AI providers or to domestic users. |
 | Tax rate on these profits | `tax` | 30% | Judgement call | Between corporate income tax (23%) and the total burden on distributed profits (about 44%). |
 | Share of its own saved wages the state keeps | `gsave` | 70% | Judgement call | Matches the assumption in exports that AI saves about 70% of wage costs. |
+| Public debt today | `debt0` | 82% | Calculated from search results | Debt ratio of about 82% of GDP (Fiscal Advisory Council and Ministry of Finance, autumn 2026, from search results). |
+| Budget gap without AI, without interest | `def0` | 1.5% | Rough estimate | A rough calculation: a deficit of about 4% of GDP, of which inflation offsets about 2 points in real terms; less real interest, about 1.5% remains. Stays the same in the model until 2050. |
+
+## Surpluses to households
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Share of surpluses that is paid out | `gsp` | 100% | Judgement call | A political decision. |
 
 ## Automation levy
 

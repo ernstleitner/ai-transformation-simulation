@@ -31,11 +31,12 @@ The model advances in steps of a tenth of a year from the start of 2027 to 2050.
 | Shorter working hours | Above an unemployment threshold the remaining work is shared out, with or without wage compensation. |
 | Demography | Vacancies and retirements absorb displaced workers. |
 | Wages | The premium above collective agreements falls with unemployment; collectively agreed wages stay constant in real terms. |
-| Consumption | Follows the income loss with a delay, because savings bridge the gap. The consumption gap lowers GDP and slows the changeover. |
-| Public budget | Lost levies, wage replacement, interest, new revenue from automation profits, a ceiling on the budget gap. |
+| Consumption and demand | Additional output needs buyers: households (with a delay), lower prices and the profits spent at home. What finds no buyer is not produced; the demand gap lowers GDP, profits and taxes and slows the changeover. |
+| Public budget | Today’s public debt and existing budget gap as the starting point. Lost levies, wage replacement, interest, new revenue from automation profits, a ceiling on the budget gap. |
 | Automation levy | An extra levy on automation profits wherever they accrue; it slows the changeover and costs exports. |
 | Thinking power and innovation | Computing capacity beyond today’s human cognitive work: every doubling lifts output through new products and markets and speeds up the changeover; bottlenecks in the physical world, exports and jobs in young markets. |
 | Profit outflow and national income | The share of automation profits that goes to AI providers abroad falls as AI gets cheaper and domestic data centres are built; national income is GDP minus this outflow plus fund returns. |
+| Surpluses to households | Once the state earns more from the changeover than it needs, it covers its existing gap and pays the rest to households. |
 | Pensions | Cut after wage replacement and before other spending, down to a subsistence level, when the budget limit binds. |
 | Sovereign wealth fund | Debt-financed contributions, a return that depends on worldwide adoption, payouts to the budget. |
 | Export competition | Lagging behind faster countries costs exports, GDP and jobs. |
