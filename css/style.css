@@ -30,7 +30,7 @@ header p{margin:0;color:var(--ink2);max-width:70ch}
 .cols{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
 .controls{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
 .results{display:flex;flex-direction:column;gap:20px;min-width:0}
-.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}#policies{margin-top:8px;align-items:center}.plabel{font-size:.85rem;color:var(--ink2)}
 button{font:500 13px var(--font);color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:6px 10px;cursor:pointer}
 button:hover{background:var(--wash)}
 button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}

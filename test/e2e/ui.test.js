@@ -4,7 +4,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { CTL, SWITCH, PRESETS } = require('../../js/config.js');
+const { CTL, SWITCH, PRESETS, POLICY } = require('../../js/config.js');
 const { I18N } = require('../../js/i18n.js');
 
 let chromium;
@@ -156,6 +156,30 @@ test('switches: turning a mechanism off collapses it, hides its chart and change
   assert.ok(off.filter((t) => t.includes('| off |')).length >= 4);
   assert.equal(await page.locator('.card:visible').count(), 6);
   assert.ok(!/undefined|NaN/.test(await page.innerText('body')));
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test('policy scenarios: the buttons set the levers, switch everything on and mark the active one', opts, async () => {
+  const { page, errors, close } = await open('en');
+  assert.equal(await page.innerText('#policies .plabel'), I18N.en.policyLabel);
+  const start = await tiles(page);
+  await page.click('#sw_levy');
+  for (let i = 0; i < POLICY.length; i++) {
+    await page.click('#policy' + i);
+    assert.equal(await page.innerText('#policy' + i), I18N.en.policy[POLICY[i][0]][0]);
+    for (const [id, v] of Object.entries(POLICY[i][1])) assert.equal(+(await page.inputValue('#' + id)), v);
+    for (let k = 0; k < POLICY.length; k++) assert.equal(await page.getAttribute('#policy' + k, 'aria-pressed'), String(k === i));
+    assert.equal(await page.isChecked('#sw_levy'), true);
+    assert.equal(await page.getAttribute('#preset0', 'aria-pressed'), 'true', 'capability stays');
+  }
+  const t = await tiles(page);
+  assert.match(t[4], /12\.5%/);
+  await page.click('#sw_hours');
+  assert.equal(await page.getAttribute('#policy1', 'aria-pressed'), 'false', 'a switched-off mechanism is no longer the scenario');
+  await page.click('#reset');
+  assert.deepEqual(await tiles(page), start);
+  assert.equal(await page.getAttribute('#policy0', 'aria-pressed'), 'false');
   assert.deepEqual(errors, []);
   await close();
 });

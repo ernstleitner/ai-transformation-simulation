@@ -36,6 +36,12 @@ function buildControls(){
     b.addEventListener('click',()=>{for(const k in vals){$(k).value=vals[k];}update();});pre.append(b);});
   const rs=el('button',{type:'button',id:'reset'});TXT.push(()=>rs.textContent=T.reset);
   rs.addEventListener('click',()=>{for(const k in DEFS)$(k).value=DEFS[k];GROUPS.forEach(g=>setGroup(g,true));update();});pre.append(rs);
+  // policy scenarios: they set every policy lever and switch all mechanisms on, so that the result does not depend on earlier settings
+  const pol=el('div',{class:'presets',id:'policies'}),pl=el('span',{class:'plabel'});TXT.push(()=>pl.textContent=T.policyLabel);pol.append(pl);
+  POLICY.forEach(([key,vals],i)=>{const b=el('button',{type:'button',id:'policy'+i,'aria-pressed':'false'});
+    TXT.push(()=>{b.textContent=T.policy[key][0];b.title=T.policy[key][1];});
+    b.addEventListener('click',()=>{for(const k in vals){$(k).value=vals[k];}GROUPS.forEach(g=>setGroup(g,true));update();});pol.append(b);});
+  pre.after(pol);
   CTL.forEach(([key,items],gi)=>{
     const sw=SWITCH[key],g={key,open:gi===0};
     g.box=el('div',{class:'grp'});
@@ -86,6 +92,7 @@ function readParams(){
     if(SWITCH[key]&&!ON[key])Object.assign(p,SWITCH[key]);
   }
   PRESETS.forEach(([,vals],i)=>{$('preset'+i).setAttribute('aria-pressed',Object.keys(vals).every(k=>+$(k).value===vals[k]));});
+  POLICY.forEach(([,vals],i)=>{$('policy'+i).setAttribute('aria-pressed',GROUPS.every(g=>!g.sw||g.sw.checked)&&Object.keys(vals).every(k=>+$(k).value===vals[k]));});
   return p;
 }
 const YEARS=[];for(let y=2027;y<=2050;y++)YEARS.push(y);

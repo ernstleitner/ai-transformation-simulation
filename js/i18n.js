@@ -89,6 +89,7 @@ de:{
   eshare:['Anteil des BIP, der an Exporten hängt',''],
   egive:['BIP-Verlust, bei dem die Politik die Bremse aufgibt','Je mehr Exporte verloren gehen, desto schwächer wird die politische Bremse.']
  },
+ policyLabel:'Optimierte Politik:',policy:{maxni:['Höchstes Nationaleinkommen','Stellt die politischen Hebel so, dass das Nationaleinkommen 2050 möglichst hoch ist. Die Ausgangswerte bleiben.'],minun:['Geringste Arbeitslosigkeit','Stellt die politischen Hebel so, dass der Höchststand der zusätzlichen Arbeitslosigkeit möglichst niedrig ist. Die Ausgangswerte bleiben.']},
  presets:{asym:'Asymptotisch gegen 100 %',p95:'95 % ab Ende 2029',p100:'100 % ab Ende 2029',p80:'80 % ab Ende 2029'},
  brakes:{levy:'Abgabe',compute:'Rechenleistung',politics:'Politik',demand:'Nachfrage',immature:'Unreife KI',sectors:'Verzögerung der Sektoren',none:'keine'},
  tiles:{
@@ -244,6 +245,7 @@ en:{
   eshare:['Share of GDP that depends on exports',''],
   egive:['GDP loss at which politics gives up the brake','The more exports are lost, the weaker the political brake becomes.']
  },
+ policyLabel:'Optimised policy:',policy:{maxni:['Highest national income','Sets the policy levers so that national income in 2050 is as high as possible. The starting values stay.'],minun:['Lowest unemployment','Sets the policy levers so that the peak of additional unemployment is as low as possible. The starting values stay.']},
  presets:{asym:'Asymptotic towards 100%',p95:'95% from end of 2029',p100:'100% from end of 2029',p80:'80% from end of 2029'},
  brakes:{levy:'Levy',compute:'Computing power',politics:'Politics',demand:'Demand',immature:'Immature AI',sectors:'Sector delays',none:'none'},
  tiles:{

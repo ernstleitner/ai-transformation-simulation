@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { I18N } = require('../js/i18n.js');
-const { CTL, PRESETS } = require('../js/config.js');
+const { CTL, PRESETS, POLICY } = require('../js/config.js');
 
 const shape = (v) => {
   if (typeof v === 'function') return 'fn' + v.length;
@@ -44,6 +44,8 @@ for (const lang of ['de', 'en']) {
     }
     assert.equal(Object.keys(T.ctl).length, ids.length);
     for (const [key] of PRESETS) assert.ok(T.presets[key], key);
+    for (const [key] of POLICY) assert.ok(T.policy[key][0] && T.policy[key][1], key);
+    assert.equal(Object.keys(T.policy).length, POLICY.length);
     assert.equal(new Set(Object.values(T.ctl).map((c) => c[0])).size >= ids.length - 2, true, 'labels are distinct');
   });
 

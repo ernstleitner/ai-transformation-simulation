@@ -4,7 +4,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { simulate } = require('../js/model.js');
-const { defaultParams, PRESETS, SWITCH } = require('../js/config.js');
+const { defaultParams, PRESETS, POLICY, SWITCH } = require('../js/config.js');
+const { LEVERS, GOALS, grid, stats, search, optimise } = require('../tools/optimize.js');
 
 const EPS = 1e-9;
 const DT = 0.1;
@@ -577,4 +578,31 @@ test('regression: key results with all mechanisms switched off', () => {
   near(last(o.A), 0.162, 0.001);
   near(last(o.D), 0.170, 0.005);
   near(last(o.Y) - 1, 0.84, 0.01);
+});
+
+test('policy scenarios: each one beats the starting values and the other scenario on its own goal', () => {
+  const base = stats({});
+  const [ni, un] = POLICY.map(([, vals]) => stats(vals));
+  near(ni.income, 1.44, 0.01, 'highest national income');
+  near(un.unemployment, 0.125, 0.002, 'lowest peak unemployment');
+  assert.ok(ni.income > base.income + 0.3 && ni.income > un.income);
+  assert.ok(un.unemployment < base.unemployment - 0.15 && un.unemployment < ni.unemployment);
+  assert.ok(un.income < base.income, 'low unemployment is bought with less income');
+});
+
+test('policy scenarios: no single lever can be moved to a better value', () => {
+  for (const [key, vals] of POLICY) {
+    const best = GOALS[key](vals);
+    for (const id of LEVERS) for (const v of grid(id)) assert.ok(GOALS[key]({ ...vals, [id]: v }) <= best + 1e-9, `${key}: ${id}=${v}`);
+  }
+});
+
+test('policy scenarios: the search reproduces them and several starts never do worse than one', () => {
+  for (const [key, vals] of POLICY) {
+    const one = search(GOALS[key], 0);
+    const two = optimise(GOALS[key], 2);
+    assert.ok(two.score >= one.score);
+    assert.ok(two.score <= GOALS[key](vals) + 1e-9, 'the stored scenario is at least as good');
+    assert.deepEqual(Object.keys(two.vals), LEVERS);
+  }
 });

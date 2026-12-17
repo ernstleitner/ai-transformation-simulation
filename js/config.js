@@ -26,7 +26,10 @@ const CTL=[
 ];
 // Capability scenarios, in slider units.
 const PRESETS=[['asym',{F0:40,F1:60,Fm:80,F2:90,half:1}],['p95',{F0:40,F1:60,Fm:77.5,F2:95,half:0}],['p100',{F0:40,F1:60,Fm:80,F2:100,half:0}],['p80',{F0:40,F1:60,Fm:70,F2:80,half:0}]];
+// Policy scenarios, in slider units: found by tools/optimize.js. Only levers that politics can decide are set; all starting values stay.
+const POLICY=[['maxni',{law:0,hmax:40,hthr:2,hcomp:100,theta:6,pol:0,q:55,tax:30,lrate:0,lexp:50,defmax:1,qmin:40,pmin:65,kdomT:100,fin:5,fyears:23,fpay:4}],
+ ['minun',{law:5,hmax:40,hthr:2,hcomp:0,theta:3,pol:3,q:100,tax:30,lrate:60,lexp:0,defmax:1,qmin:40,pmin:65,kdomT:60,fin:5,fyears:23,fpay:4}]];
 // Mechanisms that can be switched off: group -> values the model receives while the switch is off.
 const SWITCH={comp:{C0:1},newwork:{eta:0},hours:{hmax:0},cons:{mult:0,phi:0},wage:{prem:0},pol:{pol:0},levy:{lrate:0},limit:{defmax:1e9},pens:{pmin:1},nat:{kfall:0,khalf:1e9},rob:{Cr0:0},demo:{demog:0,vac:0},fund:{fin:0},exp:{elast:0}};
 function defaultParams(){const p={U0:.03};for(const [,items] of CTL)for(const [id,,,,def,unit] of items)p[id]=unit==='%'?def/100:def;return p;}
-if(typeof module!=='undefined')module.exports={CTL,PRESETS,SWITCH,defaultParams};
+if(typeof module!=='undefined')module.exports={CTL,PRESETS,POLICY,SWITCH,defaultParams};

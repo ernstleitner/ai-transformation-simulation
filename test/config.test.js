@@ -2,7 +2,8 @@
 // Tests of the control definitions, scenarios and switches.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { CTL, PRESETS, SWITCH, defaultParams } = require('../js/config.js');
+const { CTL, PRESETS, POLICY, SWITCH, defaultParams } = require('../js/config.js');
+const { LEVERS } = require('../tools/optimize.js');
 
 const items = CTL.flatMap(([, list]) => list);
 const byId = new Map(items.map((c) => [c[0], c]));
@@ -35,6 +36,18 @@ test('scenarios only set known controls to reachable values', () => {
   }
   const first = PRESETS[0][1];
   for (const id in first) assert.equal(first[id], byId.get(id)[4], 'the first scenario is the default');
+});
+
+test('policy scenarios set every policy lever, and only those, to reachable values', () => {
+  assert.equal(new Set(POLICY.map(([k]) => k)).size, POLICY.length);
+  for (const [key, vals] of POLICY) {
+    assert.deepEqual(Object.keys(vals).sort(), [...LEVERS].sort(), key);
+    for (const [id, v] of Object.entries(vals)) {
+      const c = byId.get(id);
+      assert.ok(v >= c[1] && v <= c[2] && onGrid(v, c[1], c[3]), `${key}: ${id}`);
+    }
+  }
+  for (const id of PRESETS.flatMap(([, v]) => Object.keys(v))) assert.ok(!LEVERS.includes(id), 'capability is not a policy lever');
 });
 
 test('every switch belongs to a group and only sets controls of that group', () => {

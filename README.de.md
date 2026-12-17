@@ -12,6 +12,8 @@ Ein interaktives Rechenmodell für die Frage: Wie schnell ersetzt KI die Arbeit,
 
 Die Seite braucht keinen Server und keine Installation: `index.html` im Browser öffnen. Jeder Mechanismus hat einen Schalter und lässt sich zum Einstellen aufklappen; so sieht man, was er einzeln bewirkt. Das ⓘ neben jedem Mechanismus erklärt, was er tut und warum er im Modell ist. Jede Reglerbewegung rechnet das ganze Modell im Browser neu, es werden keine Daten gespeichert oder verschickt. Die Sprache richtet sich nach dem Browser und lässt sich rechts oben umstellen (`index.html#de`, `index.html#en`).
 
+Zwei Schaltflächen unter „Optimierte Politik“ stellen die Hebel, über die die Politik entscheidet (Regulierung, Arbeitszeit, Steuern, Abgabe, Lohnersatz, Rechenzentren, Staatsfonds), auf die Werte mit dem höchsten Nationaleinkommen 2050 oder mit dem niedrigsten Höchststand der zusätzlichen Arbeitslosigkeit. Alle Ausgangswerte bleiben. `node tools/optimize.js` rechnet beide Sätze nach. Es sind Optima dieses Modells, keine Empfehlungen: Das Modell kennt weder Risiko noch die Grenzen dessen, was sich am Markt finanzieren lässt.
+
 Über GitHub Pages lässt sich die Seite öffentlich bereitstellen: in den Einstellungen des Repositorys unter „Pages“ den Hauptzweig als Quelle wählen.
 
 ## Was das Modell abbildet
@@ -60,6 +62,7 @@ Die Formeln stehen auf der Seite unter „So rechnet das Modell“ und in `js/mo
 | `css/style.css` | Gestaltung für helles und dunkles Farbschema |
 | `docs/ANNAHMEN.md`, `docs/ASSUMPTIONS.md` | Jeder Ausgangswert mit Status und Begründung, erzeugt |
 | `tools/assumptions.js` | Erzeugt die Listen der Annahmen |
+| `tools/optimize.js` | Findet die zwei Politik-Szenarien: höchstes Nationaleinkommen und geringste Arbeitslosigkeit |
 | `test/` | Unit-Tests; `test/e2e/` Browser-Tests |
 
 ## Entwickeln
