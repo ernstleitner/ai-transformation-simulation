@@ -91,7 +91,7 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Abgaben auf Löhne | `abg` | 47 % | Aus Suchergebnissen berechnet | Steuerkeil für Durchschnittsverdiener 47,1 % (OECD, Taxing Wages 2026, zitiert nach WKO). |
 | Staat will vom verlorenen Nettolohn ersetzen | `q` | 55 % | Aus dem Gedächtnis, nicht geprüft | Grundbetrag des Arbeitslosengeldes: 55 % des Nettoeinkommens. |
 | Ersparnis geht über Preise an Kunden | `pass` | 30 % | Setzung | Hängt vom Wettbewerb ab. |
-| Gewinne im Inland besteuerbar | `dom` | 50 % | Setzung | Offen, ob die Gewinne bei ausländischen KI-Anbietern oder bei inländischen Anwendern anfallen. |
+| Gewinne im Inland besteuerbar, heute | `dom` | 50 % | Setzung | Offen, ob die Gewinne bei ausländischen KI-Anbietern oder bei inländischen Anwendern anfallen. |
 | Steuersatz auf diese Gewinne | `tax` | 30 % | Setzung | Zwischen Körperschaftsteuer (23 %) und Gesamtbelastung ausgeschütteter Gewinne (rund 44 %). |
 | Staat behält von eingesparten eigenen Löhnen | `gsave` | 70 % | Setzung | Entspricht der Annahme im Export, dass KI rund 70 % der Lohnkosten spart. |
 
@@ -99,7 +99,7 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
 |---|---|---|---|---|
-| Satz der Abgabe | `lrate` | 5 % | Setzung | Politische Entscheidung. Mit den übrigen Ausgangswerten reichen etwa 5 %, um Kürzungen bei Lohnersatz und Pensionen zu vermeiden. |
+| Satz der Abgabe | `lrate` | 5 % | Setzung | Politische Entscheidung. Bleibt der Auslandsanteil der Gewinne beim heutigen Wert, reichen etwa 5 %, um Kürzungen bei Lohnersatz und Pensionen zu vermeiden. Sinkt er wie im Baustein Gewinnabfluss angenommen, kommt der Haushalt auch ohne Abgabe aus. |
 | Abgabe bremst die Umstellung | `lbrake` | 50 % | Setzung | Keine empirische Grundlage. |
 | Abgabe schmälert den Kostenvorteil im Export | `lexp` | 50 % | Setzung | Hängt davon ab, ob die Abgabe wie eine Umsatzsteuer an der Grenze ausgeglichen wird. |
 
@@ -124,6 +124,16 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Wachstum ohne KI pro Jahr | `trend` | 1 % | Aus Suchergebnissen berechnet | WIFO erwartet mittelfristig 1,0 bis 1,1 % Wachstum pro Jahr und ein Trendwachstum von 0,9 %; das IHS schätzt das Potenzialwachstum auf 0,8 %. |
 | BIP-Zuwachs je Prozentpunkt Umsetzung | `beta` | 0,5 | Setzung | Die einflussreichste Annahme im Finanzteil. Deutlich vorsichtiger als Modelle wie GATE von Epoch AI. |
 | Realzins auf die Staatsschuld | `zins` | 0,5 % | Aus Suchergebnissen berechnet | Rendite zehnjähriger Bundesanleihen 2,7 % (Jänner 2026) abzüglich der für 2026 erwarteten Inflation von 2,2 bis 2,4 %. |
+
+## Gewinnabfluss und eigene Rechenzentren
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Auslandsanteil der Gewinne sinkt pro Jahr | `kfall` | 10 % | Szenario | Szenario-Annahme. Die Preise für gleiche KI-Leistung sind zuletzt um ein Vielfaches pro Jahr gefallen (aus dem Gedächtnis, nicht nachgeschlagen). Der Anteil der Anbieter am Gewinn sinkt langsamer, weil der Verbrauch je Aufgabe steigt und wenige Anbieter den Markt halten. |
+| KI-Leistung aus Rechenzentren im Inland heute | `kdom` | 5 % | Überschlag | Grobe Schätzung: Österreich hat kaum Rechenzentren für große KI-Modelle. |
+| KI-Leistung aus Rechenzentren im Inland, Ziel | `kdomT` | 60 % | Setzung | Politische und unternehmerische Entscheidung. Begrenzt durch Strom, Flächen und Kapital. |
+| Halber Weg zum Ziel nach | `khalf` | 6 Jahre | Überschlag | Grobe Schätzung für Bau, Stromanschluss und Genehmigung großer Rechenzentren. Die Kosten des Aufbaus sind nicht eingerechnet. |
+| Von inländischen Rechenzentren fließt trotzdem ab | `kleak` | 50 % | Überschlag | Grobe Schätzung: Chips und die führenden Modelle kommen aus dem Ausland. |
 
 ## Roboter
 

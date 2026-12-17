@@ -18,8 +18,9 @@ const presetParams = (vals) => Object.fromEntries(Object.entries(vals).map(([k, 
 const ALL_OFF = Object.assign({}, ...Object.values(SWITCH));
 // the budget tests look at what happens when the money is missing, so they run without the automation levy, without the state's own savings
 // and without the two mechanisms that lower unemployment
-const tight = (over = {}) => run({ lrate: 0, gsave: 0, eta: 0, hmax: 0, ...over });
-const noLevy = (over = {}) => run({ lrate: 0, ...over });
+const NAT_OFF = { kfall: 0, khalf: 1e9 };
+const tight = (over = {}) => run({ ...NAT_OFF, lrate: 0, gsave: 0, eta: 0, hmax: 0, ...over });
+const noLevy = (over = {}) => run({ ...NAT_OFF, lrate: 0, ...over });
 
 test('structure: all series are finite and have 231 points', () => {
   const o = run();
@@ -481,12 +482,81 @@ test('regression: key results of the default scenario', () => {
   near(last(o.Gs), 0.020, 0.001, 'saved wages of the state');
   near(last(o.Lv), 0.020, 0.001, 'automation levy');
   near(last(o.S), 0.14, 0.005, 'fund');
-  near(max(o.D), 0.051, 0.005, 'peak debt');
-  near(last(o.D), 0.031, 0.005, 'debt');
+  near(max(o.D), 0.012, 0.005, 'peak debt');
+  near(last(o.D), -0.551, 0.01, 'debt');
+  near(last(o.fo), 0.033, 0.002, 'foreign share of profits');
+  near(max(o.Po), 0.036, 0.002, 'peak outflow');
+  near(last(o.NI) - 1, 1.08, 0.01, 'national income');
   near(max(o.X), 0.073, 0.001, 'export loss');
   near(max(o.G), 0.001, 0.001, 'consumption gap');
   near(1 - last(o.om), 0.128, 0.001, 'wage decline');
   near(last(o.Y) - 1, 1.09, 0.01, 'GDP');
+});
+
+test('outflow: switched off, the foreign share of the profits stays at the value of today', () => {
+  const p = defaultParams();
+  const o = run(SWITCH.nat);
+  assert.ok(all(o.fo, (v) => Math.abs(v - (1 - p.dom)) < 1e-6));
+  assert.ok(all(o.Ks, (v) => Math.abs(v - p.kdom) < 1e-6));
+  near(last(o.D), 0.031, 0.005, 'debt as before the mechanism existed');
+});
+
+test('outflow: the foreign share starts at the value of today and falls with cheaper AI and domestic data centres', () => {
+  const p = defaultParams();
+  const o = run();
+  near(o.fo[0], 1 - p.dom, EPS);
+  assert.ok(o.fo.every((v, i) => i === 0 || v < o.fo[i - 1]), 'falls every step');
+  const onlyPrice = run({ khalf: 1e9 });
+  near(onlyPrice.fo[10] / onlyPrice.fo[0], 1 - p.kfall, 1e-6, 'one year of price decline');
+  const onlyCentres = run({ kfall: 0 });
+  near(last(onlyCentres.fo), (1 - p.dom) * (1 - last(o.Ks) * (1 - p.kleak)) / (1 - p.kdom * (1 - p.kleak)), EPS);
+  assert.ok(last(onlyCentres.fo) < 1 - p.dom && last(onlyCentres.fo) > last(o.fo));
+});
+
+test('outflow: domestic data centres approach their target, halfway after the chosen time', () => {
+  const p = defaultParams();
+  const o = run();
+  near(o.Ks[0], p.kdom, EPS);
+  near(o.Ks[at(o, 2027 + p.khalf)], (p.kdom + p.kdomT) / 2, 1e-6);
+  assert.ok(last(o.Ks) < p.kdomT && last(o.Ks) > 0.9 * p.kdomT);
+  assert.ok(o.Ks.every((v, i) => i === 0 || v > o.Ks[i - 1]));
+});
+
+test('outflow: more domestic data centres keep more profit, revenue and income at home', () => {
+  const few = run({ kfall: 0, kdomT: 0.05 });
+  const many = run({ kfall: 0, kdomT: 0.9 });
+  assert.ok(last(many.Po) < last(few.Po));
+  assert.ok(last(many.R) > last(few.R));
+  assert.ok(last(many.D) < last(few.D));
+  assert.ok(last(many.NI) > last(few.NI));
+  const leaky = run({ kfall: 0, kdomT: 0.9, kleak: 1 });
+  assert.ok(all(leaky.fo, (v) => Math.abs(v - 0.5) < EPS), 'data centres that pass everything on abroad change nothing');
+});
+
+test('outflow: national income is GDP minus the outflow plus the returns of the fund', () => {
+  for (const o of [run(), run(SWITCH.nat), run(ALL_OFF)]) {
+    near(o.NI[0], 1, EPS);
+    o.NI.forEach((v, i) => near(v, o.Y[i] * (1 - o.Po[i] + o.Fi[i]), 1e-9));
+    assert.ok(all(o.Po, (v) => v >= 0) && all(o.Fi, (v) => v >= 0));
+  }
+  const noFund = run({ ...SWITCH.fund, ...SWITCH.nat });
+  assert.ok(noFund.NI.every((v, i) => v <= noFund.Y[i] + EPS), 'without a fund national income cannot exceed GDP');
+  assert.ok(last(noFund.NI) < 0.9 * last(noFund.Y));
+});
+
+test('outflow: the outflow is taken after the automation levy', () => {
+  const o = run({ ...SWITCH.nat, lbrake: 0, lexp: 0, lrate: 0.2 });
+  const i = at(o, 2040);
+  near(o.Po[i], (o.Lv[i] / 0.2 - o.Lv[i]) * 0.5, 1e-9);
+});
+
+test('outflow: extreme settings stay within bounds', () => {
+  for (const over of [{ kdom: 1, kleak: 0 }, { kdom: 1, kdomT: 0, kleak: 0 }, { kdom: 0.9, kdomT: 0, kleak: 0, dom: 0 }, { kfall: 0.5 }, { dom: 1 }]) {
+    const o = run(over);
+    assert.ok(all(o.fo, (v) => v >= 0 && v <= 1), JSON.stringify(over));
+    assert.ok(all(o.NI, Number.isFinite));
+  }
+  assert.equal(max(run({ kdom: 0.9, kdomT: 0, kleak: 0, dom: 0 }).fo), 1);
 });
 
 test('regression: key results without the automation levy', () => {

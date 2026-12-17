@@ -32,6 +32,7 @@ Das Modell rechnet in Schritten von einem Zehnteljahr von Anfang 2027 bis 2050.
 | Konsum | Folgt dem Einkommensverlust verzögert, weil Ersparnisse überbrücken. Die Konsumlücke senkt das BIP und bremst die Umstellung. |
 | Staatshaushalt | Entgangene Abgaben, Lohnersatz, Zinsen, neue Einnahmen aus Automatisierungsgewinnen, Obergrenze für die Haushaltslücke. |
 | Automatisierungsabgabe | Zusätzliche Abgabe auf Automatisierungsgewinne, gleich wo sie anfallen; sie bremst die Umstellung und kostet Exporte. |
+| Gewinnabfluss und Nationaleinkommen | Der Anteil der Automatisierungsgewinne, der an KI-Anbieter im Ausland geht, sinkt mit billigerer KI und eigenen Rechenzentren; das Nationaleinkommen ist das BIP minus diesen Abfluss plus Fondserträge. |
 | Pensionen | Werden nach dem Lohnersatz und vor anderen Ausgaben gekürzt, höchstens bis zum Existenzminimum, wenn die Haushaltsgrenze greift. |
 | Staatsfonds | Schuldenfinanzierte Einzahlungen, Rendite abhängig von der weltweiten Umsetzung, Ausschüttung an den Haushalt. |
 | Exportwettbewerb | Rückstand gegenüber einem schneller umstellenden Ausland kostet Exporte, BIP und Stellen. |
@@ -44,7 +45,7 @@ Die Formeln stehen auf der Seite unter „So rechnet das Modell“ und in `js/mo
 - **Preise und Löhne entstehen nicht aus Angebot und Nachfrage.** Sie folgen festen Regeln mit einstellbaren Reglern.
 - **Das Wachstum ist eine Setzung.** Der Regler „BIP-Zuwachs je Prozentpunkt Umsetzung“ entscheidet über die Finanzierbarkeit und ist deutlich vorsichtiger gesetzt als in Modellen wie [GATE](https://epoch.ai/gate) von Epoch AI.
 - **Es gibt kein Risiko und keine Zufälle.** Rezessionen, Kurseinbrüche oder politische Brüche kommen nicht vor.
-- **Nicht enthalten** sind die Kosten der Roboter im Vergleich zum Lohn, die Wirkung der Alterung auf Pensionen und Trendwachstum sowie Zuwanderung als eigene Größe.
+- **Nicht enthalten** sind die Kosten der Roboter im Vergleich zum Lohn, die Kosten für den Aufbau der Rechenzentren, die Wirkung der Alterung auf Pensionen und Trendwachstum sowie Zuwanderung als eigene Größe.
 - **Mehrere österreichische Ausgangswerte sind nicht gegen die Originalquellen geprüft.**
 
 ## Aufbau

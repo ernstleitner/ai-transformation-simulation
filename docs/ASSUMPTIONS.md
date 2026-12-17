@@ -91,7 +91,7 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Levies on wages | `abg` | 47% | Calculated from search results | Tax wedge for an average earner of 47.1% (OECD, Taxing Wages 2026, as cited by the Austrian Economic Chamber). |
 | Share of the lost net wage the state wants to replace | `q` | 55% | From memory, not verified | Basic amount of unemployment benefit: 55% of net income. |
 | Savings passed on to customers through prices | `pass` | 30% | Judgement call | Depends on competition. |
-| Profits taxable at home | `dom` | 50% | Judgement call | Open whether the profits accrue to foreign AI providers or to domestic users. |
+| Profits taxable at home, today | `dom` | 50% | Judgement call | Open whether the profits accrue to foreign AI providers or to domestic users. |
 | Tax rate on these profits | `tax` | 30% | Judgement call | Between corporate income tax (23%) and the total burden on distributed profits (about 44%). |
 | Share of its own saved wages the state keeps | `gsave` | 70% | Judgement call | Matches the assumption in exports that AI saves about 70% of wage costs. |
 
@@ -99,7 +99,7 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 
 | Control | Id | Starting value | Status | Rationale |
 |---|---|---|---|---|
-| Rate of the levy | `lrate` | 5% | Judgement call | A political decision. With the other starting values about 5% is enough to avoid cuts in wage replacement and pensions. |
+| Rate of the levy | `lrate` | 5% | Judgement call | A political decision. If the foreign share of the profits stays at today’s value, about 5% is enough to avoid cuts in wage replacement and pensions. If it falls as assumed in the profit outflow block, the budget manages without the levy. |
 | Levy slows the changeover | `lbrake` | 50% | Judgement call | No empirical basis. |
 | Levy reduces the cost advantage in exports | `lexp` | 50% | Judgement call | Depends on whether the levy is adjusted at the border like VAT. |
 
@@ -124,6 +124,16 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Growth without AI per year | `trend` | 1% | Calculated from search results | WIFO expects medium-term growth of 1.0 to 1.1% a year and trend growth of 0.9%; IHS estimates potential growth at 0.8%. |
 | GDP gain per percentage point of adoption | `beta` | 0.5 | Judgement call | The most influential assumption in the fiscal part. Much more cautious than models such as GATE by Epoch AI. |
 | Real interest rate on public debt | `zins` | 0.5% | Calculated from search results | Yield of ten-year federal bonds of 2.7% (January 2026) minus the inflation of 2.2 to 2.4% expected for 2026. |
+
+## Profit outflow and domestic data centres
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Foreign share of the profits falls per year | `kfall` | 10% | Scenario | A scenario assumption. Prices for the same AI service have recently fallen several-fold per year (from memory, not looked up). The providers’ share of the profit falls more slowly, because use per task rises and a few providers hold the market. |
+| AI services from domestic data centres today | `kdom` | 5% | Rough estimate | A rough estimate: Austria has hardly any data centres for large AI models. |
+| AI services from domestic data centres, target | `kdomT` | 60% | Judgement call | A political and business decision. Limited by electricity, sites and capital. |
+| Halfway to the target after | `khalf` | 6 years | Rough estimate | A rough estimate for building, grid connection and permits of large data centres. The cost of building them is not included. |
+| Share of domestic data centres’ revenue that still flows abroad | `kleak` | 50% | Rough estimate | A rough estimate: chips and the leading models come from abroad. |
 
 ## Robots
 

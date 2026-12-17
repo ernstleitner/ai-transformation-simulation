@@ -36,11 +36,11 @@ for (const lang of ['de', 'en']) {
     assert.equal(await page.title(), 'AI Transformation Simulation');
     assert.equal(await page.innerText('h1'), 'AI Transformation Simulation');
     assert.equal(await page.innerText('header .tag'), T.tagline);
-    assert.equal((await tiles(page)).length, 16);
+    assert.equal((await tiles(page)).length, 18);
     assert.equal(await page.locator('.plot svg').count(), 9);
     assert.equal(await page.locator('#tbl tr').count(), 25);
     assert.equal(await page.locator('#tbl th').count(), T.cols.length);
-    assert.equal(await page.locator('.model li').count(), 20);
+    assert.equal(await page.locator('.model li').count(), 21);
     assert.equal(await page.locator('.grp').count(), CTL.length);
     assert.equal(await page.locator('.sw').count(), Object.keys(SWITCH).length);
     assert.equal(await page.locator('input[type=range]').count(), CTL.reduce((s, [, l]) => s + l.length, 0));
@@ -156,6 +156,23 @@ test('switches: turning a mechanism off collapses it, hides its chart and change
   assert.ok(off.filter((t) => t.includes('| off |')).length >= 4);
   assert.equal(await page.locator('.card:visible').count(), 6);
   assert.ok(!/undefined|NaN/.test(await page.innerText('body')));
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test('profit outflow: national income is shown next to GDP, and the switch freezes the foreign share', opts, async () => {
+  const { page, errors, close } = await open('en');
+  const L = I18N.en.tiles;
+  let t = await tiles(page);
+  assert.ok(t[15].startsWith(L.out + ' | '), t[15]);
+  assert.ok(t[17].startsWith(L.ni + ' | +'), t[17]);
+  const ni = t[17];
+  assert.equal(await page.locator('#c5 svg path[fill=none]').count(), 3, 'trend, GDP and national income');
+  await page.click('#sw_nat');
+  t = await tiles(page);
+  assert.ok(t[15].includes('| off |') && t[15].includes('50%'), t[15]);
+  assert.notEqual(t[17], ni, 'national income changes');
+  assert.equal(await page.locator('#tbl th').nth(25).textContent(), I18N.en.cols[25]);
   assert.deepEqual(errors, []);
   await close();
 });

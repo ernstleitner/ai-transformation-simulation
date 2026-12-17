@@ -49,7 +49,7 @@ for (const lang of ['de', 'en']) {
 
   test(`${lang}: brakes, table columns and chart sections are complete`, () => {
     for (const b of ['levy', 'compute', 'politics', 'demand', 'immature', 'sectors', 'none']) assert.ok(T.brakes[b], b);
-    assert.equal(T.cols.length, 26);
+    assert.equal(T.cols.length, 28);
     for (const id of ['c1', 'c2', 'cR', 'c7', 'c3', 'c9', 'c4', 'c6', 'c5']) assert.equal(T.sections[id].length, 3, id);
   });
 
@@ -80,7 +80,7 @@ for (const lang of ['de', 'en']) {
       }
       assert.ok(!/<script|on\w+=/i.test(html));
     }
-    assert.equal((T.model.match(/<li>/g) || []).length, 20);
+    assert.equal((T.model.match(/<li>/g) || []).length, 21);
   });
 }
 

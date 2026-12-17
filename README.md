@@ -32,6 +32,7 @@ The model advances in steps of a tenth of a year from the start of 2027 to 2050.
 | Consumption | Follows the income loss with a delay, because savings bridge the gap. The consumption gap lowers GDP and slows the changeover. |
 | Public budget | Lost levies, wage replacement, interest, new revenue from automation profits, a ceiling on the budget gap. |
 | Automation levy | An extra levy on automation profits wherever they accrue; it slows the changeover and costs exports. |
+| Profit outflow and national income | The share of automation profits that goes to AI providers abroad falls as AI gets cheaper and domestic data centres are built; national income is GDP minus this outflow plus fund returns. |
 | Pensions | Cut after wage replacement and before other spending, down to a subsistence level, when the budget limit binds. |
 | Sovereign wealth fund | Debt-financed contributions, a return that depends on worldwide adoption, payouts to the budget. |
 | Export competition | Lagging behind faster countries costs exports, GDP and jobs. |
@@ -44,7 +45,7 @@ The formulas are on the page under “How the model works” and in `js/model.js
 - **Prices and wages do not arise from supply and demand.** They follow fixed rules with adjustable controls.
 - **Growth is an assumption.** The control “GDP gain per percentage point of adoption” decides whether the changeover can be financed, and it is set much more cautiously than in models such as [GATE](https://epoch.ai/gate) by Epoch AI.
 - **There is no risk and no chance.** Recessions, market crashes or political ruptures do not occur.
-- **Not included** are the cost of robots compared with wages, the effect of ageing on pensions and trend growth, and immigration as a separate quantity.
+- **Not included** are the cost of robots compared with wages, the cost of building data centres, the effect of ageing on pensions and trend growth, and immigration as a separate quantity.
 - **Several Austrian starting values have not been checked against the original sources.**
 
 ## Structure
