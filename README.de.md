@@ -29,6 +29,7 @@ Das Modell rechnet in Schritten von einem Zehnteljahr von Anfang 2027 bis 2050.
 | Löhne | Die Überzahlung über Kollektivvertrag sinkt mit der Arbeitslosigkeit, die Kollektivvertragslöhne bleiben real gleich. |
 | Konsum | Folgt dem Einkommensverlust verzögert, weil Ersparnisse überbrücken. Die Konsumlücke senkt das BIP und bremst die Umstellung. |
 | Staatshaushalt | Entgangene Abgaben, Lohnersatz, Zinsen, neue Einnahmen aus Automatisierungsgewinnen, Obergrenze für die Haushaltslücke. |
+| Automatisierungsabgabe | Zusätzliche Abgabe auf Automatisierungsgewinne, gleich wo sie anfallen; sie bremst die Umstellung und kostet Exporte. |
 | Pensionen | Werden nach dem Lohnersatz und vor anderen Ausgaben gekürzt, höchstens bis zum Existenzminimum, wenn die Haushaltsgrenze greift. |
 | Staatsfonds | Schuldenfinanzierte Einzahlungen, Rendite abhängig von der weltweiten Umsetzung, Ausschüttung an den Haushalt. |
 | Exportwettbewerb | Rückstand gegenüber einem schneller umstellenden Ausland kostet Exporte, BIP und Stellen. |

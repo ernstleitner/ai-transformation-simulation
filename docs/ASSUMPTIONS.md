@@ -79,6 +79,14 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Profits taxable at home | `dom` | 50% | Judgement call | Open whether the profits accrue to foreign AI providers or to domestic users. |
 | Tax rate on these profits | `tax` | 30% | Judgement call | Between corporate income tax (23%) and the total burden on distributed profits (about 44%). |
 
+## Automation levy
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Rate of the levy | `lrate` | 15% | Judgement call | A political decision. With the other starting values about 15% is enough to avoid cuts in wage replacement and pensions. |
+| Levy slows the changeover | `lbrake` | 50% | Judgement call | No empirical basis. |
+| Levy reduces the cost advantage in exports | `lexp` | 50% | Judgement call | Depends on whether the levy is adjusted at the border like VAT. |
+
 ## Budget limit
 
 | Control | Id | Starting value | Status | Rationale |

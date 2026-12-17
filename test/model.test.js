@@ -16,6 +16,8 @@ const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg || ''}
 const at = (o, year) => Math.round((year - 2027) * 10);
 const presetParams = (vals) => Object.fromEntries(Object.entries(vals).map(([k, v]) => [k, k === 'half' ? v : v / 100]));
 const ALL_OFF = Object.assign({}, ...Object.values(SWITCH));
+// the budget tests look at what happens when the money is missing, so they run without the automation levy
+const tight = (over = {}) => run({ lrate: 0, ...over });
 
 test('structure: all series are finite and have 231 points', () => {
   const o = run();
@@ -41,7 +43,7 @@ test('structure: the model is deterministic and does not change its input', () =
 });
 
 test('structure: brake codes are from the known set', () => {
-  const known = new Set(['compute', 'politics', 'demand', 'immature', 'sectors', 'none']);
+  const known = new Set(['levy', 'compute', 'politics', 'demand', 'immature', 'sectors', 'none']);
   for (const over of [{}, ALL_OFF, { F0: 1, F1: 1, Fm: 1, F2: 1, half: 0, C0: 1 }]) {
     assert.ok(all(run(over).brake, (b) => known.has(b)));
   }
@@ -222,40 +224,41 @@ test('budget: the gap is replacement + lost levies + interest − revenue − cu
 
 test('budget: the limit is respected, replacement is cut first, other spending second', () => {
   const p = defaultParams();
-  const o = run();
+  const o = tight({ pmin: 0.9 });
+  assert.ok(max(o.Pc) > 0 && max(o.E) > 0, 'the scenario reaches every stage of cuts');
   o.t.forEach((_, i) => {
     assert.ok(o.B[i] <= p.defmax * 1.05 + 1e-9, `gap above the limit at ${o.t[i]}`); // B is measured against Y, the limit against potential GDP
     assert.ok(o.qe[i] <= p.q + EPS);
     if (o.Pc[i] > 1e-12) near(o.qe[i], p.qmin, 1e-9, 'pensions are only cut once replacement is at its minimum');
-    if (o.E[i] > 1e-12) near(o.pen[i], p.pmin, 1e-9, 'other spending is only cut once pensions are at their minimum');
-    assert.ok(o.pen[i] >= p.pmin - EPS && o.pen[i] <= 1 + EPS, 'pensions stay between their minimum and today');
+    if (o.E[i] > 1e-12) near(o.pen[i], 0.9, 1e-9, 'other spending is only cut once pensions are at their minimum');
+    assert.ok(o.pen[i] >= 0.9 - EPS && o.pen[i] <= 1 + EPS, 'pensions stay between their minimum and today');
     assert.ok(o.qe[i] >= p.qmin - EPS, 'replacement never falls below its minimum');
   });
 });
 
 test('budget: the minimum wage replacement shifts the cuts to other spending', () => {
-  const none = run({ qmin: 0, pmin: 1 }), floor = run({ qmin: 0.4, pmin: 1 });
+  const none = tight({ qmin: 0, pmin: 1 }), floor = tight({ qmin: 0.4, pmin: 1 });
   near(Math.min(...none.qe), 0, 1e-9);
   near(Math.min(...floor.qe), 0.4, 1e-9);
   assert.ok(max(floor.E) > max(none.E));
   assert.ok(max(floor.B) <= 0.0105, 'the limit still holds');
-  near(Math.min(...run({ qmin: 1 }).qe), 0.55, 1e-9, 'a minimum above the intended value pays the intended value');
+  near(Math.min(...tight({ qmin: 1 }).qe), 0.55, 1e-9, 'a minimum above the intended value pays the intended value');
   assert.ok(run({ q: 0 }).Y.every(Number.isFinite), 'no replacement at all stays valid');
 });
 
 test('pensions: are cut after wage replacement and before other spending', () => {
   const p = defaultParams();
-  const off = run({ pmin: 1 }), on = run();
+  const off = tight({ pmin: 1 }), on = tight();
   assert.ok(all(off.Pc, (v) => v === 0) && all(off.pen, (v) => v === 1), 'switched off: untouched');
   assert.ok(max(on.Pc) > 0.02, 'pensions are cut');
   assert.ok(max(on.E) < max(off.E), 'other spending is cut less');
   on.t.forEach((_, i) => near(on.Pc[i] * on.Y[i], (1 - on.pen[i]) * p.psh * on.Yt[i], 1e-9, 'cut = share of trend pensions'));
-  assert.ok(Math.min(...run({ pmin: 0.9 }).pen) >= 0.9 - EPS);
-  assert.ok(max(run({ psh: 0.05 }).Pc) < max(on.Pc), 'a smaller pension block offers less to cut');
+  near(Math.min(...tight({ pmin: 0.9 }).pen), 0.9, 1e-9);
+  assert.ok(max(tight({ psh: 0.05 }).Pc) < max(on.Pc), 'a smaller pension block offers less to cut');
 });
 
 test('pensions: cuts are an income loss of households and reach consumption with a delay', () => {
-  const off = run({ pmin: 1 }), on = run();
+  const off = tight({ pmin: 1 }), on = tight();
   const i = on.Pc.findIndex((v) => v > 0.005);
   assert.ok(on.Hs[i] > off.Hs[i], 'household income falls');
   assert.ok(on.G[i] <= off.G[i] + 1e-6, 'the consumption gap follows later than with direct spending cuts');
@@ -268,10 +271,42 @@ test('pensions: no cuts without a budget limit', () => {
   assert.ok(all(run({ psh: 0 }).pen, (v) => v === 1), 'no pension block: nothing to cut');
 });
 
+test('levy: revenue is the rate times the automation profit and grows with the changeover', () => {
+  const p = defaultParams();
+  const o = run();
+  assert.equal(o.Lv[0], 0);
+  assert.ok(all(o.Lv, (v, i) => i === 0 || v >= o.Lv[i - 1] - 1e-4), 'grows with adoption');
+  assert.ok(last(o.Lv) > 0.04);
+  o.t.forEach((_, i) => assert.ok(o.R[i] >= o.Lv[i] - EPS, 'the levy is part of the new revenue'));
+  near(last(run({ lrate: 0.3, lbrake: 0, lexp: 0 }).Lv) / last(run({ lrate: 0.15, lbrake: 0, lexp: 0 }).Lv), 2, 0.1, 'twice the rate, about twice the revenue');
+  assert.ok(all(run({ lrate: 0 }).Lv, (v) => v === 0));
+  assert.equal(p.lrate, 0.15);
+});
+
+test('levy: it avoids the cuts in wage replacement and pensions and lowers debt', () => {
+  const p = defaultParams();
+  const without = tight(), withLevy = run();
+  assert.ok(Math.min(...without.qe) < p.q && Math.min(...without.pen) < 1, 'without the levy there are cuts');
+  near(Math.min(...withLevy.qe), p.q, 1e-9, 'full wage replacement');
+  near(Math.min(...withLevy.pen), 1, 1e-9, 'pensions untouched');
+  assert.ok(last(withLevy.D) < last(without.D));
+  assert.ok(max(withLevy.G) < max(without.G), 'smaller consumption gap');
+});
+
+test('levy: it slows the changeover and costs exports, as far as the two controls say', () => {
+  const free = run({ lrate: 0.4, lbrake: 0, lexp: 0 });
+  const braked = run({ lrate: 0.4, lbrake: 1, lexp: 0 });
+  const taxedExports = run({ lrate: 0.4, lbrake: 0, lexp: 1 });
+  assert.ok(last(braked.U) < last(free.U));
+  assert.ok(last(braked.Ur) < last(free.Ur));
+  assert.ok(max(taxedExports.X) > max(free.X));
+  assert.ok(run({ ...ALL_OFF, lrate: 0.6, lbrake: 1 }).brake.includes('levy'), 'a heavy levy is reported as the brake');
+});
+
 test('budget: more room allows more wage replacement and more debt', () => {
-  const tight = run({ defmax: 0.01, qmin: 0 }), loose = run({ defmax: 0.05, qmin: 0 });
-  assert.ok(Math.min(...loose.qe) >= Math.min(...tight.qe));
-  assert.ok(last(loose.D) > last(tight.D));
+  const narrow = tight({ defmax: 0.01, qmin: 0 }), loose = tight({ defmax: 0.05, qmin: 0 });
+  assert.ok(Math.min(...loose.qe) > Math.min(...narrow.qe));
+  assert.ok(last(loose.D) > last(narrow.D));
 });
 
 test('budget: higher taxable profits lower the debt', () => {
@@ -374,16 +409,29 @@ test('regression: key results of the default scenario', () => {
   const o = run();
   const half = o.U.findIndex((u) => u >= 0.5 * last(o.F));
   assert.equal(Math.floor(o.t[half] + 1e-9), 2036);
-  near(last(o.U), 0.87, 0.005, 'cognitive work replaced');
-  near(last(o.Ur), 0.62, 0.005, 'physical work replaced');
-  near(max(o.A), 0.368, 0.001, 'peak unemployment');
-  near(Math.min(...o.pen), 0.65, 1e-6, 'lowest pensions');
-  near(Math.min(...o.qe), 0.4, 1e-9, 'lowest wage replacement');
-  near(last(o.S), 0.15, 0.005, 'fund');
-  near(last(o.D), 0.21, 0.005, 'debt');
-  near(max(o.X), 0.085, 0.001, 'export loss');
-  near(max(o.G), 0.040, 0.001, 'consumption gap');
+  near(last(o.U), 0.897, 0.005, 'cognitive work replaced');
+  near(last(o.Ur), 0.661, 0.005, 'physical work replaced');
+  near(max(o.A), 0.390, 0.001, 'peak unemployment');
+  near(Math.min(...o.qe), 0.55, 1e-9, 'lowest wage replacement');
+  near(Math.min(...o.pen), 1, 1e-9, 'lowest pensions');
+  near(last(o.Lv), 0.062, 0.001, 'automation levy');
+  near(last(o.S), 0.14, 0.005, 'fund');
+  near(max(o.D), 0.075, 0.005, 'peak debt');
+  near(last(o.D), 0.01, 0.005, 'debt');
+  near(max(o.X), 0.105, 0.001, 'export loss');
+  near(max(o.G), 0, 0.001, 'consumption gap');
   near(1 - last(o.om), 0.129, 0.001, 'wage decline');
+  near(last(o.Y) - 1, 1.07, 0.01, 'GDP');
+});
+
+test('regression: key results without the automation levy', () => {
+  const o = tight();
+  near(last(o.U), 0.872, 0.005, 'cognitive work replaced');
+  near(max(o.A), 0.368, 0.001, 'peak unemployment');
+  near(Math.min(...o.qe), 0.4, 1e-9, 'lowest wage replacement');
+  near(Math.min(...o.pen), 0.65, 1e-6, 'lowest pensions');
+  near(last(o.D), 0.214, 0.005, 'debt');
+  near(max(o.G), 0.040, 0.001, 'consumption gap');
   near(last(o.Y) - 1, 0.99, 0.01, 'GDP');
 });
 

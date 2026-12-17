@@ -79,6 +79,14 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Gewinne im Inland besteuerbar | `dom` | 50 % | Setzung | Offen, ob die Gewinne bei ausländischen KI-Anbietern oder bei inländischen Anwendern anfallen. |
 | Steuersatz auf diese Gewinne | `tax` | 30 % | Setzung | Zwischen Körperschaftsteuer (23 %) und Gesamtbelastung ausgeschütteter Gewinne (rund 44 %). |
 
+## Automatisierungsabgabe
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Satz der Abgabe | `lrate` | 15 % | Setzung | Politische Entscheidung. Mit den übrigen Ausgangswerten reichen etwa 15 %, um Kürzungen bei Lohnersatz und Pensionen zu vermeiden. |
+| Abgabe bremst die Umstellung | `lbrake` | 50 % | Setzung | Keine empirische Grundlage. |
+| Abgabe schmälert den Kostenvorteil im Export | `lexp` | 50 % | Setzung | Hängt davon ab, ob die Abgabe wie eine Umsatzsteuer an der Grenze ausgeglichen wird. |
+
 ## Haushaltsgrenze
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
