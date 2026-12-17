@@ -1,0 +1,11 @@
+{
+  "name": "ki-automatisierung-rechner",
+  "version": "0.1.0",
+  "description": "Interaktives Rechenmodell zur Automatisierung von Denkarbeit und körperlicher Arbeit durch KI, mit Ausgangswerten für Österreich",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "annahmen": "node tools/annahmen.js > docs/ANNAHMEN.md"
+  }
+}
