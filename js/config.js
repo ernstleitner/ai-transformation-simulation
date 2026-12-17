@@ -8,11 +8,13 @@ const CTL=[
  ['delay',[['tauP',1,10,.5,3,'J'],['tauR',2,15,.5,6,'J'],['tauO',3,20,.5,9,'J'],['law',0,5,.5,1,'J'],['sigma',0,100,10,60,'%']]],
  ['comp',[['C0',1,50,1,5,'%'],['g',10,150,5,40,'%']]],
  ['labour',[['r',0,80,5,20,'%'],['rho',0,25,1,6,'%']]],
+ ['newwork',[['eta',0,1.5,.1,.5,'']]],
+ ['hours',[['hmax',0,40,2.5,20,'%'],['hthr',2,30,1,8,'%'],['hcomp',0,100,10,50,'%'],['heff',0,100,10,50,'%']]],
  ['cons',[['sav',.5,8,.5,2,'J'],['resp',0,100,5,30,'%'],['mult',0,2,.1,1,''],['phi',0,5,.5,2,'']]],
  ['wage',[['prem',0,40,1,15,'%'],['afull',5,40,1,15,'%']]],
  ['pol',[['theta',3,25,1,6,'%'],['pol',0,3,.25,.5,'']]],
  ['budget',[['abg',20,60,1,47,'%'],['q',0,100,5,55,'%'],['pass',0,100,5,30,'%'],['dom',0,100,5,50,'%'],['tax',0,90,5,30,'%'],['gsave',0,100,5,70,'%']]],
- ['levy',[['lrate',0,60,2.5,10,'%'],['lbrake',0,100,10,50,'%'],['lexp',0,100,10,50,'%']]],
+ ['levy',[['lrate',0,60,2.5,5,'%'],['lbrake',0,100,10,50,'%'],['lexp',0,100,10,50,'%']]],
  ['limit',[['defmax',0,15,.5,1,'%'],['qmin',0,100,5,40,'%']]],
  ['pens',[['psh',5,20,.5,15,'%'],['pmin',30,100,5,65,'%']]],
  ['growth',[['trend',0,3,.25,1,'%'],['beta',0,3,.1,.5,''],['zins',0,6,.5,1,'%']]],
@@ -24,6 +26,6 @@ const CTL=[
 // Capability scenarios, in slider units.
 const PRESETS=[['asym',{F0:40,F1:60,Fm:80,F2:90,half:1}],['p95',{F0:40,F1:60,Fm:77.5,F2:95,half:0}],['p100',{F0:40,F1:60,Fm:80,F2:100,half:0}],['p80',{F0:40,F1:60,Fm:70,F2:80,half:0}]];
 // Mechanisms that can be switched off: group -> values the model receives while the switch is off.
-const SWITCH={comp:{C0:1},cons:{mult:0,phi:0},wage:{prem:0},pol:{pol:0},levy:{lrate:0},limit:{defmax:1e9},pens:{pmin:1},rob:{Cr0:0},demo:{demog:0,vac:0},fund:{fin:0},exp:{elast:0}};
+const SWITCH={comp:{C0:1},newwork:{eta:0},hours:{hmax:0},cons:{mult:0,phi:0},wage:{prem:0},pol:{pol:0},levy:{lrate:0},limit:{defmax:1e9},pens:{pmin:1},rob:{Cr0:0},demo:{demog:0,vac:0},fund:{fin:0},exp:{elast:0}};
 function defaultParams(){const p={U0:.03};for(const [,items] of CTL)for(const [id,,,,def,unit] of items)p[id]=unit==='%'?def/100:def;return p;}
 if(typeof module!=='undefined')module.exports={CTL,PRESETS,SWITCH,defaultParams};

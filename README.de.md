@@ -25,6 +25,8 @@ Das Modell rechnet in Schritten von einem Zehnteljahr von Anfang 2027 bis 2050.
 | Rechenleistung | Begrenzt die gesamte Umsetzung und wächst mit festem Satz. |
 | Roboter | Eigene Fähigkeit, die an die KI gekoppelt ist, eigene Produktionskapazität, drei Bereiche körperlicher Arbeit. |
 | Arbeitsmarkt | Freigesetzte aus Denkarbeit, körperlicher Arbeit und Export. Mehrnachfrage und Wechsel in andere Arbeit dämpfen. |
+| Neue Arbeit aus Wachstum | Wachstum über dem Trend schafft Stellen, soweit Menschen die Arbeit noch leisten. |
+| Arbeitszeitverkürzung | Über einer Schwelle der Arbeitslosigkeit wird die verbleibende Arbeit verteilt, mit oder ohne Lohnausgleich. |
 | Demografie | Offene Stellen und Pensionierungen nehmen Freigesetzte auf. |
 | Löhne | Die Überzahlung über Kollektivvertrag sinkt mit der Arbeitslosigkeit, die Kollektivvertragslöhne bleiben real gleich. |
 | Konsum | Folgt dem Einkommensverlust verzögert, weil Ersparnisse überbrücken. Die Konsumlücke senkt das BIP und bremst die Umstellung. |

@@ -25,6 +25,8 @@ The model advances in steps of a tenth of a year from the start of 2027 to 2050.
 | Computing power | Caps total adoption and grows at a fixed rate. |
 | Robots | Their own capability, coupled to AI, their own production capacity, three areas of physical work. |
 | Labour market | Workers displaced from cognitive work, physical work and exports. Extra demand and moves into other work dampen the effect. |
+| New work from growth | Growth above trend creates jobs, as far as people still do the work. |
+| Shorter working hours | Above an unemployment threshold the remaining work is shared out, with or without wage compensation. |
 | Demography | Vacancies and retirements absorb displaced workers. |
 | Wages | The premium above collective agreements falls with unemployment; collectively agreed wages stay constant in real terms. |
 | Consumption | Follows the income loss with a delay, because savings bridge the gap. The consumption gap lowers GDP and slows the changeover. |

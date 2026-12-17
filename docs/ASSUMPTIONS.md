@@ -46,6 +46,21 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Absorbed by extra demand | `r` | 20% | Judgement call | No empirical basis. |
 | Unemployed who find other work each year | `rho` | 6% | Judgement call | No empirical basis. |
 
+## New work from growth
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| New work per percent of growth above trend | `eta` | 0.5 | Judgement call | No empirical basis. Together with working hours it determines how high unemployment stays. |
+
+## Shorter working hours
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Largest reduction in working hours | `hmax` | 20% | Judgement call | A political decision, roughly the four-day week. |
+| Threshold of additional unemployment | `hthr` | 8% | Judgement call | No empirical basis. |
+| Wage compensation | `hcomp` | 50% | Judgement call | The outcome of negotiations between the social partners. |
+| Reduction that leads to new hires | `heff` | 50% | Judgement call | Experience with shorter working hours shows that only part leads to new hires. Not researched. |
+
 ## Consumption and demand
 
 | Control | Id | Starting value | Status | Rationale |
@@ -84,7 +99,7 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 
 | Control | Id | Starting value | Status | Rationale |
 |---|---|---|---|---|
-| Rate of the levy | `lrate` | 10% | Judgement call | A political decision. With the other starting values about 10% is enough to avoid cuts in wage replacement and pensions. |
+| Rate of the levy | `lrate` | 5% | Judgement call | A political decision. With the other starting values about 5% is enough to avoid cuts in wage replacement and pensions. |
 | Levy slows the changeover | `lbrake` | 50% | Judgement call | No empirical basis. |
 | Levy reduces the cost advantage in exports | `lexp` | 50% | Judgement call | Depends on whether the levy is adjusted at the border like VAT. |
 
@@ -164,4 +179,6 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Jobs lost per percent of GDP lost | 0.5% | Judgement call | Based on Okun’s law. |
 | Floor of the demand brake | 0.2 | Judgement call | Prevents the changeover from stopping completely. |
 | Growth of pensions | in real terms with trend GDP | Judgement call | Ageing would raise spending and is not included. |
+| Pace of the reduction in working hours | 2 percentage points per year | Judgement call | No empirical basis. |
+| Delay of new work from growth | 2 years | Judgement call | No empirical basis. |
 | Unfilled jobs at most | 10% of the workforce | Judgement call | Technical floor. |

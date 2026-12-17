@@ -46,6 +46,21 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Mehrnachfrage fängt auf | `r` | 20 % | Setzung | Keine empirische Grundlage. |
 | Arbeitslose finden pro Jahr andere Arbeit | `rho` | 6 % | Setzung | Keine empirische Grundlage. |
 
+## Neue Arbeit aus Wachstum
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Neue Arbeit je Prozent Wachstum über dem Trend | `eta` | 0,5 | Setzung | Keine empirische Grundlage. Bestimmt zusammen mit der Arbeitszeit, wie hoch die Arbeitslosigkeit bleibt. |
+
+## Arbeitszeitverkürzung
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Höchste Verkürzung der Arbeitszeit | `hmax` | 20 % | Setzung | Politische Entscheidung, etwa die Viertagewoche. |
+| Schwelle der zusätzlichen Arbeitslosigkeit | `hthr` | 8 % | Setzung | Keine empirische Grundlage. |
+| Lohnausgleich | `hcomp` | 50 % | Setzung | Ergebnis von Verhandlungen der Sozialpartner. |
+| Verkürzung führt zu Neueinstellungen | `heff` | 50 % | Setzung | Erfahrungen mit Arbeitszeitverkürzungen zeigen, dass nur ein Teil zu Neueinstellungen führt. Nicht recherchiert. |
+
 ## Konsum und Nachfrage
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
@@ -84,7 +99,7 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
 |---|---|---|---|---|
-| Satz der Abgabe | `lrate` | 10 % | Setzung | Politische Entscheidung. Mit den übrigen Ausgangswerten reichen etwa 10 %, um Kürzungen bei Lohnersatz und Pensionen zu vermeiden. |
+| Satz der Abgabe | `lrate` | 5 % | Setzung | Politische Entscheidung. Mit den übrigen Ausgangswerten reichen etwa 5 %, um Kürzungen bei Lohnersatz und Pensionen zu vermeiden. |
 | Abgabe bremst die Umstellung | `lbrake` | 50 % | Setzung | Keine empirische Grundlage. |
 | Abgabe schmälert den Kostenvorteil im Export | `lexp` | 50 % | Setzung | Hängt davon ab, ob die Abgabe wie eine Umsatzsteuer an der Grenze ausgeglichen wird. |
 
@@ -164,4 +179,6 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Stellenverlust je Prozent BIP-Verlust | 0,5 % | Setzung | Angelehnt an das Okunsche Gesetz. |
 | Untergrenze der Nachfragebremse | 0,2 | Setzung | Verhindert, dass die Umstellung ganz stehen bleibt. |
 | Wachstum der Pensionen | real mit dem Trend des BIP | Setzung | Die Alterung würde den Aufwand erhöhen und ist nicht eingerechnet. |
+| Tempo der Arbeitszeitverkürzung | 2 Prozentpunkte pro Jahr | Setzung | Keine empirische Grundlage. |
+| Verzögerung der neuen Arbeit aus Wachstum | 2 Jahre | Setzung | Keine empirische Grundlage. |
 | Unbesetzte Stellen höchstens | 10 % der Erwerbstätigen | Setzung | Technische Untergrenze. |

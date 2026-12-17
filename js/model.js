@@ -8,18 +8,19 @@ function simulate(p){
   const w=[0.40,0.35,0.25],tau=[p.tauP,p.tauR,p.tauO];
   const cog=0.55,wage=0.58;
   let Ui=[p.U0,p.U0,p.U0],A=0,Ar=-p.vac,Fr=p.R0,Ur=[0,0,0],Urf=[0,0,0];let Cs=0,pr=p.prem,om=1,Ac=0;const phys=1-cog,wr=[.35,.35,.30],sum3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-  let D=0,X=0,Uf=[p.U0,p.U0,p.U0];let S=0,WfP=null;const out={Gs:[],Lv:[],Pc:[],pen:[],om:[],Hs:[],Yl:[],S:[],P:[],ret:[],Fr:[],Cr:[],Ur:[],Urs:[[],[],[]],V:[],Uf:[],X:[],t:[],F:[],C:[],U:[],Us:[[],[],[]],A:[],G:[],T:[],B:[],D:[],R:[],L:[],E:[],Z:[],Y:[],Yt:[],qe:[],brake:[]};
+  let h=0,NJ=0; // working-time reduction so far, new jobs from growth
+  let D=0,X=0,Uf=[p.U0,p.U0,p.U0];let S=0,WfP=null;const out={h:[],Hj:[],NJ:[],Gs:[],Lv:[],Pc:[],pen:[],om:[],Hs:[],Yl:[],S:[],P:[],ret:[],Fr:[],Cr:[],Ur:[],Urs:[[],[],[]],V:[],Uf:[],X:[],t:[],F:[],C:[],U:[],Us:[[],[],[]],A:[],G:[],T:[],B:[],D:[],R:[],L:[],E:[],Z:[],Y:[],Yt:[],qe:[],brake:[]};
   const Fat=t=>{const k=[[2027,p.F0],[2028,p.F1],[2029,p.Fm],[2030,p.F2]];
     if(t>=2030)return p.half>0?1-(1-p.F2)*Math.pow(.5,(t-2030)/p.half):p.F2;
     const i=Math.min(2,Math.floor(t-2027+1e-9));const a=k[i],b=k[i+1];
     return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);};
   for(let s=0;s<=n;s++){
     const t=t0+s*dt,F=Fat(t),C=Math.min(1,p.C0*Math.pow(1+p.g,t-t0));
-    const U=w[0]*Ui[0]+w[1]*Ui[1]+w[2]*Ui[2],UrT=sum3(wr,Ur),Cr=Math.min(1,p.Cr0*Math.pow(1+p.gr,t-t0));A=Math.max(0,Ar);
+    const U=w[0]*Ui[0]+w[1]*Ui[1]+w[2]*Ui[2],UrT=sum3(wr,Ur),Cr=Math.min(1,p.Cr0*Math.pow(1+p.gr,t-t0));const Ab=Math.max(0,Ar),Hj=Math.min(Ab,p.heff*(1-Ab)*h/(1-h)),mH=(1-h*(1-p.hcomp))/(1-h);A=Ab-Hj; // shorter hours spread the remaining work over more people; with wage compensation an hour of work costs more
     const Yt=Math.pow(1+p.trend,t-t0),dY=Yt*p.beta*(Math.max(0,U-p.U0)+phys/cog*UrT),Yp=(Yt+dY)*(1-p.eshare*X),Z=p.zins*Math.max(0,D);
     const Wf=cog*sum3(w,Uf)+phys*sum3(wr,Urf),ga=WfP==null?0:(Wf-WfP)/dt,ret=p.fbase+p.fextra*ga;WfP=Wf;
     const paying=t-t0>=p.fyears-1e-9,pay=paying?p.fpay*S:0,contrib=paying?0:p.fin*Yp;
-    const W=wage*A*Yt,W2=wage*(1-A)*(1-om)*Yt;
+    const W=wage*A*Yt,W2=wage*(1-A)*(1-om*(1-h*(1-p.hcomp)))*Yt;
     // Public sector: the state itself is the employer. It keeps the whole wage of every post it replaces (less the cost of the AI),
     // so this part of the lost wages is not a saving of firms that turns into prices and profit.
     const posP=cog*w[2]*Math.max(0,Ui[2]-p.U0),posAll=cog*Math.max(0,U-p.U0)+phys*UrT,Wp=posAll>0?W*posP/posAll:0,Gs=p.gsave*wage*posP*(1-p.r)*Yt;
@@ -28,7 +29,7 @@ function simulate(p){
     const Hs=(W+W2)*(1-p.abg)-T+Pc,Gabs=Math.max(0,Cs+E-p.resp*p.pass*base),Y=Math.max(.3*Yp,Yp-p.mult*Gabs),G=Gabs/Y,qe=Tw>1e-9?p.q*T/Tw:p.q;
     const mF=1-p.sigma*(1-F), mD=Math.max(0.2,1-p.phi*G), mP=1/(1+p.pol*Math.max(0,1-p.eshare*Math.max(0,X)/p.egive)*Math.max(0,A-p.theta)/p.theta);
     const mL=1-p.lbrake*p.lrate,kx=1-p.lexp*p.lrate; // automation levy: slows the changeover and reduces the cost advantage in exports
-    const d=Ui.map((u,i)=>Math.max(0,F-u)/(tau[i]+p.law)*mF*mD*mP*mL*om*dt);
+    const d=Ui.map((u,i)=>Math.max(0,F-u)/(tau[i]+p.law)*mF*mD*mP*mL*mH*om*dt);
     let dU=w[0]*d[0]+w[1]*d[1]+w[2]*d[2];
     let sC=1; if(dU>0&&U+dU>C) sC=Math.max(0,C-U)/dU;
     const m={compute:sC,politics:mP,demand:mD,immature:mF,levy:mL};
@@ -37,17 +38,19 @@ function simulate(p){
     if(dU<1e-6&&F-U<0.02) br='none';
     out.t.push(t);out.F.push(F);out.C.push(C);out.U.push(U);
     Ui.forEach((u,i)=>out.Us[i].push(u));
-    out.om.push(om);out.Hs.push(Hs/Y);out.Yl.push(1-Y/Yp);out.S.push(S/Y);out.P.push(pay/Y);out.ret.push(ret);out.Fr.push(Fr);out.Cr.push(Cr);out.Ur.push(UrT);Ur.forEach((u,i)=>out.Urs[i].push(u));out.V.push(Math.max(0,-Ar));out.Uf.push(Uf[0]);out.X.push(X);out.A.push(A);out.G.push(G);out.T.push(T/Y);out.B.push(B/Y);out.D.push(D/Y);out.R.push(R/Y);out.L.push(L/Y);out.E.push(E/Y);out.Gs.push(Gs/Y);out.Lv.push(Lv/Y);out.Pc.push(Pc/Y);out.pen.push(Pn>0?1-Pc/Pn:1);out.Z.push(Z/Y);out.Y.push(Y);out.Yt.push(Yt);out.qe.push(qe);out.brake.push(br);D+=(B+contrib)*dt;S+=(ret*S-pay+contrib)*dt;
+    out.om.push(om);out.Hs.push(Hs/Y);out.Yl.push(1-Y/Yp);out.S.push(S/Y);out.P.push(pay/Y);out.ret.push(ret);out.Fr.push(Fr);out.Cr.push(Cr);out.Ur.push(UrT);Ur.forEach((u,i)=>out.Urs[i].push(u));out.V.push(Math.max(0,-Ar));out.Uf.push(Uf[0]);out.X.push(X);out.A.push(A);out.G.push(G);out.T.push(T/Y);out.B.push(B/Y);out.D.push(D/Y);out.R.push(R/Y);out.L.push(L/Y);out.E.push(E/Y);out.h.push(h);out.Hj.push(Hj);out.NJ.push(NJ);out.Gs.push(Gs/Y);out.Lv.push(Lv/Y);out.Pc.push(Pc/Y);out.pen.push(Pn>0?1-Pc/Pn:1);out.Z.push(Z/Y);out.Y.push(Y);out.Yt.push(Yt);out.qe.push(qe);out.brake.push(br);D+=(B+contrib)*dt;S+=(ret*S-pay+contrib)*dt;
     Ui=Ui.map((u,i)=>u+d[i]*sC); dU*=sC;
     const fb=1-p.fbrake*(1-mD*mP); // share of the domestic brakes that also applies abroad
     const df=Uf.map((u,i)=>Math.max(0,F-u)/((tau[i]+p.law)*p.fspeed)*mF*fb*dt),Ufs=w[0]*Uf[0]+w[1]*Uf[1]+w[2]*Uf[2],dfs=w[0]*df[0]+w[1]*df[1]+w[2]*df[2];
     const sf=dfs>0&&Ufs+dfs>C?Math.max(0,C-Ufs)/dfs:1;
-    const dr=Ur.map((u,i)=>Math.max(0,Fr-u)/(p.tr*(i+1)+p.law)*mD*mP*mL*om*dt),drf=Urf.map((u,i)=>Math.max(0,Fr-u)/((p.tr*(i+1)+p.law)*p.fspeed)*fb*dt);
+    const dr=Ur.map((u,i)=>Math.max(0,Fr-u)/(p.tr*(i+1)+p.law)*mD*mP*mL*mH*om*dt),drf=Urf.map((u,i)=>Math.max(0,Fr-u)/((p.tr*(i+1)+p.law)*p.fspeed)*fb*dt);
     let dUr=sum3(wr,dr);const sr=dUr>0&&UrT+dUr>Cr?Math.max(0,Cr-UrT)/dUr:1,drfs=sum3(wr,drf),UrfT=sum3(wr,Urf),srf=drfs>0&&UrfT+drfs>Cr?Math.max(0,Cr-UrfT)/drfs:1;
     Ur=Ur.map((u,i)=>u+dr[i]*sr);Urf=Urf.map((u,i)=>u+drf[i]*srf);dUr*=sr;
     const xT=Math.max(-.5,Math.min(.9,p.elast*(p.eadv*(Uf[0]-kx*Ui[0])+p.eadvR*(Urf[0]-kx*Ur[0])))),dX=(xT-X)/3*dt;
     Uf=Uf.map((u,i)=>u+df[i]*sf);X+=dX;
     Ar=Math.max(-.1,Ar+cog*(1-p.r)*dU+phys*(1-p.r)*dUr-p.rho*(1-UrT)*A*dt+p.eshare*dX-p.demog*(1-cog*U-phys*UrT)*dt+(.5*p.mult*Gabs/Yp-Ac));
+    const dNJ=(p.eta*Math.max(0,Y/Yt-1)*(1-cog*U-phys*UrT)-NJ)/2*dt;NJ+=dNJ;Ar-=dNJ; // new work from growth, as far as people still do the work
+    if(A>p.hthr)h=Math.min(p.hmax,h+.02*dt);
     Ac=.5*p.mult*Gabs/Yp;Cs+=(Hs-Cs)/p.sav*dt;pr+=(p.prem*Math.max(0,1-A/p.afull)-pr)/4*dt;om=(1+pr)/(1+p.prem);
     Fr+=Math.LN2/p.hr*F*(1-Fr)*dt;
   }

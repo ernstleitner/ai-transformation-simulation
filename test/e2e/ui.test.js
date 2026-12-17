@@ -36,11 +36,11 @@ for (const lang of ['de', 'en']) {
     assert.equal(await page.title(), 'AI Transformation Simulation');
     assert.equal(await page.innerText('h1'), 'AI Transformation Simulation');
     assert.equal(await page.innerText('header .tag'), T.tagline);
-    assert.equal((await tiles(page)).length, 14);
+    assert.equal((await tiles(page)).length, 16);
     assert.equal(await page.locator('.plot svg').count(), 9);
     assert.equal(await page.locator('#tbl tr').count(), 25);
     assert.equal(await page.locator('#tbl th').count(), T.cols.length);
-    assert.equal(await page.locator('.model li').count(), 18);
+    assert.equal(await page.locator('.model li').count(), 20);
     assert.equal(await page.locator('.grp').count(), CTL.length);
     assert.equal(await page.locator('.sw').count(), Object.keys(SWITCH).length);
     assert.equal(await page.locator('input[type=range]').count(), CTL.reduce((s, [, l]) => s + l.length, 0));
@@ -162,11 +162,11 @@ test('switches: turning a mechanism off collapses it, hides its chart and change
 
 test('exports: a lead over the export markets is shown as a gain', opts, async () => {
   const { page, errors, close } = await open('en');
-  assert.ok((await tiles(page))[10].startsWith(I18N.en.tiles.exp + ' |'));
+  assert.ok((await tiles(page))[12].startsWith(I18N.en.tiles.exp + ' |'));
   assert.match(await page.locator('#c7 svg').textContent(), /−\d/, 'a loss is drawn below zero');
   await setRange(page, 'fspeed', 200);
   await setRange(page, 'fbrake', 100);
-  const t = (await tiles(page))[10];
+  const t = (await tiles(page))[12];
   assert.ok(t.startsWith(I18N.en.tiles.expGain + ' | +'), t);
   const axis = await page.locator('#c7 svg').textContent();
   assert.match(axis, /\+\d/);
