@@ -10,6 +10,7 @@ function pickLang(){
 const nf=d=>new Intl.NumberFormat(T.locale,{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(x,d=0)=>nf(d).format(x*100)+T.pctSign;
 const spct=(x,d=0)=>{const r=Math.abs(x*100)<.5*Math.pow(10,-d)?0:x;return (r>0?'+':r<0?'−':'')+pct(Math.abs(r),d);};// signed, for gains and losses
+const mult=v=>nf(v<10?1:0).format(v);// a multiple of today's level
 const $=id=>document.getElementById(id);
 function el(tag,attrs,text){const e=document.createElement(tag);for(const k in attrs||{})e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
 function sv(tag,attrs,style){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs||{})e.setAttribute(k,attrs[k]);for(const k in style||{})e.style[k]=style[k];return e;}
@@ -171,6 +172,7 @@ function update(){
     !ON.exp?tile(L.exp,T.off,L.expOff):gain?tile(L.expGain,spct(-xn,1),L.expSub(Math.floor(o.t[in_]),pct(-xn*p.eshare,1))):tile(L.exp,pct(Math.max(0,xm),1),L.expSub(Math.floor(o.t[ix]),pct(Math.max(0,xm)*p.eshare,1))),
     !ON.cons?tile(L.gap,T.off,L.gapOff):tile(L.gap,L.ofGdp(pct(gmx,1)),L.gapSub(Math.floor(o.t[o.G.indexOf(gmx)]),pct(Math.max(...o.Yl),1))),
     !ON.wage?tile(L.wage,T.off,L.wageOff):tile(L.wage,'−'+pct(1-o.om[n-1],1),L.wageSub(pct(p.prem/(1+p.prem),1))),
+    ON.innov?tile(L.think,L.thinkVal(mult(o.M[n-1])),L.thinkSub(nf(1).format(Math.log2(o.M[n-1])))):tile(L.think,T.off,L.thinkOff),
     ON.innov?tile(L.inn,L.ofGdp(pct(o.In[n-1],1)),L.innSub(pct(o.Nx[n-1],1),pct(o.IJ[n-1],1))):tile(L.inn,T.off,L.innOff),
     ON.nat?tile(L.out,L.outVal(pct(o.fo[n-1])),L.outSub(pct(o.fo[0]),pct(o.Ks[n-1]))):tile(L.out,T.off,L.outOff(pct(o.fo[0]))),
     tile(L.gdp,L.gdpVal(pct(o.Y[n-1]-1)),L.gdpSub(pct(o.Yt[n-1]-1))),
@@ -192,7 +194,7 @@ function update(){
   legend('lg5',s5);
   chart($('c5'),{t:o.t,series:s5,ymax:Math.ceil(ym*1.05/u5)*u5,fmt:idx,tick:idx,note:i=>[N.innov(pct(o.In[i],1)),N.outflow(pct(o.Po[i],1)),N.foShare(pct(o.fo[i])),N.dc(pct(o.Ks[i])),N.fundInc(pct(o.Fi[i],1))]});
   chart($('c6'),{t:o.t,series:s6,ymax:Math.max(.2,Math.ceil(Math.max(dm,...o.S)*1.1*5)/5),note:i=>[N.interest(pct(o.Z[i],1)),N.ret(pct(o.ret[i],1)),N.payout(pct(o.P[i],1))]});
-  chart($('c1'),{t:o.t,series:s1,ymax:1,note:i=>N.brake(T.brakes[o.brake[i]])});
+  chart($('c1'),{t:o.t,series:s1,ymax:1,note:i=>[N.brake(T.brakes[o.brake[i]]),N.think(mult(o.M[i]))]});
   chart($('c2'),{t:o.t,series:s2,ymax:1});
   chart($('c3'),{t:o.t,series:s3,ymax:y3,ref,note:i=>[N.nw(pct(o.NJ[i],1)),N.ij(pct(o.IJ[i],1)),N.hj(pct(o.Hj[i],1)),N.vac(pct(o.V[i],1)),N.gap(pct(o.G[i],1))]});
   legend('lgR',sR);chart($('cR'),{t:o.t,series:sR,ymax:1,note:i=>[N.fab(pct(o.Urs[0][i])),N.build(pct(o.Urs[1][i])),N.care(pct(o.Urs[2][i]))]});
@@ -204,7 +206,7 @@ function update(){
   const tb=$('tbl');tb.replaceChildren();
   const hr=el('tr');T.cols.forEach(h=>hr.append(el('th',{scope:'col'},h)));tb.append(hr);
   YEARS.forEach((y,k)=>{const i=k*10,tr=el('tr');
-    [String(y),pct(o.F[i]),pct(o.C[i]),pct(o.U[i]),pct(o.Us[0][i]),pct(o.Us[1][i]),pct(o.Us[2][i]),pct(o.Uf[i]),pct(o.Fr[i]),pct(o.Ur[i]),spct(-o.X[i],1),pct(o.A[i],1),pct(o.NJ[i],1),spct(-o.h[i]),pct(o.G[i],1),pct(1-o.om[i],1),pct(o.Lv[i],1),pct(o.qe[i]),pct(o.pen[i]),pct(o.B[i],1),pct(o.Z[i],1),pct(o.D[i]),pct(o.S[i]),pct(o.P[i],1),pct(o.Po[i],1),pct(o.In[i],1),nf(0).format(o.Y[i]*100),nf(0).format(o.NI[i]*100),T.brakes[o.brake[i]]].forEach(c=>tr.append(el('td',null,c)));tb.append(tr);});
+    [String(y),pct(o.F[i]),pct(o.C[i]),pct(o.U[i]),pct(o.Us[0][i]),pct(o.Us[1][i]),pct(o.Us[2][i]),pct(o.Uf[i]),pct(o.Fr[i]),pct(o.Ur[i]),spct(-o.X[i],1),pct(o.A[i],1),pct(o.NJ[i],1),spct(-o.h[i]),pct(o.G[i],1),pct(1-o.om[i],1),pct(o.Lv[i],1),pct(o.qe[i]),pct(o.pen[i]),pct(o.B[i],1),pct(o.Z[i],1),pct(o.D[i]),pct(o.S[i]),pct(o.P[i],1),pct(o.Po[i],1),mult(o.M[i]),pct(o.In[i],1),nf(0).format(o.Y[i]*100),nf(0).format(o.NI[i]*100),T.brakes[o.brake[i]]].forEach(c=>tr.append(el('td',null,c)));tb.append(tr);});
 }
 buildControls();
 for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>{setLang(b.dataset.lang);try{history.replaceState(null,'','#'+b.dataset.lang);}catch(e){}});

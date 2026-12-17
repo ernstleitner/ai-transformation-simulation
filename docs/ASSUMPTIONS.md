@@ -125,11 +125,13 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | GDP gain per percentage point of adoption | `beta` | 0.5 | Judgement call | The most influential assumption in the fiscal part. Much more cautious than models such as GATE by Epoch AI. |
 | Real interest rate on public debt | `zins` | 0.5% | Calculated from search results | Yield of ten-year federal bonds of 2.7% (January 2026) minus the inflation of 2.2 to 2.4% expected for 2026. |
 
-## Innovation and new markets
+## Thinking power and innovation
 
 | Control | Id | Starting value | Status | Rationale |
 |---|---|---|---|---|
-| Extra growth per year at full adoption | `ig` | 0.5% | Scenario | Purely a scenario assumption; there are no measurements. Half a point is cautious; models such as GATE by Epoch AI assume several times as much. |
+| GDP gain per doubling of thinking power | `ix` | 3% | Scenario | Purely a scenario assumption; there are no measurements. With 3% per doubling and the other starting values the block accounts for about 14% of GDP in 2050. |
+| Share of the gain that depends on the physical world | `iphys` | 50% | Rough estimate | A rough estimate, close to the share of physical work (45%). |
+| Changeover gets faster per doubling | `iacc` | 10% | Scenario | A scenario assumption: AI takes over part of the work that the changeover itself requires. |
 | Share of the new products that is exported | `iexp` | 40% | Rough estimate | A rough estimate, close to the share of GDP that depends on exports. |
 | Share of work in young markets still done by people | `ihum` | 50% | Rough estimate | A rough estimate. The period of about five years until young markets are automated is fixed. |
 

@@ -18,7 +18,7 @@ const CTL=[
  ['limit',[['defmax',0,15,.5,1,'%'],['qmin',0,100,5,40,'%']]],
  ['pens',[['psh',5,20,.5,15,'%'],['pmin',30,100,5,65,'%']]],
  ['growth',[['trend',0,3,.25,1,'%'],['beta',0,3,.1,.5,''],['zins',0,6,.5,.5,'%']]],
- ['innov',[['ig',0,3,.25,.5,'%'],['iexp',0,100,5,40,'%'],['ihum',0,100,5,50,'%']]],
+ ['innov',[['ix',0,10,.5,3,'%'],['iphys',0,100,5,50,'%'],['iacc',0,50,5,10,'%'],['iexp',0,100,5,40,'%'],['ihum',0,100,5,50,'%']]],
  ['nat',[['kfall',0,50,2.5,10,'%'],['kdom',0,100,5,5,'%'],['kdomT',0,100,5,60,'%'],['khalf',1,20,1,6,'J'],['kleak',0,100,5,50,'%']]],
  ['rob',[['R0',0,50,1,5,'%'],['hr',2,25,.5,6,'H'],['Cr0',0,30,.5,2,'%'],['gr',5,100,5,30,'%'],['tr',1,15,.5,4,'J'],['eadvR',0,50,1,25,'%']]],
  ['demo',[['demog',0,1.5,.1,.2,'%'],['vac',0,8,.5,3,'%']]],
@@ -31,6 +31,6 @@ const PRESETS=[['asym',{F0:40,F1:60,Fm:80,F2:90,half:1}],['p95',{F0:40,F1:60,Fm:
 const POLICY=[['maxni',{law:0,hmax:40,hthr:2,hcomp:100,theta:6,pol:0,q:55,tax:30,lrate:0,lexp:50,defmax:1,qmin:40,pmin:65,kdomT:100,fin:5,fyears:23,fpay:4}],
  ['minun',{law:5,hmax:40,hthr:2,hcomp:0,theta:3,pol:3,q:100,tax:30,lrate:60,lexp:0,defmax:1,qmin:40,pmin:65,kdomT:60,fin:5,fyears:23,fpay:4}]];
 // Mechanisms that can be switched off: group -> values the model receives while the switch is off.
-const SWITCH={comp:{C0:1},newwork:{eta:0},hours:{hmax:0},cons:{mult:0,phi:0},wage:{prem:0},pol:{pol:0},levy:{lrate:0},limit:{defmax:1e9},pens:{pmin:1},innov:{ig:0},nat:{kfall:0,khalf:1e9},rob:{Cr0:0},demo:{demog:0,vac:0},fund:{fin:0},exp:{elast:0}};
+const SWITCH={comp:{C0:1},newwork:{eta:0},hours:{hmax:0},cons:{mult:0,phi:0},wage:{prem:0},pol:{pol:0},levy:{lrate:0},limit:{defmax:1e9},pens:{pmin:1},innov:{ix:0,iacc:0},nat:{kfall:0,khalf:1e9},rob:{Cr0:0},demo:{demog:0,vac:0},fund:{fin:0},exp:{elast:0}};
 function defaultParams(){const p={U0:.03};for(const [,items] of CTL)for(const [id,,,,def,unit] of items)p[id]=unit==='%'?def/100:def;return p;}
 if(typeof module!=='undefined')module.exports={CTL,PRESETS,POLICY,SWITCH,defaultParams};

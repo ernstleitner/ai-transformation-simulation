@@ -36,7 +36,7 @@ for (const lang of ['de', 'en']) {
     assert.equal(await page.title(), 'AI Transformation Simulation');
     assert.equal(await page.innerText('h1'), 'AI Transformation Simulation');
     assert.equal(await page.innerText('header .tag'), T.tagline);
-    assert.equal((await tiles(page)).length, 19);
+    assert.equal((await tiles(page)).length, 20);
     assert.equal(await page.locator('.plot svg').count(), 9);
     assert.equal(await page.locator('#tbl tr').count(), 25);
     assert.equal(await page.locator('#tbl th').count(), T.cols.length);
@@ -174,7 +174,7 @@ test('policy scenarios: the buttons set the levers, switch everything on and mar
     assert.equal(await page.getAttribute('#preset0', 'aria-pressed'), 'true', 'capability stays');
   }
   const t = await tiles(page);
-  assert.match(t[4], /11\.5%/);
+  assert.match(t[4], /12\.9%/);
   await page.click('#sw_hours');
   assert.equal(await page.getAttribute('#policy1', 'aria-pressed'), 'false', 'a switched-off mechanism is no longer the scenario');
   await page.click('#reset');
@@ -188,14 +188,14 @@ test('profit outflow: national income is shown next to GDP, and the switch freez
   const { page, errors, close } = await open('en');
   const L = I18N.en.tiles;
   let t = await tiles(page);
-  assert.ok(t[16].startsWith(L.out + ' | '), t[16]);
-  assert.ok(t[18].startsWith(L.ni + ' | +'), t[18]);
-  const ni = t[18];
+  assert.ok(t[17].startsWith(L.out + ' | '), t[17]);
+  assert.ok(t[19].startsWith(L.ni + ' | +'), t[19]);
+  const ni = t[19];
   assert.equal(await page.locator('#c5 svg path[fill=none]').count(), 3, 'trend, GDP and national income');
   await page.click('#sw_nat');
   t = await tiles(page);
-  assert.ok(t[16].includes('| off |') && t[16].includes('50%'), t[16]);
-  assert.notEqual(t[18], ni, 'national income changes');
+  assert.ok(t[17].includes('| off |') && t[17].includes('50%'), t[17]);
+  assert.notEqual(t[19], ni, 'national income changes');
   assert.equal(await page.locator('#tbl th').nth(26).textContent(), I18N.en.cols[26]);
   assert.deepEqual(errors, []);
   await close();

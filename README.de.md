@@ -34,7 +34,7 @@ Das Modell rechnet in Schritten von einem Zehnteljahr von Anfang 2027 bis 2050.
 | Konsum | Folgt dem Einkommensverlust verzögert, weil Ersparnisse überbrücken. Die Konsumlücke senkt das BIP und bremst die Umstellung. |
 | Staatshaushalt | Entgangene Abgaben, Lohnersatz, Zinsen, neue Einnahmen aus Automatisierungsgewinnen, Obergrenze für die Haushaltslücke. |
 | Automatisierungsabgabe | Zusätzliche Abgabe auf Automatisierungsgewinne, gleich wo sie anfallen; sie bremst die Umstellung und kostet Exporte. |
-| Innovation und neue Märkte | Zusätzliches Wachstum über dem Trend, das mit der Umsetzung steigt; ein Teil geht in den Export, und junge Märkte beschäftigen eine Zeit lang noch Menschen. |
+| Denkleistung und Innovation | Rechenkapazität über der heutigen menschlichen Denkarbeit: Jede Verdopplung hebt die Wirtschaftsleistung durch neue Produkte und Märkte und beschleunigt die Umstellung; Engpässe der physischen Welt, Exporte und Stellen in jungen Märkten. |
 | Gewinnabfluss und Nationaleinkommen | Der Anteil der Automatisierungsgewinne, der an KI-Anbieter im Ausland geht, sinkt mit billigerer KI und eigenen Rechenzentren; das Nationaleinkommen ist das BIP minus diesen Abfluss plus Fondserträge. |
 | Pensionen | Werden nach dem Lohnersatz und vor anderen Ausgaben gekürzt, höchstens bis zum Existenzminimum, wenn die Haushaltsgrenze greift. |
 | Staatsfonds | Schuldenfinanzierte Einzahlungen, Rendite abhängig von der weltweiten Umsetzung, Ausschüttung an den Haushalt. |
