@@ -1,112 +1,98 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KI-Automatisierung Rechner</title>
-<meta name="claude:search" content="Interaktiver Rechner auf Deutsch, der abschätzt, wie schnell KI Denkarbeit und körperliche Arbeit ersetzt, mit Ausgangswerten für Österreich. Man schaltet Mechanismen wie Rechenleistung, Roboter, Demografie, Konsum, Löhne, Haushaltsgrenze, Staatsfonds, Exportwettbewerb und politische Reaktion ein und aus und stellt ihre Annahmen mit Schiebereglern ein. Liniendiagramme und Kennzahlen zeigen Umsetzung, Arbeitslosigkeit, Staatshaushalt und BIP bis 2050. Szenario-Simulator, Automatisierungsrechner.">
-<meta name="description" content="Interaktives Rechenmodell: Wie schnell ersetzt KI die Denkarbeit, und was folgt daraus für Arbeitsmarkt, Staatshaushalt und Export? Ausgangswerte für Österreich.">
+<title>AI Transformation Simulation</title>
+<meta name="claude:search" content="AI Transformation Simulation: interactive bilingual simulator (English and German, Deutsch) of how fast AI replaces cognitive and physical work, with starting values for Austria. Mechanisms such as computing power, robots, demography, consumption, wages, budget limit, sovereign wealth fund, export competition and political response can be switched on and off, each with an explanation, and tuned with sliders. Line charts and key figures show adoption, unemployment, public budget and GDP up to 2050. KI-Automatisierung Rechner, Szenario-Simulator.">
+<meta name="description" content="Interactive model in English and German: how fast does AI replace work, and what follows for the labour market, public finances and exports? Starting values for Austria.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="wrap">
 <header>
-  <h1>Wie schnell ersetzt KI die Denkarbeit?</h1>
-  <p>Ein Rechenmodell mit groben Annahmen, keine Prognose. Die Ausgangswerte sind auf Österreich eingestellt. Jeder Mechanismus lässt sich mit seinem Schalter ein- und ausschalten und zum Einstellen aufklappen. Die Diagramme zeigen die Folgen bis 2050.</p>
+  <div class="top">
+    <h1>AI Transformation Simulation</h1>
+    <div class="lang" id="langs" role="group" aria-label="Language"><button type="button" data-lang="de" lang="de" aria-pressed="false">Deutsch</button><button type="button" data-lang="en" lang="en" aria-pressed="false">English</button></div>
+  </div>
+  <p class="tag" data-i18n="tagline"></p>
+  <p data-i18n="intro"></p>
 </header>
 <div class="cols">
-  <form class="controls" id="controls" aria-label="Annahmen">
+  <form class="controls" id="controls">
     <div class="presets" id="presets"></div>
   </form>
   <div class="results">
     <div class="tiles" id="tiles"></div>
     <section class="card">
-      <h2>Umsetzung im Vergleich zu Fähigkeit und Rechenleistung</h2>
-      <p class="sub">Anteil der gesamten Denkarbeit. Die Umsetzung kann weder die Fähigkeit noch die Rechenkapazität übersteigen.</p>
+      <h2></h2>
+      <p class="sub"></p>
       <div class="legend" id="lg1"></div>
-      <div class="plot" id="c1" tabindex="0" role="img" aria-label="Liniendiagramm: Fähigkeit, Rechenkapazität und Umsetzung 2027 bis 2050. Pfeiltasten wählen das Jahr."></div>
+      <div class="plot" id="c1" tabindex="0" role="img"></div>
     </section>
     <section class="card">
-      <h2>Umsetzung nach Sektor</h2>
-      <p class="sub">Ersetzter Anteil der Denkarbeit im jeweiligen Sektor, dazu die Privatwirtschaft im Ausland als Vergleich.</p>
+      <h2></h2>
+      <p class="sub"></p>
       <div class="legend" id="lg2"></div>
-      <div class="plot" id="c2" tabindex="0" role="img" aria-label="Liniendiagramm: Umsetzung in drei Sektoren 2027 bis 2050. Pfeiltasten wählen das Jahr."></div>
+      <div class="plot" id="c2" tabindex="0" role="img"></div>
     </section>
     <section class="card">
-      <h2>Roboter in der körperlichen Arbeit</h2>
-      <p class="sub">Anteil der gesamten körperlichen Arbeit. Die Umsetzung kann weder die Fähigkeit noch die Produktionskapazität übersteigen.</p>
+      <h2></h2>
+      <p class="sub"></p>
       <div class="legend" id="lgR"></div>
-      <div class="plot" id="cR" tabindex="0" role="img" aria-label="Liniendiagramm: Fähigkeit, Produktionskapazität und Umsetzung der Roboter 2027 bis 2050. Pfeiltasten wählen das Jahr."></div>
+      <div class="plot" id="cR" tabindex="0" role="img"></div>
     </section>
     <section class="card">
-      <h2>Verlorene Exporte</h2>
-      <p class="sub">Anteil der Exporte, der wegen des Rückstands bei der Umstellung an das Ausland verloren geht.</p>
-      <div class="plot" id="c7" tabindex="0" role="img" aria-label="Liniendiagramm: verlorene Exporte in Prozent 2027 bis 2050. Pfeiltasten wählen das Jahr."></div>
+      <h2></h2>
+      <p class="sub"></p>
+      <div class="plot" id="c7" tabindex="0" role="img"></div>
     </section>
     <section class="card">
-      <h2>Zusätzliche Arbeitslosigkeit</h2>
-      <p class="sub">Freigesetzte aus Denkarbeit, körperlicher Arbeit und Export ohne neue Stelle, in Prozent aller Erwerbstätigen, zusätzlich zum heutigen Stand.</p>
+      <h2></h2>
+      <p class="sub"></p>
       <div class="legend" id="lg3"></div>
-      <div class="plot" id="c3" tabindex="0" role="img" aria-label="Liniendiagramm: zusätzliche Arbeitslosigkeit 2027 bis 2050 mit politischer Schwelle. Pfeiltasten wählen das Jahr."></div>
+      <div class="plot" id="c3" tabindex="0" role="img"></div>
     </section>
     <section class="card">
-      <h2>Konsumlücke</h2>
-      <p class="sub">Verzögert ausfallender Konsum der Haushalte und gekürzte Staatsausgaben, abzüglich der Kaufkraft aus sinkenden Preisen, in Prozent des jeweiligen BIP.</p>
-      <div class="plot" id="c9" tabindex="0" role="img" aria-label="Liniendiagramm: Konsumlücke in Prozent des BIP 2027 bis 2050. Pfeiltasten wählen das Jahr."></div>
+      <h2></h2>
+      <p class="sub"></p>
+      <div class="plot" id="c9" tabindex="0" role="img"></div>
     </section>
     <section class="card">
-      <h2>Zusätzliche Haushaltslücke des Staates</h2>
-      <p class="sub">Lohnersatz, entgangene Abgaben und Zinsen minus neue Einnahmen aus Automatisierungsgewinnen, in Prozent des jeweiligen BIP pro Jahr.</p>
+      <h2></h2>
+      <p class="sub"></p>
       <div class="legend" id="lg4"></div>
-      <div class="plot" id="c4" tabindex="0" role="img" aria-label="Liniendiagramm: zusätzliche Haushaltslücke 2027 bis 2050 mit Obergrenze. Pfeiltasten wählen das Jahr."></div>
+      <div class="plot" id="c4" tabindex="0" role="img"></div>
     </section>
     <section class="card">
-      <h2>Zusätzliche Staatsschuld und Staatsfonds</h2>
-      <p class="sub">Aufgelaufene Haushaltslücken mit Zinsen und Einzahlungen in den Fonds, daneben das Vermögen des Fonds, in Prozent des jeweiligen BIP.</p>
+      <h2></h2>
+      <p class="sub"></p>
       <div class="legend" id="lg6"></div>
-      <div class="plot" id="c6" tabindex="0" role="img" aria-label="Liniendiagramm: zusätzliche Staatsschuld und Vermögen des Staatsfonds in Prozent des BIP 2027 bis 2050. Pfeiltasten wählen das Jahr."></div>
+      <div class="plot" id="c6" tabindex="0" role="img"></div>
     </section>
     <section class="card">
-      <h2>Wirtschaftsleistung</h2>
-      <p class="sub">Reales BIP als Index, Anfang 2027 = 100.</p>
+      <h2></h2>
+      <p class="sub"></p>
       <div class="legend" id="lg5"></div>
-      <div class="plot" id="c5" tabindex="0" role="img" aria-label="Liniendiagramm: reales BIP mit Automatisierung und nach Trend 2027 bis 2050. Pfeiltasten wählen das Jahr."></div>
+      <div class="plot" id="c5" tabindex="0" role="img"></div>
     </section>
     <details>
-      <summary>Werte als Tabelle</summary>
+      <summary data-i18n="tableSummary"></summary>
       <div class="scroll"><table id="tbl"></table></div>
     </details>
     <details class="model">
-      <summary>So rechnet das Modell</summary>
-      <p>Das Modell rechnet in Schritten von einem Zehnteljahr ab Anfang 2027. Die Fähigkeit <code>F</code> verläuft linear zwischen den vier eingestellten Werten. Ab Anfang 2030 bleibt sie konstant oder nähert sich 100 % an: <code>F = 1 − (1 − F<sub>2029</sub>) × 0,5<sup>Jahre / Halbierungszeit</sup></code>.</p>
-      <ul>
-        <li><strong>Umsetzung je Sektor:</strong> <code>dU/dt = (F − U) / (Verzögerung + Arbeitsrecht) × Bremsen</code></li>
-        <li><strong>Unreife KI:</strong> <code>1 − Abhängigkeit × (1 − F)</code>. Solange die KI den Umbau nicht selbst leisten kann, läuft er langsamer.</li>
-        <li><strong>Rechenleistung:</strong> Die Kapazität wächst jährlich um den eingestellten Satz. Die gesamte Umsetzung kann sie nicht übersteigen.</li>
-        <li><strong>Roboter:</strong> Die Fähigkeit nähert sich 100 % an, mit dem Tempo <code>ln 2 / Halbierungszeit × F</code>, also umso schneller, je mehr die KI kann. Die Umsetzung läuft in drei Bereichen: Fabrik und Logistik (35 % der körperlichen Arbeit), Bau und Handwerk (35 %, doppelte Verzögerung), Pflege und persönliche Dienste (30 %, dreifache Verzögerung). Nachfragebremse und politische Bremse wirken wie bei der Denkarbeit, die Produktionskapazität begrenzt die Summe.</li>
-        <li><strong>Arbeitsmarkt:</strong> Neu Freigesetzte = (55 % × neue Umsetzung der Denkarbeit + 45 % × neue Umsetzung der Roboter) × (1 − Mehrnachfrage). Jedes Jahr findet der eingestellte Anteil der Arbeitslosen andere Arbeit, vermindert um den Anteil der körperlichen Arbeit, den Roboter schon leisten.</li>
-        <li><strong>Demografie:</strong> Die offenen Stellen von heute nehmen die ersten Freigesetzten auf. Danach werden jedes Jahr Stellen durch Pensionierungen frei: Schrumpfung × Anteil der Arbeit, der noch nicht automatisiert ist.</li>
-        <li><strong>Staatshaushalt:</strong> Verlorene Löhne = 58 % × Arbeitslosigkeit. Sie werden zur Ersparnis der Unternehmen: ein Teil senkt die Preise, der Rest ist Gewinn. Neue Einnahmen = Gewinn × im Inland besteuerbarer Anteil × Steuersatz. Haushaltslücke = Lohnersatz + entgangene Abgaben + Zinsen − neue Einnahmen.</li>
-        <li><strong>Wirtschaftsleistung:</strong> <code>BIP = Trend × (1 + Zuwachs × Umsetzung seit 2027)</code>, wobei die Umsetzung der Roboter mit 45/55 gewichtet dazuzählt. Der Zuwachs über dem Trend wird wie die Lohnersparnis auf Preise und Gewinne verteilt und entsprechend besteuert.</li>
-        <li><strong>Exportwettbewerb:</strong> Das Ausland stellt mit denselben Sektor-Verzögerungen um, verkürzt um den eingestellten Faktor und ohne politische Bremse und Nachfragebremse. Kostennachteil = Kostenvorteil bei voller Umstellung × Rückstand der Privatwirtschaft, dazu der Kostenvorteil der Roboter × Rückstand in Fabrik und Logistik. Exportverlust = Preisempfindlichkeit × Kostennachteil, er stellt sich mit rund drei Jahren Verzögerung ein. Er senkt das BIP und kostet Stellen im Verhältnis zum Exportanteil.</li>
-        <li><strong>Politik unter Wettbewerbsdruck:</strong> Die Stärke der politischen Bremse sinkt linear mit dem BIP-Verlust aus Exporten und ist beim eingestellten Verlust null.</li>
-        <li><strong>Staatsfonds:</strong> Der Staat zahlt einige Jahre lang ein und nimmt dafür Schulden auf. Rendite = Grundrendite + Zusatzrendite × jährlicher Anstieg der Umsetzung im Ausland, über Denkarbeit und körperliche Arbeit gerechnet. Nach dem Ende der Einzahlungen fließt jedes Jahr der eingestellte Anteil des Vermögens als Einnahme in den Haushalt.</li>
-        <li><strong>Zinsen:</strong> Realzins × bisherige zusätzliche Staatsschuld. Sie zählen zur Haushaltslücke.</li>
-        <li><strong>Haushaltsgrenze:</strong> Übersteigt die Lücke die Obergrenze, kürzt der Staat zuerst den Lohnersatz. Reicht das nicht, kürzt er andere Ausgaben. Die Staatsschuld ist die Summe der Lücken. Haushaltslücke, Obergrenze und Schuld sind am BIP des jeweiligen Jahres gemessen.</li>
-        <li><strong>Löhne:</strong> Der Lohn besteht aus dem Kollektivvertragslohn, der real gleich bleibt, und der Überzahlung. Die Überzahlung sinkt linear mit der Arbeitslosigkeit und folgt ihr mit vier Jahren Verzögerung. Der Lohnrückgang der Beschäftigten senkt Abgaben und Einkommen und wird wie die Lohnersparnis zu Preissenkung und Gewinn. Die Umstellung läuft im selben Verhältnis langsamer, weil Arbeit billiger wird. Auf den Export wirkt er nicht, weil die Löhne im Ausland ebenso unter Druck stehen.</li>
-        <li><strong>Konsum:</strong> Einkommensverlust der Haushalte = verlorene Nettolöhne der Arbeitslosen und Beschäftigten − Lohnersatz. Der Konsum folgt ihm verzögert, weil Ersparnisse überbrücken. Konsumlücke = verzögerter Einkommensverlust + gekürzte Staatsausgaben − wieder ausgegebene Preissenkungen. Sie senkt das BIP, kostet je Prozent BIP-Verlust ein halbes Prozent der Stellen und bremst die Umstellung mit <code>1 − Stärke × Lücke</code>, mindestens 0,2.</li>
-        <li><strong>Politik:</strong> Über der Schwelle gilt <code>1 / (1 + Stärke × Überschreitung / Schwelle)</code>.</li>
-      </ul>
-      <p>Feste Annahmen: Die Denkarbeit verteilt sich zu 40 % auf die wenig regulierte Privatwirtschaft, zu 35 % auf regulierte Branchen und zu 25 % auf den öffentlichen Sektor. 55 % der Erwerbstätigen leisten überwiegend Denkarbeit; das entspricht in Österreich den Führungskräften, akademischen Berufen, Technikern und Bürokräften. Die Lohnquote beträgt 58 % des BIP, gerechnet aus den Arbeitnehmerentgelten und hochgerechnet auf alle Erwerbstätigen. Anfang 2027 sind 3 % der Denkarbeit ersetzt.</p>
-      <p>Alle Größen sind real, also ohne Inflation. Nicht enthalten sind Rezessionen, die Kosten der Roboter im Vergleich zum Lohn, die Wirkung der Alterung auf Pensionen und Trendwachstum sowie Zuwanderung als eigene Größe.</p>
+      <summary data-i18n="modelSummary"></summary>
+      <div data-i18n-html="model"></div>
     </details>
   </div>
 </div>
-<footer>Freie Software unter der <a href="LICENSE">GNU Affero General Public License</a>, Version 3 oder später. Alle Ausgangswerte und ihre Herkunft stehen in der <a href="docs/ANNAHMEN.md">Liste der Annahmen</a>.</footer>
+<footer data-i18n-html="footer"></footer>
 </div>
+<noscript><p>This page needs JavaScript. Diese Seite braucht JavaScript.</p></noscript>
 <script src="js/model.js"></script>
 <script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

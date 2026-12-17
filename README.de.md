@@ -1,0 +1,102 @@
+# AI Transformation Simulation
+
+*English: [README.md](README.md)*
+
+Ein interaktives Rechenmodell für die Frage: Wie schnell ersetzt KI die Arbeit, und was folgt daraus für Arbeitsmarkt, Staatshaushalt und Export? Die Ausgangswerte sind auf Österreich eingestellt. Die Seite gibt es auf Deutsch und Englisch.
+
+**Das Modell ist keine Prognose.** Es ist ein Gedankenwerkzeug, das zeigt, wie die Mechanismen ineinandergreifen. Die meisten Ausgangswerte sind Setzungen ohne belastbare empirische Grundlage. Welche das sind, steht in der [Liste der Annahmen](docs/ANNAHMEN.md).
+
+## Benutzen
+
+Die Seite braucht keinen Server und keine Installation: `index.html` im Browser öffnen. Jeder Mechanismus hat einen Schalter und lässt sich zum Einstellen aufklappen; so sieht man, was er einzeln bewirkt. Das ⓘ neben jedem Mechanismus erklärt, was er tut und warum er im Modell ist. Jede Reglerbewegung rechnet das ganze Modell im Browser neu, es werden keine Daten gespeichert oder verschickt. Die Sprache richtet sich nach dem Browser und lässt sich rechts oben umstellen (`index.html#de`, `index.html#en`).
+
+Über GitHub Pages lässt sich die Seite öffentlich bereitstellen: in den Einstellungen des Repositorys unter „Pages“ den Hauptzweig als Quelle wählen.
+
+## Was das Modell abbildet
+
+Das Modell rechnet in Schritten von einem Zehnteljahr von Anfang 2027 bis 2050.
+
+| Baustein | Inhalt |
+|---|---|
+| Fähigkeit der KI | Anteil der Denkarbeit, den KI technisch leisten kann. Eingabe, nicht Ergebnis. |
+| Umsetzung | Folgt der Fähigkeit mit Verzögerung in drei Sektoren: wenig regulierte Privatwirtschaft, regulierte Branchen, öffentlicher Sektor. |
+| Rechenleistung | Begrenzt die gesamte Umsetzung und wächst mit festem Satz. |
+| Roboter | Eigene Fähigkeit, die an die KI gekoppelt ist, eigene Produktionskapazität, drei Bereiche körperlicher Arbeit. |
+| Arbeitsmarkt | Freigesetzte aus Denkarbeit, körperlicher Arbeit und Export. Mehrnachfrage und Wechsel in andere Arbeit dämpfen. |
+| Demografie | Offene Stellen und Pensionierungen nehmen Freigesetzte auf. |
+| Löhne | Die Überzahlung über Kollektivvertrag sinkt mit der Arbeitslosigkeit, die Kollektivvertragslöhne bleiben real gleich. |
+| Konsum | Folgt dem Einkommensverlust verzögert, weil Ersparnisse überbrücken. Die Konsumlücke senkt das BIP und bremst die Umstellung. |
+| Staatshaushalt | Entgangene Abgaben, Lohnersatz, Zinsen, neue Einnahmen aus Automatisierungsgewinnen, Obergrenze für die Haushaltslücke. |
+| Staatsfonds | Schuldenfinanzierte Einzahlungen, Rendite abhängig von der weltweiten Umsetzung, Ausschüttung an den Haushalt. |
+| Exportwettbewerb | Rückstand gegenüber einem schneller umstellenden Ausland kostet Exporte, BIP und Stellen. |
+| Politische Reaktion | Über einer Schwelle der Arbeitslosigkeit bremst die Politik, unter Exportdruck gibt sie nach. |
+
+Die Formeln stehen auf der Seite unter „So rechnet das Modell“ und in `js/model.js`.
+
+## Was das Modell nicht kann
+
+- **Preise und Löhne entstehen nicht aus Angebot und Nachfrage.** Sie folgen festen Regeln mit einstellbaren Reglern.
+- **Das Wachstum ist eine Setzung.** Der Regler „BIP-Zuwachs je Prozentpunkt Umsetzung“ entscheidet über die Finanzierbarkeit und ist deutlich vorsichtiger gesetzt als in Modellen wie [GATE](https://epoch.ai/gate) von Epoch AI.
+- **Es gibt kein Risiko und keine Zufälle.** Rezessionen, Kurseinbrüche oder politische Brüche kommen nicht vor.
+- **Nicht enthalten** sind die Kosten der Roboter im Vergleich zum Lohn, die Wirkung der Alterung auf Pensionen und Trendwachstum sowie Zuwanderung als eigene Größe.
+- **Mehrere österreichische Ausgangswerte sind nicht gegen die Originalquellen geprüft.**
+
+## Aufbau
+
+| Datei | Inhalt |
+|---|---|
+| `index.html` | Die Seite |
+| `js/model.js` | Das Rechenmodell als reine Funktion `simulate(p)` |
+| `js/config.js` | Alle Regler mit Bereich und Ausgangswert, die Szenarien und die Schalter der Mechanismen |
+| `js/i18n.js` | Alle Texte auf Deutsch und Englisch, auch die Erklärung jedes Mechanismus |
+| `js/app.js` | Sprache, Regler, Kennzahlen, Diagramme, Tabelle |
+| `css/style.css` | Gestaltung für helles und dunkles Farbschema |
+| `docs/ANNAHMEN.md`, `docs/ASSUMPTIONS.md` | Jeder Ausgangswert mit Status und Begründung, erzeugt |
+| `tools/assumptions.js` | Erzeugt die Listen der Annahmen |
+| `test/` | Unit-Tests; `test/e2e/` Browser-Tests |
+
+## Entwickeln
+
+Die Seite selbst hat keine Abhängigkeiten. Die Tests brauchen Node.js ab Version 22, die Browser-Tests zusätzlich Playwright.
+
+```sh
+npm test                 # Unit-Tests: Modell, Konfiguration, Texte, Dokumentation
+npm run test:coverage    # dasselbe mit Schwellen für die Testabdeckung
+npm install && npx playwright install chromium
+npm run test:e2e         # Browser-Tests der Seite in beiden Sprachen
+npm run assumptions      # Listen der Annahmen neu erzeugen, nach Änderungen an js/config.js oder js/i18n.js
+```
+
+Was die Tests abdecken:
+
+- **Modell** (`test/model.test.js`): Invarianten (die Umsetzung übersteigt nie Fähigkeit oder Kapazität, Anteile bleiben zwischen 0 und 100 %), Rechenidentitäten (Haushaltslücke, Schuld, Zinsen, Fondsvermögen), die Wirkungsrichtung jedes Mechanismus, jeder Schalter und ein Vergleich mit den festgehaltenen Ergebnissen des Standardszenarios. Die Abdeckung von `js/model.js`, `js/config.js` und `js/i18n.js` beträgt bei Zeilen, Verzweigungen und Funktionen 100 %.
+- **Konfiguration und Texte** (`test/config.test.js`, `test/i18n.test.js`): gültige Bereiche, erreichbare Ausgangswerte und gleiche Schlüssel in beiden Sprachen, damit kein Text in einer Sprache fehlen kann.
+- **Dokumentation** (`test/docs.test.js`): Die erzeugten Listen sind aktuell, und die Seite verweist nur auf Texte und Elemente, die es gibt.
+- **Seite** (`test/e2e/ui.test.js`): Darstellung in beiden Sprachen, Sprachwechsel, Regler, Szenarien, Schalter, Erklärungen, Tastaturbedienung der Diagramme, Handybreite und dunkles Farbschema.
+
+`js/app.js` läuft nur im Browser und ist deshalb durch die Browser-Tests abgedeckt, nicht durch die Abdeckungszahlen.
+
+Das Modell lässt sich auch ohne Seite verwenden:
+
+```js
+const { simulate } = require('./js/model.js');
+const { defaultParams } = require('./js/config.js');
+const o = simulate({ ...defaultParams(), beta: 1 });
+console.log(o.A.at(-1)); // zusätzliche Arbeitslosigkeit Anfang 2050
+```
+
+## Mitmachen
+
+Am wertvollsten sind belegte Ausgangswerte: Wer für einen Regler eine Quelle hat, kann den Wert in `js/config.js` und die Begründung in `tools/assumptions.js` ändern und die Quelle dazuschreiben. Auch Einwände gegen einzelne Mechanismen sind willkommen. Jede Textänderung braucht beide Sprachen; die Tests prüfen das.
+
+## Entstehung
+
+Das Modell ist im Gespräch mit einem KI-Assistenten (Claude von Anthropic) entstanden, der auch den Code geschrieben hat. Die Mechanismen wurden Schritt für Schritt ergänzt; die Annahmen stammen großteils vom Assistenten und sind entsprechend gekennzeichnet.
+
+## Lizenz
+
+Copyright © 2026 die Autorinnen und Autoren von AI Transformation Simulation.
+
+Freie Software unter der [GNU Affero General Public License](LICENSE), Version 3 oder (nach Ihrer Wahl) jede spätere Version. Wer eine veränderte Fassung öffentlich betreibt, muss deren Quellcode unter derselben Lizenz zugänglich machen.
+
+Das Programm wird ohne jede Gewährleistung bereitgestellt.

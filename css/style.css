@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Layout: Regler links (fest), Ergebnisse rechts: Kennzahlen, dann neun Diagramme, dann Tabelle und Formeln. */
+/* Layout: controls on the left (fixed), results on the right: key figures, nine charts, then table and formulas. */
 :root{
   --page:#f4f5f8; --surface:#ffffff; --ink:#171a1f; --ink2:#5e6470; --grid:#e6e8ec; --axis:#c2c6cd;
   --accent:#1b64be; --border:rgba(15,25,45,.12); --wash:rgba(27,100,190,.08);
@@ -97,3 +97,15 @@ th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}
 @media (max-width:420px){.tiles{grid-template-columns:minmax(0,1fr)}}
 footer{color:var(--ink2);font-size:13px;max-width:72ch}
 footer a{color:var(--accent)}
+
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.top h1{margin:0}
+header .tag{color:var(--ink);font-size:17px;font-weight:500;margin-bottom:6px}
+.lang{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:var(--surface);color:var(--ink2);padding:6px 12px;font-size:13px}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--page);font-weight:600}
+.info{flex:none;width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid var(--ink2);background:none;color:var(--ink2);font:italic 600 13px/1 Georgia,serif;cursor:pointer}
+.info:hover,.info[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+.grp-i{background:var(--wash);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.5;display:flex;flex-direction:column;gap:8px}
+.grp-i[hidden]{display:none}
+.grp-i p{margin:0}

@@ -1,17 +1,28 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+// Tests of the model itself: invariants, accounting identities, the direction of every mechanism,
+// and a regression snapshot of the default scenario.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { simulate } = require('../js/model.js');
-const { defaultParams, PRESETS } = require('../js/config.js');
+const { defaultParams, PRESETS, SWITCH } = require('../js/config.js');
 
 const EPS = 1e-9;
+const DT = 0.1;
 const run = (over = {}) => simulate({ ...defaultParams(), ...over });
 const all = (arr, f) => arr.every(f);
+const last = (a) => a[a.length - 1];
+const max = (a) => Math.max(...a);
+const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg || ''} expected ${b}, got ${a}`);
+const at = (o, year) => Math.round((year - 2027) * 10);
+const presetParams = (vals) => Object.fromEntries(Object.entries(vals).map(([k, v]) => [k, k === 'half' ? v : v / 100]));
+const ALL_OFF = Object.assign({}, ...Object.values(SWITCH));
 
-test('alle Zeitreihen sind endlich und gleich lang', () => {
+test('structure: all series are finite and have 231 points', () => {
   const o = run();
   const n = o.t.length;
   assert.equal(n, 231);
+  near(o.t[0], 2027, EPS);
+  near(last(o.t), 2050, 1e-6);
   for (const [k, v] of Object.entries(o)) {
     const series = Array.isArray(v[0]) ? v : [v];
     for (const s of series) {
@@ -21,77 +32,307 @@ test('alle Zeitreihen sind endlich und gleich lang', () => {
   }
 });
 
-test('Umsetzung übersteigt weder Fähigkeit noch Rechenkapazität', () => {
-  for (const [, vals] of PRESETS) {
-    const over = {};
-    for (const k in vals) over[k] = k === 'half' ? vals[k] : vals[k] / 100;
-    const o = run(over);
+test('structure: the model is deterministic and does not change its input', () => {
+  const p = defaultParams();
+  const frozen = JSON.stringify(p);
+  const a = simulate(p), b = simulate(p);
+  assert.equal(JSON.stringify(p), frozen);
+  assert.deepEqual(a, b);
+});
+
+test('structure: brake codes are from the known set', () => {
+  const known = new Set(['compute', 'politics', 'demand', 'immature', 'sectors', 'none']);
+  for (const over of [{}, ALL_OFF, { F0: 1, F1: 1, Fm: 1, F2: 1, half: 0, C0: 1 }]) {
+    assert.ok(all(run(over).brake, (b) => known.has(b)));
+  }
+});
+
+test('capability: passes through the four chosen values', () => {
+  const o = run();
+  const p = defaultParams();
+  near(o.F[at(o, 2027)], p.F0, EPS);
+  near(o.F[at(o, 2028)], p.F1, 1e-6);
+  near(o.F[at(o, 2029)], p.Fm, 1e-6);
+  near(o.F[at(o, 2030)], p.F2, 1e-6);
+  near(o.F[at(o, 2027.5)], (p.F0 + p.F1) / 2, 1e-6, 'linear in between');
+});
+
+test('capability: the gap to 100% halves at the chosen interval', () => {
+  const o = run({ F2: 0.8, half: 2 });
+  near(o.F[at(o, 2032)], 0.9, 1e-6);
+  near(o.F[at(o, 2034)], 0.95, 1e-6);
+  assert.ok(all(o.F, (v, i) => i === 0 || v >= o.F[i - 1] - EPS), 'monotone');
+});
+
+test('capability: a halving time of 0 keeps it constant from 2030', () => {
+  const o = run({ F2: 0.95, half: 0 });
+  assert.ok(all(o.F.slice(at(o, 2030)), (v) => v === 0.95));
+});
+
+test('adoption: never exceeds capability or computing capacity, in every scenario', () => {
+  for (const [key, vals] of PRESETS) {
+    const o = run(presetParams(vals));
     o.U.forEach((u, i) => {
-      if (i === 0) return; // der Startwert von 3 % ist vorgegeben
-      assert.ok(u <= o.F[i] + EPS, `U>F bei ${o.t[i]}`);
-      assert.ok(u <= Math.max(o.C[i], o.U[0]) + 1e-3, `U>C bei ${o.t[i]}`);
+      if (i === 0) return; // the starting value of 3% is given
+      assert.ok(u <= o.F[i] + EPS, `${key}: U>F at ${o.t[i]}`);
+      assert.ok(u <= Math.max(o.C[i], o.U[0]) + 1e-3, `${key}: U>C at ${o.t[i]}`);
     });
   }
 });
 
-test('Roboter übersteigen weder ihre Fähigkeit noch die Produktionskapazität', () => {
+test('adoption: never decreases, and the total is the weighted sum of the sectors', () => {
   const o = run();
-  o.Ur.forEach((u, i) => {
-    assert.ok(u <= o.Fr[i] + EPS);
-    assert.ok(u <= o.Cr[i] + 1e-3);
+  o.U.forEach((u, i) => {
+    if (i) assert.ok(u >= o.U[i - 1] - EPS);
+    near(u, 0.4 * o.Us[0][i] + 0.35 * o.Us[1][i] + 0.25 * o.Us[2][i], 1e-12);
   });
 });
 
-test('Anteile bleiben zwischen 0 und 1', () => {
+test('adoption: sectors with a longer delay are never ahead', () => {
   const o = run();
-  for (const k of ['F', 'C', 'U', 'Fr', 'Cr', 'Ur', 'A', 'qe', 'om']) {
-    assert.ok(all(o[k], (v) => v >= -EPS && v <= 1 + EPS), k);
-  }
+  o.t.forEach((_, i) => {
+    assert.ok(o.Us[0][i] >= o.Us[1][i] - EPS);
+    assert.ok(o.Us[1][i] >= o.Us[2][i] - EPS);
+  });
 });
 
-test('abgeschaltete Mechanismen bewirken nichts', () => {
-  assert.ok(all(run({ Cr0: 0 }).Ur, (v) => v === 0), 'Roboter');
-  assert.ok(all(run({ elast: 0 }).X, (v) => Math.abs(v) < EPS), 'Export');
-  assert.ok(all(run({ fin: 0 }).S, (v) => v === 0), 'Staatsfonds');
-  assert.ok(all(run({ prem: 0 }).om, (v) => Math.abs(v - 1) < EPS), 'Löhne');
-  assert.ok(all(run({ mult: 0 }).Yl, (v) => Math.abs(v) < EPS), 'Konsum');
-});
-
-test('der Lohnrückgang endet beim Kollektivvertragslohn', () => {
-  const p = defaultParams();
-  const floor = 1 / (1 + p.prem);
-  assert.ok(all(run().om, (v) => v >= floor - EPS));
-});
-
-test('der Lohnersatz übersteigt nie den gewollten Wert', () => {
-  const p = defaultParams();
-  assert.ok(all(run().qe, (v) => v <= p.q + EPS));
-});
-
-test('mehr Haushaltsspielraum erlaubt mehr Lohnersatz', () => {
-  const tight = Math.min(...run({ defmax: 0.01 }).qe);
-  const loose = Math.min(...run({ defmax: 0.05 }).qe);
-  assert.ok(loose >= tight);
-});
-
-test('ohne Fähigkeitszuwachs bleibt die Umsetzung beim Startwert', () => {
+test('adoption: without growth in capability it stays at the starting value', () => {
   const o = run({ F0: 0.03, F1: 0.03, Fm: 0.03, F2: 0.03, half: 0 });
   assert.ok(all(o.U, (v) => Math.abs(v - 0.03) < 1e-6));
 });
 
-test('jeder Schalter gehört zu einer Gruppe und setzt nur bekannte Regler', () => {
-  const { CTL, SWITCH } = require('../js/config.js');
-  const groups = new Map(CTL.map(([g, items]) => [g, items.map((i) => i[0])]));
-  for (const [group, sw] of Object.entries(SWITCH)) {
-    assert.ok(groups.has(group), group);
-    for (const id of Object.keys(sw.off)) assert.ok(groups.get(group).includes(id), `${group}: ${id}`);
+test('adoption: longer delays, stricter labour law and stronger dependence on capability all slow it', () => {
+  const base = last(run(ALL_OFF).U);
+  assert.ok(last(run({ ...ALL_OFF, tauP: 6 }).U) < base);
+  assert.ok(last(run({ ...ALL_OFF, law: 4 }).U) < base);
+  assert.ok(run({ ...ALL_OFF, sigma: 1 }).U[at(null, 2030)] < run({ ...ALL_OFF, sigma: 0 }).U[at(null, 2030)]);
+});
+
+test('computing power: a small capacity binds, and the brake is reported as compute', () => {
+  const o = run({ ...ALL_OFF, C0: 0.03, g: 0.1 });
+  assert.ok(o.brake.includes('compute'));
+  o.U.forEach((u, i) => assert.ok(u <= Math.max(o.C[i], o.U[0]) + 1e-3));
+  assert.ok(last(o.U) < last(run(ALL_OFF).U));
+});
+
+test('computing power: capacity grows at the chosen rate and is capped at 100%', () => {
+  const o = run({ C0: 0.05, g: 0.4 });
+  near(o.C[at(o, 2028)], 0.05 * 1.4, 1e-9);
+  assert.equal(max(o.C), 1);
+});
+
+test('robots: never exceed their capability or the production capacity', () => {
+  const o = run();
+  o.Ur.forEach((u, i) => {
+    assert.ok(u <= o.Fr[i] + EPS);
+    assert.ok(u <= o.Cr[i] + 1e-3);
+    near(u, 0.35 * o.Urs[0][i] + 0.35 * o.Urs[1][i] + 0.3 * o.Urs[2][i], 1e-12);
+    assert.ok(o.Urs[0][i] >= o.Urs[1][i] - EPS && o.Urs[1][i] >= o.Urs[2][i] - EPS);
+  });
+});
+
+test('robots: capability grows faster when AI is more capable', () => {
+  const weak = run({ F0: 0.2, F1: 0.2, Fm: 0.2, F2: 0.2, half: 0 });
+  const strong = run({ F0: 1, F1: 1, Fm: 1, F2: 1, half: 0 });
+  assert.ok(last(strong.Fr) > last(weak.Fr));
+  // at full AI capability the gap halves in `hr` years
+  near(1 - strong.Fr[at(null, 2033)], (1 - 0.05) / 2, 0.01);
+});
+
+test('robots: they raise unemployment in the long run', () => {
+  assert.ok(last(run().A) > last(run({ Cr0: 0 }).A));
+});
+
+test('shares stay between 0 and 1', () => {
+  for (const over of [{}, ALL_OFF, { beta: 3, phi: 5, mult: 2 }, { defmax: 0, q: 1 }]) {
+    const o = run(over);
+    for (const k of ['F', 'C', 'U', 'Fr', 'Cr', 'Ur', 'A', 'qe', 'om', 'V', 'Uf']) {
+      assert.ok(all(o[k], (v) => v >= -EPS && v <= 1 + EPS), k);
+    }
+    assert.ok(all(o.G, (v) => v >= -EPS), 'G');
+    assert.ok(all(o.Y, (v) => v > 0), 'Y');
   }
 });
 
-test('alle Mechanismen ausgeschaltet ergibt weiterhin gültige Werte', () => {
-  const { SWITCH } = require('../js/config.js');
-  const off = Object.assign({}, ...Object.values(SWITCH).map((s) => s.off));
-  const o = run(off);
+test('switches: a mechanism that is off has no effect on its own quantities', () => {
+  assert.ok(all(run({ Cr0: 0 }).Ur, (v) => v === 0), 'robots');
+  assert.ok(all(run({ elast: 0 }).X, (v) => Math.abs(v) < EPS), 'exports');
+  assert.ok(all(run({ fin: 0 }).S, (v) => v === 0), 'fund');
+  assert.ok(all(run({ fin: 0 }).P, (v) => v === 0), 'fund payout');
+  assert.ok(all(run({ prem: 0 }).om, (v) => Math.abs(v - 1) < EPS), 'wages');
+  assert.ok(all(run({ mult: 0 }).Yl, (v) => Math.abs(v) < EPS), 'consumption');
+  assert.ok(all(run({ defmax: 1e9 }).E, (v) => v === 0), 'budget limit');
+  assert.ok(all(run({ demog: 0, vac: 0 }).V, (v) => v === 0), 'demography');
+  assert.ok(!run({ pol: 0 }).brake.includes('politics'), 'politics');
+  assert.ok(!run({ C0: 1 }).brake.includes('compute'), 'compute');
+});
+
+test('switches: with everything off the model stays valid and pays the intended replacement', () => {
+  const o = run(ALL_OFF);
   for (const k of ['U', 'A', 'Y', 'D']) assert.ok(all(o[k], Number.isFinite), k);
   assert.ok(all(o.qe, (v) => Math.abs(v - defaultParams().q) < EPS));
+  near(last(o.Y), last(o.Yt) * (1 + 0.5 * (last(o.U) - 0.03)), 1e-9, 'GDP = trend × (1 + gain × adoption)');
+});
+
+test('labour market: extra demand and job finding reduce unemployment', () => {
+  const base = max(run(ALL_OFF).A);
+  assert.ok(max(run({ ...ALL_OFF, r: 0.6 }).A) < base);
+  assert.ok(max(run({ ...ALL_OFF, rho: 0.2 }).A) < base);
+  assert.ok(all(run({ ...ALL_OFF, r: 1 }).A, (v) => v < 1e-9), 'everything absorbed');
+});
+
+test('demography: vacancies delay unemployment and a shrinking workforce lowers it', () => {
+  const none = run({ ...ALL_OFF });
+  const withDemo = run({ ...ALL_OFF, demog: 0.004, vac: 0.03 });
+  near(withDemo.V[0], 0.03, EPS);
+  assert.ok(withDemo.A.findIndex((v) => v > 0) > none.A.findIndex((v) => v > 0));
+  assert.ok(max(withDemo.A) < max(none.A));
+  assert.ok(all(withDemo.V, (v) => v <= 0.1 + EPS), 'unfilled jobs are capped');
+});
+
+test('wages: the decline ends at the collectively agreed wage', () => {
+  const p = defaultParams();
+  const o = run();
+  assert.ok(all(o.om, (v) => v >= 1 / (1 + p.prem) - EPS));
+  assert.equal(o.om[0], 1);
+  assert.ok(last(o.om) < 1);
+});
+
+test('wages: a lower premium threshold makes wages fall sooner', () => {
+  assert.ok(run({ afull: 0.05 }).om[at(null, 2040)] <= run({ afull: 0.4 }).om[at(null, 2040)]);
+});
+
+test('politics: the brake slows adoption and gives way under export pressure', () => {
+  const free = last(run({ ...ALL_OFF }).U);
+  const braked = run({ ...ALL_OFF, pol: 2, theta: 0.03 });
+  assert.ok(last(braked.U) < free);
+  assert.ok(braked.brake.includes('politics'));
+  const strong = last(run({ pol: 3 }).U), weak = last(run({ pol: 0.25 }).U);
+  assert.ok(strong < weak);
+  // with a tiny give-up threshold, export losses switch the brake off again
+  assert.ok(last(run({ pol: 3, egive: 0.005 }).U) > last(run({ pol: 3, egive: 0.1 }).U));
+});
+
+test('budget: the gap is replacement + lost levies + interest − revenue − cuts', () => {
+  for (const over of [{}, { defmax: 0.05 }, ALL_OFF]) {
+    const o = run(over);
+    o.t.forEach((_, i) => near(o.B[i], o.T[i] + o.L[i] + o.Z[i] - o.R[i] - o.E[i], 1e-12));
+  }
+});
+
+test('budget: the limit is respected, replacement is cut first, other spending second', () => {
+  const p = defaultParams();
+  const o = run();
+  o.t.forEach((_, i) => {
+    assert.ok(o.B[i] <= p.defmax * 1.05 + 1e-9, `gap above the limit at ${o.t[i]}`); // B is measured against Y, the limit against potential GDP
+    assert.ok(o.qe[i] <= p.q + EPS);
+    if (o.E[i] > 1e-12) assert.ok(o.T[i] < 1e-12, 'other spending is only cut once replacement is zero');
+  });
+});
+
+test('budget: more room allows more wage replacement and more debt', () => {
+  const tight = run({ defmax: 0.01 }), loose = run({ defmax: 0.05 });
+  assert.ok(Math.min(...loose.qe) >= Math.min(...tight.qe));
+  assert.ok(last(loose.D) > last(tight.D));
+});
+
+test('budget: higher taxable profits lower the debt', () => {
+  assert.ok(last(run({ ...ALL_OFF, dom: 1 }).D) < last(run({ ...ALL_OFF, dom: 0 }).D));
+  assert.ok(last(run({ ...ALL_OFF, tax: 0.6 }).D) < last(run({ ...ALL_OFF, tax: 0.1 }).D));
+});
+
+test('debt: is the sum of the gaps and fund contributions; interest is rate × debt', () => {
+  const p = { ...defaultParams(), ...ALL_OFF };
+  const o = simulate(p);
+  let D = 0;
+  o.t.forEach((_, i) => {
+    near(o.D[i] * o.Y[i], D, 1e-9, 'debt');
+    near(o.Z[i] * o.Y[i], p.zins * Math.max(0, D), 1e-9, 'interest');
+    D += o.B[i] * o.Y[i] * DT;
+  });
+  assert.ok(last(run({ ...ALL_OFF, zins: 0.05 }).D) > last(o.D));
+});
+
+test('growth: GDP follows the trend without adoption gains, and gains scale with beta', () => {
+  const p = defaultParams();
+  const flat = run({ ...ALL_OFF, beta: 0 });
+  flat.t.forEach((t, i) => {
+    near(flat.Yt[i], Math.pow(1 + p.trend, t - 2027), 1e-9);
+    near(flat.Y[i], flat.Yt[i], 1e-9);
+  });
+  assert.ok(last(run({ ...ALL_OFF, beta: 1 }).Y) > last(run({ ...ALL_OFF, beta: 0.5 }).Y));
+});
+
+test('fund: assets follow contributions, returns and payouts', () => {
+  const p = { ...defaultParams(), ...ALL_OFF, fin: 0.01, fyears: 10, fbase: 0.04, fextra: 0, fpay: 0.04 };
+  const o = simulate(p);
+  let S = 0;
+  o.t.forEach((t, i) => {
+    near(o.S[i] * o.Y[i], S, 1e-9, 'assets');
+    const paying = t - 2027 >= p.fyears - 1e-9;
+    near(o.P[i] * o.Y[i], paying ? p.fpay * S : 0, 1e-9, 'payout');
+    near(o.ret[i], 0.04, 1e-12, 'base return');
+    S += (0.04 * S - (paying ? p.fpay * S : 0) + (paying ? 0 : p.fin * o.Y[i])) * DT;
+  });
+  assert.ok(max(o.S) > 0.08);
+});
+
+test('fund: contributions raise debt at first, and the extra return follows adoption abroad', () => {
+  const without = run({ fin: 0 }), withFund = run();
+  assert.ok(withFund.D[at(null, 2036)] > without.D[at(null, 2036)]);
+  const plain = run({ fextra: 0 }), linked = run({ fextra: 2 });
+  assert.ok(max(linked.ret) > max(plain.ret));
+  assert.ok(last(linked.S) > last(plain.S));
+});
+
+test('exports: no loss when other countries are not ahead, larger loss when they are faster', () => {
+  const same = run({ ...ALL_OFF, elast: 1.5, fspeed: 1 });
+  assert.ok(max(same.X) < 1e-9, 'same speed and no brakes: no lag');
+  const fast = run({ fspeed: 0.4 }), slow = run({ fspeed: 1 });
+  assert.ok(max(fast.X) > max(slow.X));
+  assert.ok(all(fast.X, (v) => v >= -0.5 - EPS && v <= 0.9 + EPS), 'loss is bounded');
+});
+
+test('exports: losses lower GDP and raise unemployment', () => {
+  const off = run({ elast: 0 }), on = run({ elast: 3 });
+  assert.ok(max(on.X) > 0.05);
+  assert.ok(max(on.A) > max(off.A) || last(on.Y) < last(off.Y));
+});
+
+test('consumption: savings delay the gap, and the gap lowers GDP', () => {
+  const quick = run({ sav: 0.5, resp: 0 }), slow = run({ sav: 8, resp: 0 });
+  assert.ok(quick.G[at(null, 2032)] > slow.G[at(null, 2032)]);
+  const o = run({ resp: 0 });
+  o.t.forEach((_, i) => assert.ok(o.Yl[i] >= -EPS && o.Yl[i] <= 0.7 + EPS));
+  assert.ok(max(o.Yl) > 0);
+  assert.ok(max(run({ resp: 1, pass: 1 }).G) <= max(o.G), 'price cuts that are spent again close the gap');
+});
+
+test('consumption: the demand brake slows adoption and never drops below 0.2', () => {
+  assert.ok(last(run({ resp: 0, phi: 5 }).U) < last(run({ resp: 0, phi: 0 }).U));
+  assert.ok(run({ resp: 0, phi: 5, mult: 2 }).U.every(Number.isFinite));
+});
+
+test('regression: key results of the default scenario', () => {
+  const o = run();
+  const half = o.U.findIndex((u) => u >= 0.5 * last(o.F));
+  assert.equal(Math.floor(o.t[half] + 1e-9), 2036);
+  near(last(o.U), 0.87, 0.005, 'cognitive work replaced');
+  near(last(o.Ur), 0.62, 0.005, 'physical work replaced');
+  near(max(o.A), 0.367, 0.001, 'peak unemployment');
+  near(last(o.S), 0.15, 0.005, 'fund');
+  near(last(o.D), 0.21, 0.005, 'debt');
+  near(max(o.X), 0.086, 0.001, 'export loss');
+  near(max(o.G), 0.039, 0.001, 'consumption gap');
+  near(1 - last(o.om), 0.129, 0.001, 'wage decline');
+  near(last(o.Y) - 1, 0.99, 0.01, 'GDP');
+});
+
+test('regression: key results with all mechanisms switched off', () => {
+  const o = run(ALL_OFF);
+  near(last(o.U), 0.95, 0.005);
+  near(max(o.A), 0.231, 0.001);
+  near(last(o.A), 0.162, 0.001);
+  near(last(o.D), 0.53, 0.005);
+  near(last(o.Y) - 1, 0.84, 0.01);
 });

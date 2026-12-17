@@ -8,6 +8,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm test
-      - name: Liste der Annahmen ist aktuell
-        run: node tools/annahmen.js | diff - docs/ANNAHMEN.md
+          cache: npm
+      - run: npm ci
+      - name: Unit tests with coverage thresholds
+        run: npm run test:coverage
+      - name: Lists of assumptions are up to date
+        run: |
+          node tools/assumptions.js en | diff - docs/ASSUMPTIONS.md
+          node tools/assumptions.js de | diff - docs/ANNAHMEN.md
+      - name: Browser tests
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e

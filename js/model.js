@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// KI-Automatisierung Rechner. Siehe LICENSE und README.md.
-// Das Rechenmodell: eine reine Funktion ohne Zugriff auf die Seite.
-// Eingabe: Parameter als Dezimalwerte (40 % = 0.4). Ausgabe: Zeitreihen in Zehnteljahren ab Anfang 2027.
+// AI Transformation Simulation. See LICENSE and README.md.
+// The model: a pure function with no access to the page.
+// Input: parameters as decimals (40% = 0.4). Output: time series in tenths of a year from the start of 2027.
+// The formulas are explained in both languages on the page ("How the model works").
 function simulate(p){
   const t0=2027,t1=2050,dt=0.1,n=Math.round((t1-t0)/dt);
   const w=[0.40,0.35,0.25],tau=[p.tauP,p.tauR,p.tauO];
@@ -25,10 +26,10 @@ function simulate(p){
     const d=Ui.map((u,i)=>Math.max(0,F-u)/(tau[i]+p.law)*mF*mD*mP*om*dt);
     let dU=w[0]*d[0]+w[1]*d[1]+w[2]*d[2];
     let sC=1; if(dU>0&&U+dU>C) sC=Math.max(0,C-U)/dU;
-    const m={Rechenleistung:sC,Politik:mP,Nachfrage:mD,'Unreife KI':mF};
-    let br='Verzögerung der Sektoren',mn=0.85;
+    const m={compute:sC,politics:mP,demand:mD,immature:mF};
+    let br='sectors',mn=0.85;
     for(const k in m) if(m[k]<mn){mn=m[k];br=k;}
-    if(dU<1e-6&&F-U<0.02) br='keine';
+    if(dU<1e-6&&F-U<0.02) br='none';
     out.t.push(t);out.F.push(F);out.C.push(C);out.U.push(U);
     Ui.forEach((u,i)=>out.Us[i].push(u));
     out.om.push(om);out.Hs.push(Hs/Y);out.Yl.push(1-Y/Yp);out.S.push(S/Y);out.P.push(pay/Y);out.ret.push(ret);out.Fr.push(Fr);out.Cr.push(Cr);out.Ur.push(UrT);Ur.forEach((u,i)=>out.Urs[i].push(u));out.V.push(Math.max(0,-Ar));out.Uf.push(Uf[0]);out.X.push(X);out.A.push(A);out.G.push(G);out.T.push(T/Y);out.B.push(B/Y);out.D.push(D/Y);out.R.push(R/Y);out.L.push(L/Y);out.E.push(E/Y);out.Z.push(Z/Y);out.Y.push(Y);out.Yt.push(Yt);out.qe.push(qe);out.brake.push(br);D+=(B+contrib)*dt;S+=(ret*S-pay+contrib)*dt;

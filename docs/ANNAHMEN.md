@@ -1,11 +1,14 @@
 # Annahmen
 
-Diese Liste wird mit `npm run annahmen` aus `js/config.js` erzeugt. Die Spalte „Status“ sagt, worauf ein Ausgangswert beruht:
+English: [ASSUMPTIONS.md](ASSUMPTIONS.md)
+
+Diese Liste wird mit `npm run assumptions` aus `js/config.js` und `js/i18n.js` erzeugt. Die Spalte „Status“ sagt, worauf ein Ausgangswert beruht:
 
 - **Szenario:** Vorgabe des untersuchten Szenarios, keine Schätzung.
 - **Setzung:** Vom Modell gewählt, ohne belastbare empirische Grundlage.
 - **Überschlag:** Grob hergeleitet, mit großer Unsicherheit.
 - **Aus dem Gedächtnis, nicht geprüft:** Bekannte Größenordnung, die noch gegen die Originalquelle zu prüfen ist.
+- **Aus Suchergebnissen berechnet:** Aus Zahlen in Suchergebnissen gerechnet, nicht gegen die Originaltabelle geprüft.
 
 Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder verbessern kann, ist eingeladen, das beizutragen.
 

@@ -1,0 +1,132 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Generates docs/ASSUMPTIONS.md (English) and docs/ANNAHMEN.md (German) from js/config.js and js/i18n.js,
+// so that the lists and the simulation can never drift apart.
+// Usage: node tools/assumptions.js en|de   (prints to stdout)   or   node tools/assumptions.js --write
+const fs = require('node:fs');
+const path = require('node:path');
+const { CTL } = require('../js/config.js');
+const { I18N } = require('../js/i18n.js');
+
+// Status of a starting value.
+const STATUS = {
+  scenario: { de: 'Szenario', en: 'Scenario' },
+  choice: { de: 'Setzung', en: 'Judgement call' },
+  rough: { de: 'Überschlag', en: 'Rough estimate' },
+  memory: { de: 'Aus dem Gedächtnis, nicht geprüft', en: 'From memory, not verified' },
+  search: { de: 'Aus Suchergebnissen berechnet', en: 'Calculated from search results' },
+};
+const NONE = { de: 'Keine empirische Grundlage.', en: 'No empirical basis.' };
+const FREE = { de: 'Frei wählbare politische Entscheidung.', en: 'A political decision that can be chosen freely.' };
+const GIVEN = { de: 'Vorgabe des Szenarios.', en: 'Given by the scenario.' };
+// Origin of each control: [status, rationale in both languages]
+const SRC = {
+  F0: ['scenario', { de: 'Vorgabe des Szenarios: Anteil der Denkarbeit, den KI Ende 2026 technisch leisten kann.', en: 'Given by the scenario: share of cognitive work that AI is technically able to do at the end of 2026.' }],
+  F1: ['scenario', GIVEN],
+  Fm: ['scenario', GIVEN],
+  F2: ['scenario', { de: 'Folgt aus der Halbierung der Lücke ab Ende 2028.', en: 'Follows from halving the gap from the end of 2028.' }],
+  half: ['scenario', { de: 'Vorgabe des Szenarios: asymptotische Annäherung an 100 %.', en: 'Given by the scenario: asymptotic approach to 100%.' }],
+  tauP: ['choice', { de: 'Angelehnt an frühere Technologien (Cloud rund 6 Jahre), verkürzt, weil KI den Umbau teils selbst leistet. Für Österreich wegen vieler kleiner Betriebe etwas länger.', en: 'Based on earlier technologies (cloud about 6 years), shortened because AI does part of the conversion itself. Somewhat longer for Austria because of its many small firms.' }],
+  tauR: ['choice', { de: 'Haftung und Zulassung in Medizin, Recht und Finanzen.', en: 'Liability and licensing in medicine, law and finance.' }],
+  tauO: ['choice', { de: 'Dienstrecht und politische Abläufe.', en: 'Civil service law and political processes.' }],
+  law: ['choice', { de: 'Kündigungsschutz in Österreich schwächer als in Deutschland, stärker als in den USA.', en: 'Dismissal protection in Austria is weaker than in Germany and stronger than in the USA.' }],
+  sigma: ['choice', NONE],
+  C0: ['rough', { de: 'Weltweit verarbeitete Tokens im Verhältnis zum Bedarf für alle Denkarbeit. Um etwa den Faktor zehn unsicher.', en: 'Tokens processed worldwide relative to what all cognitive work would need. Uncertain by about a factor of ten.' }],
+  g: ['choice', { de: 'Fasst Zubau an Rechenzentren und Effizienzgewinne zusammen.', en: 'Combines new data centres and efficiency gains.' }],
+  r: ['choice', NONE],
+  rho: ['choice', NONE],
+  q: ['memory', { de: 'Nettoersatzrate des Arbeitslosengeldes in Österreich.', en: 'Net replacement rate of unemployment benefit in Austria.' }],
+  phi: ['choice', NONE],
+  sav: ['choice', NONE],
+  resp: ['choice', { de: 'Preissenkungen nützen nur Haushalten mit Einkommen, und diese geben den Gewinn nur teilweise aus. Entscheidet, ob eine Konsumlücke entsteht.', en: 'Price cuts only help households that have an income, and these spend only part of the gain. Decides whether a consumption gap appears at all.' }],
+  mult: ['choice', { de: 'Üblicher Bereich für Multiplikatoren liegt etwa zwischen 0,5 und 1,5.', en: 'The usual range for multipliers is roughly 0.5 to 1.5.' }],
+  prem: ['choice', { de: 'Durchschnittliche Überzahlung über Kollektivvertrag, nicht recherchiert.', en: 'Average premium above collective agreements, not researched.' }],
+  afull: ['choice', NONE],
+  theta: ['choice', { de: 'Sozialpartnerschaft und starke Arbeitnehmervertretung reagieren früh.', en: 'Social partnership and strong employee representation react early.' }],
+  pol: ['choice', NONE],
+  abg: ['memory', { de: 'Steuer- und Abgabenkeil auf Arbeit laut OECD.', en: 'Tax wedge on labour according to the OECD.' }],
+  pass: ['choice', { de: 'Hängt vom Wettbewerb ab.', en: 'Depends on competition.' }],
+  dom: ['choice', { de: 'Offen, ob die Gewinne bei ausländischen KI-Anbietern oder bei inländischen Anwendern anfallen.', en: 'Open whether the profits accrue to foreign AI providers or to domestic users.' }],
+  tax: ['choice', { de: 'Zwischen Körperschaftsteuer (23 %) und Gesamtbelastung ausgeschütteter Gewinne (rund 44 %).', en: 'Between corporate income tax (23%) and the total burden on distributed profits (about 44%).' }],
+  defmax: ['choice', { de: 'Das Defizit lag zuletzt über der 3-%-Grenze, ein EU-Defizitverfahren läuft.', en: 'The deficit was recently above the 3% limit, and an EU excessive deficit procedure is under way.' }],
+  trend: ['memory', { de: 'Etwa das geschätzte Potenzialwachstum.', en: 'Roughly the estimated potential growth.' }],
+  beta: ['choice', { de: 'Die einflussreichste Annahme im Finanzteil. Deutlich vorsichtiger als Modelle wie GATE von Epoch AI.', en: 'The most influential assumption in the fiscal part. Much more cautious than models such as GATE by Epoch AI.' }],
+  zins: ['memory', { de: 'Rendite der Bundesanleihen abzüglich Inflation.', en: 'Yield of federal government bonds minus inflation.' }],
+  R0: ['choice', NONE],
+  hr: ['choice', { de: 'Bestimmt zusammen mit dem Ausbau der Produktion die Arbeitslosigkeit nach 2035.', en: 'Together with the expansion of production it determines unemployment after 2035.' }],
+  Cr0: ['choice', NONE],
+  gr: ['choice', { de: 'Langsamer als Rechenleistung, weil Fabriken und Lieferketten nötig sind.', en: 'Slower than computing power, because factories and supply chains are needed.' }],
+  tr: ['choice', NONE],
+  eadvR: ['choice', NONE],
+  demog: ['memory', { de: 'Bevölkerungsprognose für das Erwerbsalter.', en: 'Population projection for working age.' }],
+  vac: ['memory', { de: 'Offene-Stellen-Erhebung.', en: 'Job vacancy survey.' }],
+  fin: ['choice', FREE],
+  fyears: ['choice', FREE],
+  fbase: ['choice', { de: 'Langfristige reale Rendite eines breiten Aktienfonds.', en: 'Long-term real return of a broad equity fund.' }],
+  fextra: ['choice', { de: 'Null, wenn die Kurse den Erfolg der KI-Firmen beim Kauf schon enthalten.', en: 'Zero if share prices already contain the success of the AI companies at the time of purchase.' }],
+  fpay: ['choice', FREE],
+  fspeed: ['choice', NONE],
+  eadv: ['choice', { de: 'Überschlag: 30 % Anteil der Denkarbeit an den Kosten mal 70 % Ersparnis.', en: 'Rough calculation: cognitive work is 30% of costs, times a 70% saving.' }],
+  elast: ['choice', { de: 'Übliche Schätzungen liegen etwa zwischen 1 und 2.', en: 'Usual estimates lie roughly between 1 and 2.' }],
+  eshare: ['memory', { de: 'Inländische Wertschöpfung in den Exporten.', en: 'Domestic value added in exports.' }],
+  egive: ['choice', NONE],
+};
+// Assumptions fixed in js/model.js: [assumption, value, status, rationale], each text in both languages.
+const FIXED = [
+  [{ de: 'Anteil der Erwerbstätigen mit überwiegend Denkarbeit', en: 'Share of the workforce doing mainly cognitive work' }, { de: '55 %', en: '55%' }, 'search', { de: 'Akademische Berufe, Techniker und Bürokräfte laut Mikrozensus 2025 (Statistik Austria), dazu rund 5 % Führungskräfte als Schätzung. Nicht gegen die Originaltabelle geprüft.', en: 'Professionals, technicians and clerical workers according to the 2025 microcensus (Statistics Austria), plus about 5% managers as an estimate. Not checked against the original table.' }],
+  [{ de: 'Lohnquote', en: 'Wage share' }, { de: '58 % des BIP', en: '58% of GDP' }, 'search', { de: 'Arbeitnehmerentgelte laut WIFO, BIP aus dem Gedächtnis, hochgerechnet auf alle Erwerbstätigen einschließlich Selbständiger.', en: 'Compensation of employees according to WIFO, GDP from memory, scaled up to the whole workforce including the self-employed.' }],
+  [{ de: 'Anfang 2027 bereits ersetzte Denkarbeit', en: 'Cognitive work already replaced at the start of 2027' }, { de: '3 %', en: '3%' }, 'choice', NONE],
+  [{ de: 'Anteile der Sektoren an der Denkarbeit', en: 'Sector shares of cognitive work' }, { de: '40 % Privatwirtschaft, 35 % regulierte Branchen, 25 % öffentlicher Sektor', en: '40% private sector, 35% regulated industries, 25% public sector' }, 'choice', { de: 'Nicht an Österreich angepasst.', en: 'Not adapted to Austria.' }],
+  [{ de: 'Anteile der Bereiche an der körperlichen Arbeit', en: 'Area shares of physical work' }, { de: '35 % Fabrik und Logistik, 35 % Bau und Handwerk, 30 % Pflege und persönliche Dienste', en: '35% factories and logistics, 35% construction and trades, 30% care and personal services' }, 'choice', { de: 'Nicht an Österreich angepasst.', en: 'Not adapted to Austria.' }],
+  [{ de: 'Verzögerung der Roboter nach Bereich', en: 'Robot delay by area' }, { de: 'einfach, doppelt, dreifach', en: 'single, double, triple' }, 'choice', NONE],
+  [{ de: 'Verzögerung des Exportverlusts', en: 'Delay of the export loss' }, { de: '3 Jahre', en: '3 years' }, 'choice', NONE],
+  [{ de: 'Verzögerung der Lohnanpassung', en: 'Delay of the wage adjustment' }, { de: '4 Jahre', en: '4 years' }, 'choice', { de: 'Bestehende Verträge laufen weiter.', en: 'Existing contracts continue.' }],
+  [{ de: 'Stellenverlust je Prozent BIP-Verlust', en: 'Jobs lost per percent of GDP lost' }, { de: '0,5 %', en: '0.5%' }, 'choice', { de: 'Angelehnt an das Okunsche Gesetz.', en: 'Based on Okun’s law.' }],
+  [{ de: 'Untergrenze der Nachfragebremse', en: 'Floor of the demand brake' }, { de: '0,2', en: '0.2' }, 'choice', { de: 'Verhindert, dass die Umstellung ganz stehen bleibt.', en: 'Prevents the changeover from stopping completely.' }],
+  [{ de: 'Unbesetzte Stellen höchstens', en: 'Unfilled jobs at most' }, { de: '10 % der Erwerbstätigen', en: '10% of the workforce' }, 'choice', { de: 'Technische Untergrenze.', en: 'Technical floor.' }],
+];
+const TXT = {
+  de: {
+    file: 'ANNAHMEN.md', other: 'English: [ASSUMPTIONS.md](ASSUMPTIONS.md)', title: 'Annahmen',
+    intro: 'Diese Liste wird mit `npm run assumptions` aus `js/config.js` und `js/i18n.js` erzeugt. Die Spalte „Status“ sagt, worauf ein Ausgangswert beruht:',
+    legend: { scenario: 'Vorgabe des untersuchten Szenarios, keine Schätzung.', choice: 'Vom Modell gewählt, ohne belastbare empirische Grundlage.', rough: 'Grob hergeleitet, mit großer Unsicherheit.', memory: 'Bekannte Größenordnung, die noch gegen die Originalquelle zu prüfen ist.', search: 'Aus Zahlen in Suchergebnissen gerechnet, nicht gegen die Originaltabelle geprüft.' },
+    note: 'Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder verbessern kann, ist eingeladen, das beizutragen.',
+    head: '| Regler | Kennung | Ausgangswert | Status | Begründung |', fixedTitle: 'Feste Annahmen im Modell', fixedHead: '| Annahme | Wert | Status | Begründung |',
+    num: (v) => String(v).replace('.', ','), unit: (v, u) => (u === '%' ? ' %' : u === 'J' || u === 'H' ? (v === 1 ? ' Jahr' : ' Jahre') : ''),
+  },
+  en: {
+    file: 'ASSUMPTIONS.md', other: 'Deutsch: [ANNAHMEN.md](ANNAHMEN.md)', title: 'Assumptions',
+    intro: 'This list is generated from `js/config.js` and `js/i18n.js` with `npm run assumptions`. The “Status” column says what a starting value rests on:',
+    legend: { scenario: 'Given by the scenario under study, not an estimate.', choice: 'Chosen for the model, without a solid empirical basis.', rough: 'Roughly derived, with large uncertainty.', memory: 'A known order of magnitude that still has to be checked against the original source.', search: 'Calculated from figures in search results, not checked against the original table.' },
+    note: 'No starting value is a verified official figure. Anyone who can substantiate or improve a value is invited to contribute.',
+    head: '| Control | Id | Starting value | Status | Rationale |', fixedTitle: 'Assumptions fixed in the model', fixedHead: '| Assumption | Value | Status | Rationale |',
+    num: (v) => String(v), unit: (v, u) => (u === '%' ? '%' : u === 'J' || u === 'H' ? (v === 1 ? ' year' : ' years') : ''),
+  },
+};
+
+function render(lang) {
+  const t = TXT[lang], T = I18N[lang], out = [];
+  out.push(`# ${t.title}`, '', t.other, '', t.intro, '');
+  for (const k in STATUS) out.push(`- **${STATUS[k][lang]}:** ${t.legend[k]}`);
+  out.push('', t.note, '');
+  for (const [key, items] of CTL) {
+    out.push(`## ${T.groups[key][0]}`, '', t.head, '|---|---|---|---|---|');
+    for (const [id, , , , def, u] of items) {
+      const src = SRC[id];
+      if (!src) throw new Error('No origin for ' + id);
+      out.push(`| ${T.ctl[id][0]} | \`${id}\` | ${t.num(def)}${t.unit(def, u)} | ${STATUS[src[0]][lang]} | ${src[1][lang]} |`);
+    }
+    out.push('');
+  }
+  out.push(`## ${t.fixedTitle}`, '', t.fixedHead, '|---|---|---|---|');
+  for (const [a, v, s, why] of FIXED) out.push(`| ${a[lang]} | ${v[lang]} | ${STATUS[s][lang]} | ${why[lang]} |`);
+  out.push('');
+  return out.join('\n');
+}
+
+if (require.main === module) {
+  const arg = process.argv[2];
+  if (arg === '--write') for (const l of ['en', 'de']) fs.writeFileSync(path.join(__dirname, '..', 'docs', TXT[l].file), render(l));
+  else if (TXT[arg]) process.stdout.write(render(arg));
+  else { console.error('Usage: node tools/assumptions.js en|de|--write'); process.exit(1); }
+}
+module.exports = { render, SRC, FIXED, STATUS, FILES: { de: TXT.de.file, en: TXT.en.file } };

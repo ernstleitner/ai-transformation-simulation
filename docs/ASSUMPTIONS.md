@@ -1,0 +1,148 @@
+# Assumptions
+
+Deutsch: [ANNAHMEN.md](ANNAHMEN.md)
+
+This list is generated from `js/config.js` and `js/i18n.js` with `npm run assumptions`. The “Status” column says what a starting value rests on:
+
+- **Scenario:** Given by the scenario under study, not an estimate.
+- **Judgement call:** Chosen for the model, without a solid empirical basis.
+- **Rough estimate:** Roughly derived, with large uncertainty.
+- **From memory, not verified:** A known order of magnitude that still has to be checked against the original source.
+- **Calculated from search results:** Calculated from figures in search results, not checked against the original table.
+
+No starting value is a verified official figure. Anyone who can substantiate or improve a value is invited to contribute.
+
+## AI capability
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Today (end of 2026) | `F0` | 40% | Scenario | Given by the scenario: share of cognitive work that AI is technically able to do at the end of 2026. |
+| End of 2027 | `F1` | 60% | Scenario | Given by the scenario. |
+| End of 2028 | `Fm` | 80% | Scenario | Given by the scenario. |
+| End of 2029 | `F2` | 90% | Scenario | Follows from halving the gap from the end of 2028. |
+| After that the gap to 100% halves | `half` | 1 year | Scenario | Given by the scenario: asymptotic approach to 100%. |
+
+## Delay by sector
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Lightly regulated private sector | `tauP` | 3 years | Judgement call | Based on earlier technologies (cloud about 6 years), shortened because AI does part of the conversion itself. Somewhat longer for Austria because of its many small firms. |
+| Regulated industries | `tauR` | 6 years | Judgement call | Liability and licensing in medicine, law and finance. |
+| Public sector | `tauO` | 9 years | Judgement call | Civil service law and political processes. |
+| Extra delay from labour law | `law` | 1 year | Judgement call | Dismissal protection in Austria is weaker than in Germany and stronger than in the USA. |
+| How much the pace depends on capability | `sigma` | 60% | Judgement call | No empirical basis. |
+
+## Computing power
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Capacity today | `C0` | 5% | Rough estimate | Tokens processed worldwide relative to what all cognitive work would need. Uncertain by about a factor of ten. |
+| Expansion per year | `g` | 40% | Judgement call | Combines new data centres and efficiency gains. |
+
+## Labour market
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Absorbed by extra demand | `r` | 20% | Judgement call | No empirical basis. |
+| Unemployed who find other work each year | `rho` | 6% | Judgement call | No empirical basis. |
+
+## Consumption and demand
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Savings bridge the gap | `sav` | 2 years | Judgement call | No empirical basis. |
+| Price cuts that reach consumption | `resp` | 30% | Judgement call | Price cuts only help households that have an income, and these spend only part of the gain. Decides whether a consumption gap appears at all. |
+| Effect of the consumption gap on GDP | `mult` | 1 | Judgement call | The usual range for multipliers is roughly 0.5 to 1.5. |
+| Strength of the demand brake | `phi` | 2 | Judgement call | No empirical basis. |
+
+## Wages
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Premium above collective agreements today | `prem` | 15% | Judgement call | Average premium above collective agreements, not researched. |
+| Unemployment at which the premium disappears | `afull` | 15% | Judgement call | No empirical basis. |
+
+## Political response
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Threshold of additional unemployment | `theta` | 6% | Judgement call | Social partnership and strong employee representation react early. |
+| Strength of the brake | `pol` | 0.5 | Judgement call | No empirical basis. |
+
+## Public budget
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Levies on wages | `abg` | 47% | From memory, not verified | Tax wedge on labour according to the OECD. |
+| Share of the lost net wage the state wants to replace | `q` | 55% | From memory, not verified | Net replacement rate of unemployment benefit in Austria. |
+| Savings passed on to customers through prices | `pass` | 30% | Judgement call | Depends on competition. |
+| Profits taxable at home | `dom` | 50% | Judgement call | Open whether the profits accrue to foreign AI providers or to domestic users. |
+| Tax rate on these profits | `tax` | 30% | Judgement call | Between corporate income tax (23%) and the total burden on distributed profits (about 44%). |
+
+## Budget limit
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Largest additional budget gap | `defmax` | 1% | Judgement call | The deficit was recently above the 3% limit, and an EU excessive deficit procedure is under way. |
+
+## Economic growth and interest
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Growth without AI per year | `trend` | 1% | From memory, not verified | Roughly the estimated potential growth. |
+| GDP gain per percentage point of adoption | `beta` | 0.5 | Judgement call | The most influential assumption in the fiscal part. Much more cautious than models such as GATE by Epoch AI. |
+| Real interest rate on public debt | `zins` | 1% | From memory, not verified | Yield of federal government bonds minus inflation. |
+
+## Robots
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Robot capability today | `R0` | 5% | Judgement call | No empirical basis. |
+| Halving time of the gap to 100% | `hr` | 6 years | Judgement call | Together with the expansion of production it determines unemployment after 2035. |
+| Production capacity today | `Cr0` | 2% | Judgement call | No empirical basis. |
+| Expansion of production per year | `gr` | 30% | Judgement call | Slower than computing power, because factories and supply chains are needed. |
+| Delay in factories and logistics | `tr` | 4 years | Judgement call | No empirical basis. |
+| Cost advantage of robots in exports | `eadvR` | 25% | Judgement call | No empirical basis. |
+
+## Demography
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Workforce shrinks per year | `demog` | 0.4% | From memory, not verified | Population projection for working age. |
+| Vacancies today | `vac` | 3% | From memory, not verified | Job vacancy survey. |
+
+## Sovereign wealth fund
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Contribution per year | `fin` | 1% | Judgement call | A political decision that can be chosen freely. |
+| Years of contributions | `fyears` | 10 years | Judgement call | A political decision that can be chosen freely. |
+| Base return per year | `fbase` | 4% | Judgement call | Long-term real return of a broad equity fund. |
+| Extra return per percentage point of worldwide adoption | `fextra` | 1 | Judgement call | Zero if share prices already contain the success of the AI companies at the time of purchase. |
+| Payout to the budget | `fpay` | 4% | Judgement call | A political decision that can be chosen freely. |
+
+## Export competition
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Delay abroad compared with Austria | `fspeed` | 70% | Judgement call | No empirical basis. |
+| Cost advantage at full conversion | `eadv` | 20% | Judgement call | Rough calculation: cognitive work is 30% of costs, times a 70% saving. |
+| Price sensitivity of exports | `elast` | 1.5 | Judgement call | Usual estimates lie roughly between 1 and 2. |
+| Share of GDP that depends on exports | `eshare` | 37% | From memory, not verified | Domestic value added in exports. |
+| GDP loss at which politics gives up the brake | `egive` | 3% | Judgement call | No empirical basis. |
+
+## Assumptions fixed in the model
+
+| Assumption | Value | Status | Rationale |
+|---|---|---|---|
+| Share of the workforce doing mainly cognitive work | 55% | Calculated from search results | Professionals, technicians and clerical workers according to the 2025 microcensus (Statistics Austria), plus about 5% managers as an estimate. Not checked against the original table. |
+| Wage share | 58% of GDP | Calculated from search results | Compensation of employees according to WIFO, GDP from memory, scaled up to the whole workforce including the self-employed. |
+| Cognitive work already replaced at the start of 2027 | 3% | Judgement call | No empirical basis. |
+| Sector shares of cognitive work | 40% private sector, 35% regulated industries, 25% public sector | Judgement call | Not adapted to Austria. |
+| Area shares of physical work | 35% factories and logistics, 35% construction and trades, 30% care and personal services | Judgement call | Not adapted to Austria. |
+| Robot delay by area | single, double, triple | Judgement call | No empirical basis. |
+| Delay of the export loss | 3 years | Judgement call | No empirical basis. |
+| Delay of the wage adjustment | 4 years | Judgement call | Existing contracts continue. |
+| Jobs lost per percent of GDP lost | 0.5% | Judgement call | Based on Okun’s law. |
+| Floor of the demand brake | 0.2 | Judgement call | Prevents the changeover from stopping completely. |
+| Unfilled jobs at most | 10% of the workforce | Judgement call | Technical floor. |

@@ -1,91 +1,102 @@
-# KI-Automatisierung Rechner
+# AI Transformation Simulation
 
-Ein interaktives Rechenmodell für die Frage: Wie schnell ersetzt KI die Denkarbeit, und was folgt daraus für Arbeitsmarkt, Staatshaushalt und Export? Die Ausgangswerte sind auf Österreich eingestellt.
+*Deutsch: [README.de.md](README.de.md)*
 
-**Das Modell ist keine Prognose.** Es ist ein Gedankenwerkzeug, das zeigt, wie die Mechanismen ineinandergreifen. Die meisten Ausgangswerte sind Setzungen ohne belastbare empirische Grundlage. Welche das sind, steht in der [Liste der Annahmen](docs/ANNAHMEN.md).
+An interactive model for the question: how fast does AI replace work, and what follows for the labour market, public finances and exports? The starting values are set for Austria. The page is available in English and German.
 
-## Benutzen
+**The model is not a forecast.** It is a thinking tool that shows how the mechanisms interact. Most starting values are judgement calls without a solid empirical basis. Which ones is stated in the [list of assumptions](docs/ASSUMPTIONS.md).
 
-Die Seite braucht keinen Server und keine Installation: `index.html` im Browser öffnen. Jeder Mechanismus hat einen Schalter und lässt sich zum Einstellen aufklappen; so sieht man, was er einzeln bewirkt. Jede Reglerbewegung rechnet das ganze Modell im Browser neu, es werden keine Daten gespeichert oder verschickt.
+## Using it
 
-Über GitHub Pages lässt sich der Rechner öffentlich bereitstellen: in den Einstellungen des Repositorys unter „Pages“ den Hauptzweig als Quelle wählen.
+The page needs no server and no installation: open `index.html` in a browser. Every mechanism has a switch and can be opened to adjust it, so you can see what it does on its own. The ⓘ next to each mechanism explains what it does and why it is in the model. Every slider movement recalculates the whole model in the browser; no data is stored or sent anywhere. The language follows the browser and can be changed at the top right (`index.html#en`, `index.html#de`).
 
-## Was das Modell abbildet
+To host it publicly with GitHub Pages, choose the main branch as the source under “Pages” in the repository settings.
 
-Das Modell rechnet in Schritten von einem Zehnteljahr von Anfang 2027 bis 2050.
+## What the model covers
 
-| Baustein | Inhalt |
+The model advances in steps of a tenth of a year from the start of 2027 to 2050.
+
+| Block | Content |
 |---|---|
-| Fähigkeit der KI | Anteil der Denkarbeit, den KI technisch leisten kann. Eingabe, nicht Ergebnis. |
-| Umsetzung | Folgt der Fähigkeit mit Verzögerung in drei Sektoren: wenig regulierte Privatwirtschaft, regulierte Branchen, öffentlicher Sektor. |
-| Rechenleistung | Begrenzt die gesamte Umsetzung und wächst mit festem Satz. |
-| Roboter | Eigene Fähigkeit, die an die KI gekoppelt ist, eigene Produktionskapazität, drei Bereiche körperlicher Arbeit. |
-| Arbeitsmarkt | Freigesetzte aus Denkarbeit, körperlicher Arbeit und Export. Mehrnachfrage und Wechsel in andere Arbeit dämpfen. |
-| Demografie | Offene Stellen und Pensionierungen nehmen Freigesetzte auf. |
-| Löhne | Die Überzahlung über Kollektivvertrag sinkt mit der Arbeitslosigkeit, die Kollektivvertragslöhne bleiben real gleich. |
-| Konsum | Folgt dem Einkommensverlust verzögert, weil Ersparnisse überbrücken. Die Konsumlücke senkt das BIP und bremst die Umstellung. |
-| Staatshaushalt | Entgangene Abgaben, Lohnersatz, Zinsen, neue Einnahmen aus Automatisierungsgewinnen, Obergrenze für die Haushaltslücke. |
-| Staatsfonds | Schuldenfinanzierte Einzahlungen, Rendite abhängig von der weltweiten Umsetzung, Ausschüttung an den Haushalt. |
-| Exportwettbewerb | Rückstand gegenüber einem schneller umstellenden Ausland kostet Exporte, BIP und Stellen. |
-| Politische Reaktion | Über einer Schwelle der Arbeitslosigkeit bremst die Politik, unter Exportdruck gibt sie nach. |
+| AI capability | Share of cognitive work that AI is technically able to do. An input, not a result. |
+| Adoption | Follows capability with a delay in three sectors: lightly regulated private sector, regulated industries, public sector. |
+| Computing power | Caps total adoption and grows at a fixed rate. |
+| Robots | Their own capability, coupled to AI, their own production capacity, three areas of physical work. |
+| Labour market | Workers displaced from cognitive work, physical work and exports. Extra demand and moves into other work dampen the effect. |
+| Demography | Vacancies and retirements absorb displaced workers. |
+| Wages | The premium above collective agreements falls with unemployment; collectively agreed wages stay constant in real terms. |
+| Consumption | Follows the income loss with a delay, because savings bridge the gap. The consumption gap lowers GDP and slows the changeover. |
+| Public budget | Lost levies, wage replacement, interest, new revenue from automation profits, a ceiling on the budget gap. |
+| Sovereign wealth fund | Debt-financed contributions, a return that depends on worldwide adoption, payouts to the budget. |
+| Export competition | Lagging behind faster countries costs exports, GDP and jobs. |
+| Political response | Above an unemployment threshold politics brakes; under export pressure it gives way. |
 
-Die Formeln stehen auf der Seite unter „So rechnet das Modell“ und in `js/model.js`.
+The formulas are on the page under “How the model works” and in `js/model.js`.
 
-## Was das Modell nicht kann
+## What the model cannot do
 
-- **Preise und Löhne entstehen nicht aus Angebot und Nachfrage.** Sie folgen festen Regeln mit einstellbaren Reglern.
-- **Das Wachstum ist eine Setzung.** Der Regler „BIP-Zuwachs je Prozentpunkt Umsetzung“ entscheidet über die Finanzierbarkeit und ist deutlich vorsichtiger gesetzt als in Modellen wie [GATE](https://epoch.ai/gate) von Epoch AI.
-- **Es gibt kein Risiko und keine Zufälle.** Rezessionen, Kurseinbrüche oder politische Brüche kommen nicht vor.
-- **Nicht enthalten** sind die Kosten der Roboter im Vergleich zum Lohn, die Wirkung der Alterung auf Pensionen und Trendwachstum sowie Zuwanderung als eigene Größe.
-- **Mehrere österreichische Ausgangswerte sind nicht gegen die Originalquellen geprüft.**
+- **Prices and wages do not arise from supply and demand.** They follow fixed rules with adjustable controls.
+- **Growth is an assumption.** The control “GDP gain per percentage point of adoption” decides whether the changeover can be financed, and it is set much more cautiously than in models such as [GATE](https://epoch.ai/gate) by Epoch AI.
+- **There is no risk and no chance.** Recessions, market crashes or political ruptures do not occur.
+- **Not included** are the cost of robots compared with wages, the effect of ageing on pensions and trend growth, and immigration as a separate quantity.
+- **Several Austrian starting values have not been checked against the original sources.**
 
-## Aufbau
+## Structure
 
-| Datei | Inhalt |
+| File | Content |
 |---|---|
-| `index.html` | Seite und Erklärung des Modells |
-| `js/model.js` | Das Rechenmodell als reine Funktion `simulate(p)` |
-| `js/config.js` | Alle Regler mit Bereich und Ausgangswert, die Szenarien und die Schalter der Mechanismen |
-| `js/app.js` | Regler, Kennzahlen, Diagramme, Tabelle |
-| `css/style.css` | Gestaltung für helles und dunkles Farbschema |
-| `docs/ANNAHMEN.md` | Jeder Ausgangswert mit Status und Begründung, aus `js/config.js` erzeugt |
-| `tools/annahmen.js` | Erzeugt die Liste der Annahmen |
-| `test/model.test.js` | Tests für das Rechenmodell |
+| `index.html` | The page |
+| `js/model.js` | The model as a pure function `simulate(p)` |
+| `js/config.js` | All controls with range and starting value, the scenarios and the switches of the mechanisms |
+| `js/i18n.js` | All texts in German and English, including the explanation of every mechanism |
+| `js/app.js` | Language, controls, key figures, charts, table |
+| `css/style.css` | Styling for light and dark colour schemes |
+| `docs/ASSUMPTIONS.md`, `docs/ANNAHMEN.md` | Every starting value with status and rationale, generated |
+| `tools/assumptions.js` | Generates the lists of assumptions |
+| `test/` | Unit tests; `test/e2e/` browser tests |
 
-## Entwickeln
+## Developing
 
-Es gibt keine Abhängigkeiten. Für die Tests genügt Node.js ab Version 20.
+The page itself has no dependencies. The tests need Node.js 22 or later; the browser tests additionally need Playwright.
 
 ```sh
-npm test            # Tests für das Rechenmodell
-npm run annahmen    # Liste der Annahmen neu erzeugen, nach jeder Änderung an js/config.js
+npm test                 # unit tests: model, configuration, texts, documentation
+npm run test:coverage    # the same with coverage thresholds
+npm install && npx playwright install chromium
+npm run test:e2e         # browser tests of the page in both languages
+npm run assumptions      # regenerate the lists of assumptions after changing js/config.js or js/i18n.js
 ```
 
-Das Modell lässt sich auch ohne Seite verwenden:
+What the tests cover:
+
+- **Model** (`test/model.test.js`): invariants (adoption never exceeds capability or capacity, shares stay within 0–100%), accounting identities (budget gap, debt, interest, fund assets), the direction of every mechanism, each switch, and a regression snapshot of the default scenario. Line, branch and function coverage of `js/model.js`, `js/config.js` and `js/i18n.js` is 100%.
+- **Configuration and texts** (`test/config.test.js`, `test/i18n.test.js`): valid ranges, reachable defaults, and identical keys in both languages, so no text can be missing in one of them.
+- **Documentation** (`test/docs.test.js`): the generated lists are up to date, and the page references only texts and elements that exist.
+- **Page** (`test/e2e/ui.test.js`): rendering in both languages, language switch, sliders, scenarios, switches, explanations, keyboard operation of the charts, phone width and dark mode.
+
+`js/app.js` runs only in the browser and is therefore covered by the browser tests, not by the coverage figures.
+
+The model can also be used without the page:
 
 ```js
 const { simulate } = require('./js/model.js');
 const { defaultParams } = require('./js/config.js');
 const o = simulate({ ...defaultParams(), beta: 1 });
-console.log(o.A.at(-1)); // zusätzliche Arbeitslosigkeit Anfang 2050
+console.log(o.A.at(-1)); // additional unemployment at the start of 2050
 ```
 
-## Mitmachen
+## Contributing
 
-Am wertvollsten sind belegte Ausgangswerte: Wer für einen Regler eine Quelle hat, kann den Wert in `js/config.js` und die Begründung in `tools/annahmen.js` ändern und die Quelle dazuschreiben. Auch Einwände gegen einzelne Mechanismen sind willkommen.
+Sourced starting values are the most valuable contribution: if you have a source for a control, change the value in `js/config.js` and the rationale in `tools/assumptions.js`, and cite the source. Objections to individual mechanisms are welcome too. Every text change needs both languages; the tests check this.
 
-## Entstehung
+## Origin
 
-Das Modell ist im Gespräch mit einem KI-Assistenten (Claude von Anthropic) entstanden, der auch den Code geschrieben hat. Die Mechanismen wurden Schritt für Schritt ergänzt; die Annahmen stammen großteils vom Assistenten und sind entsprechend gekennzeichnet.
+The model was developed in conversation with an AI assistant (Claude by Anthropic), which also wrote the code. The mechanisms were added step by step; most assumptions come from the assistant and are labelled accordingly.
 
-## Lizenz
+## Licence
 
-Copyright © 2026 die Autorinnen und Autoren des KI-Automatisierung Rechners.
+Copyright © 2026 the authors of AI Transformation Simulation.
 
-Freie Software unter der [GNU Affero General Public License](LICENSE), Version 3 oder (nach Ihrer Wahl) jede spätere Version. Wer eine veränderte Fassung öffentlich betreibt, muss deren Quellcode unter derselben Lizenz zugänglich machen.
+Free software under the [GNU Affero General Public License](LICENSE), version 3 or (at your option) any later version. Anyone who runs a modified version publicly must make its source code available under the same licence.
 
-Das Programm wird ohne jede Gewährleistung bereitgestellt.
-
-## English summary
-
-An interactive model, in German, of how fast AI replaces cognitive work and what follows for the labour market, public finances and exports, with starting values for Austria. It runs entirely in the browser: open `index.html`. It is a thinking tool, not a forecast: most starting values are judgement calls, each labelled as such in [docs/ANNAHMEN.md](docs/ANNAHMEN.md). Licensed under AGPL-3.0-or-later.
+The program is provided without any warranty.

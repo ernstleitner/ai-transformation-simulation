@@ -1,0 +1,202 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Browser tests of the page. They need Playwright with Chromium: npm install && npx playwright install chromium.
+// Run with: npm run test:e2e
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { CTL, SWITCH, PRESETS } = require('../../js/config.js');
+const { I18N } = require('../../js/i18n.js');
+
+let chromium;
+try { ({ chromium } = require('playwright')); } catch (e) { /* reported as skipped below */ }
+const URL = 'file://' + path.join(__dirname, '..', '..', 'index.html');
+const opts = { skip: chromium ? false : 'Playwright is not installed' };
+
+let browser;
+test.before(async () => { if (chromium) browser = await chromium.launch(); });
+test.after(async () => { if (browser) await browser.close(); });
+
+async function open(hash = 'en', context = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 1300, height: 900 }, ...context });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.goto(URL + (hash ? '#' + hash : ''));
+  return { page, errors, close: () => ctx.close() };
+}
+const tiles = (page) => page.$$eval('.tile', (els) => els.map((e) => e.innerText.replace(/\n+/g, ' | ')));
+const setRange = (page, id, v) => page.$eval('#' + id, (e, val) => { e.value = val; e.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+
+for (const lang of ['de', 'en']) {
+  test(`${lang}: the page renders without errors`, opts, async () => {
+    const { page, errors, close } = await open(lang);
+    const T = I18N[lang];
+    assert.equal(await page.getAttribute('html', 'lang'), lang);
+    assert.equal(await page.title(), 'AI Transformation Simulation');
+    assert.equal(await page.innerText('h1'), 'AI Transformation Simulation');
+    assert.equal(await page.innerText('header .tag'), T.tagline);
+    assert.equal((await tiles(page)).length, 12);
+    assert.equal(await page.locator('.plot svg').count(), 9);
+    assert.equal(await page.locator('#tbl tr').count(), 25);
+    assert.equal(await page.locator('#tbl th').count(), T.cols.length);
+    assert.equal(await page.locator('.model li').count(), 16);
+    assert.equal(await page.locator('.grp').count(), CTL.length);
+    assert.equal(await page.locator('.sw').count(), Object.keys(SWITCH).length);
+    assert.equal(await page.locator('input[type=range]').count(), CTL.reduce((s, [, l]) => s + l.length, 0));
+    const text = await page.innerText('body');
+    assert.ok(!/undefined|NaN/.test(text), 'no undefined or NaN on the page');
+    assert.deepEqual(errors, []);
+    await close();
+  });
+
+  test(`${lang}: every mechanism has an explanation behind its info button`, opts, async () => {
+    const { page, errors, close } = await open(lang);
+    for (const [key] of CTL) {
+      const [name, what, why] = I18N[lang].groups[key];
+      const btn = page.locator('#info_' + key), panel = page.locator('#infob_' + key);
+      assert.equal(await panel.isVisible(), false, key);
+      assert.equal(await btn.getAttribute('aria-label'), I18N[lang].infoBtn(name));
+      await btn.click();
+      assert.equal(await btn.getAttribute('aria-expanded'), 'true');
+      const txt = await panel.innerText();
+      assert.ok(txt.includes(what) && txt.includes(why), key);
+      await btn.click();
+      assert.equal(await panel.isVisible(), false, key);
+    }
+    assert.deepEqual(errors, []);
+    await close();
+  });
+}
+
+test('language: switching keeps slider values and switches, and is remembered', opts, async () => {
+  const { page, errors, close } = await open('de');
+  await setRange(page, 'tauP', 5);
+  await page.click('#sw_rob');
+  const before = await tiles(page);
+  await page.click('.lang button[data-lang=en]');
+  assert.equal(await page.getAttribute('html', 'lang'), 'en');
+  assert.equal(await page.inputValue('#tauP'), '5');
+  assert.equal(await page.isChecked('#sw_rob'), false);
+  assert.equal(await page.innerText('label[for=tauP]'), I18N.en.ctl.tauP[0]);
+  assert.equal(await page.getAttribute('.lang button[data-lang=en]', 'aria-pressed'), 'true');
+  assert.ok(page.url().endsWith('#en'));
+  const after = await tiles(page);
+  assert.notDeepEqual(after, before);
+  assert.ok(after[2].includes(I18N.en.tiles.physOff));
+  // the same numbers in both languages, apart from the number style
+  const digits = (s) => s.replace(/[^\d]/g, '');
+  assert.equal(digits(after[4]), digits(before[4]));
+  await page.goto(URL); // no hash: the stored choice applies
+  await page.reload();
+  assert.equal(await page.getAttribute('html', 'lang'), 'en');
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test('language: follows the browser language when nothing else is set', opts, async () => {
+  for (const [locale, lang] of [['de-AT', 'de'], ['fr-FR', 'en']]) {
+    const { page, close } = await open('', { locale });
+    assert.equal(await page.getAttribute('html', 'lang'), lang);
+    await close();
+  }
+});
+
+test('number style: German uses a comma and a space before the percent sign', opts, async () => {
+  const de = await open('de'), en = await open('en');
+  assert.equal(await de.page.innerText('#F0_o'), '40 %');
+  assert.equal(await en.page.innerText('#F0_o'), '40%');
+  assert.match((await tiles(de.page))[4], /\d,\d %/);
+  assert.match((await tiles(en.page))[4], /\d\.\d%/);
+  assert.equal(await en.page.innerText('#half_o'), 'every year');
+  assert.equal(await de.page.innerText('#tauP_o'), '3 Jahre');
+  await de.close(); await en.close();
+});
+
+test('controls: moving a slider recalculates, reset restores everything', opts, async () => {
+  const { page, errors, close } = await open('en');
+  const start = await tiles(page);
+  await setRange(page, 'beta', 2);
+  assert.equal(await page.innerText('#beta_o'), '2');
+  assert.notDeepEqual(await tiles(page), start);
+  await page.click('#sw_pol');
+  await page.click('#reset');
+  assert.deepEqual(await tiles(page), start);
+  assert.equal(await page.isChecked('#sw_pol'), true);
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test('controls: scenarios set the capability sliders and mark the active one', opts, async () => {
+  const { page, close } = await open('en');
+  assert.equal(await page.getAttribute('#preset0', 'aria-pressed'), 'true');
+  for (let i = 0; i < PRESETS.length; i++) {
+    await page.click('#preset' + i);
+    for (const [id, v] of Object.entries(PRESETS[i][1])) assert.equal(+(await page.inputValue('#' + id)), v);
+    for (let k = 0; k < PRESETS.length; k++) assert.equal(await page.getAttribute('#preset' + k, 'aria-pressed'), String(k === i));
+  }
+  await close();
+});
+
+test('switches: turning a mechanism off collapses it, hides its chart and changes the result', opts, async () => {
+  const { page, errors, close } = await open('en');
+  assert.equal(await page.locator('.card:visible').count(), 9);
+  for (const [key, chartId] of [['rob', 'cR'], ['exp', 'c7'], ['cons', 'c9']]) {
+    await page.click('#sw_' + key);
+    assert.equal(await page.locator('#' + chartId).isVisible(), false, key);
+    assert.equal(await page.locator(`#info_${key}`).isEnabled(), true, 'the explanation stays available');
+    await page.click('#sw_' + key);
+    assert.equal(await page.locator('#' + chartId).isVisible(), true, key);
+    assert.equal(await page.locator(`#sw_${key}`).evaluate((e) => !e.closest('.grp').querySelector('.grp-b').hidden), true, 'opens when switched on');
+  }
+  const start = await tiles(page);
+  for (const key of Object.keys(SWITCH)) await page.click('#sw_' + key);
+  const off = await tiles(page);
+  assert.notDeepEqual(off, start);
+  assert.ok(off.filter((t) => t.includes('| off |')).length >= 4);
+  assert.equal(await page.locator('.card:visible').count(), 6);
+  assert.ok(!/undefined|NaN/.test(await page.innerText('body')));
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test('groups: open and close with the header button', opts, async () => {
+  const { page, close } = await open('en');
+  assert.equal(await page.getAttribute('#grp0', 'aria-expanded'), 'true');
+  assert.equal(await page.getAttribute('#grp1', 'aria-expanded'), 'false');
+  await page.click('#grp1');
+  assert.equal(await page.getAttribute('#grp1', 'aria-expanded'), 'true');
+  assert.equal(await page.locator('#tauP').isVisible(), true);
+  await page.click('#grp1');
+  assert.equal(await page.locator('#tauP').isVisible(), false);
+  await close();
+});
+
+test('charts: the keyboard moves the crosshair and shows a tooltip', opts, async () => {
+  const { page, errors, close } = await open('en');
+  await page.focus('#c1');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  const tip = page.locator('#c1 .tip');
+  assert.equal(await tip.isVisible(), true);
+  const txt = await tip.innerText();
+  assert.ok(txt.includes(I18N.en.startOf(2028)), txt);
+  assert.ok(txt.includes(I18N.en.series.U) && /Brake: /.test(txt));
+  await page.keyboard.press('Escape');
+  assert.equal(await tip.isVisible(), false);
+  await page.hover('#c3');
+  assert.equal(await page.locator('#c3 .tip').isVisible(), true);
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test('layout: works on a phone and in dark mode without horizontal scrolling', opts, async () => {
+  for (const context of [{ viewport: { width: 390, height: 800 } }, { colorScheme: 'dark' }]) {
+    const { page, errors, close } = await open('de', context);
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    assert.ok(wide <= 1, 'page is wider than the screen by ' + wide);
+    assert.equal(await page.locator('.plot svg').count(), 9);
+    assert.deepEqual(errors, []);
+    await close();
+  }
+});

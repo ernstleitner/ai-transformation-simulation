@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Tests of the texts: German and English must be complete and have the same shape.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { I18N } = require('../js/i18n.js');
+const { CTL, PRESETS } = require('../js/config.js');
+
+const shape = (v) => {
+  if (typeof v === 'function') return 'fn' + v.length;
+  if (Array.isArray(v)) return v.map(shape);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.keys(v).sort().map((k) => [k, shape(v[k])]));
+  return typeof v;
+};
+const walk = (v, path, f) => {
+  if (v && typeof v === 'object') for (const k of Object.keys(v)) walk(v[k], path + '.' + k, f);
+  else f(v, path);
+};
+
+test('both languages have exactly the same keys, array lengths and function arities', () => {
+  assert.deepEqual(Object.keys(I18N).sort(), ['de', 'en']);
+  assert.deepEqual(shape(I18N.de), shape(I18N.en));
+});
+
+for (const lang of ['de', 'en']) {
+  const T = I18N[lang];
+
+  test(`${lang}: every group has a name and both explanations`, () => {
+    for (const [key] of CTL) {
+      const g = T.groups[key];
+      assert.ok(g, key);
+      assert.equal(g.length, 3, key);
+      assert.ok(g[0].length > 2, key);
+      assert.ok(g[1].length > 80, `${key}: what it does`);
+      assert.ok(g[2].length > 80, `${key}: why it is in the model`);
+    }
+    assert.equal(Object.keys(T.groups).length, CTL.length);
+  });
+
+  test(`${lang}: every control has a label, every scenario a name`, () => {
+    const ids = CTL.flatMap(([, list]) => list.map((c) => c[0]));
+    for (const id of ids) {
+      assert.ok(T.ctl[id] && T.ctl[id][0], id);
+      assert.equal(typeof T.ctl[id][1], 'string', id);
+    }
+    assert.equal(Object.keys(T.ctl).length, ids.length);
+    for (const [key] of PRESETS) assert.ok(T.presets[key], key);
+    assert.equal(new Set(Object.values(T.ctl).map((c) => c[0])).size >= ids.length - 2, true, 'labels are distinct');
+  });
+
+  test(`${lang}: brakes, table columns and chart sections are complete`, () => {
+    for (const b of ['compute', 'politics', 'demand', 'immature', 'sectors', 'none']) assert.ok(T.brakes[b], b);
+    assert.equal(T.cols.length, 22);
+    for (const id of ['c1', 'c2', 'cR', 'c7', 'c3', 'c9', 'c4', 'c6', 'c5']) assert.equal(T.sections[id].length, 3, id);
+  });
+
+  test(`${lang}: no text is empty and every text function returns a string`, () => {
+    walk(T, lang, (v, path) => {
+      if (typeof v === 'function') {
+        const s = v(...Array.from({ length: v.length }, () => 2));
+        assert.equal(typeof s, 'string', path);
+        assert.ok(s.length > 0 && !s.includes('undefined'), path);
+      } else if (!/\.ctl\.\w+\.1$/.test(path)) {
+        assert.ok(typeof v === 'string' && v.trim().length > 0, path);
+      }
+    });
+  });
+
+  test(`${lang}: singular and plural of years`, () => {
+    assert.notEqual(T.years(1, '1'), T.years(2, '2'));
+    assert.ok(!/1 (Jahre|years)/.test(T.years(1, '1')));
+    assert.ok(!/1 (Jahre|years)/.test(T.every(1, '1')));
+  });
+
+  test(`${lang}: the HTML texts are balanced`, () => {
+    for (const html of [T.model, T.footer]) {
+      for (const tag of ['p', 'ul', 'li', 'code', 'strong', 'sub', 'sup', 'a']) {
+        const open = (html.match(new RegExp(`<${tag}[ >]`, 'g')) || []).length;
+        const close = (html.match(new RegExp(`</${tag}>`, 'g')) || []).length;
+        assert.equal(open, close, tag);
+      }
+      assert.ok(!/<script|on\w+=/i.test(html));
+    }
+    assert.equal((T.model.match(/<li>/g) || []).length, 16);
+  });
+}
+
+test('number style matches the language', () => {
+  assert.ok(/0,5/.test(I18N.de.ctl.beta[1]) && /0\.5/.test(I18N.en.ctl.beta[1]));
+  assert.ok(!/\d %/.test(JSON.stringify(I18N.en.ctl)), 'English writes 40%, not 40 %');
+});

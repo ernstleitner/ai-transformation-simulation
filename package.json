@@ -1,11 +1,20 @@
 {
-  "name": "ki-automatisierung-rechner",
-  "version": "0.1.0",
-  "description": "Interaktives Rechenmodell zur Automatisierung von Denkarbeit und körperlicher Arbeit durch KI, mit Ausgangswerten für Österreich",
+  "name": "ai-transformation-simulation",
+  "version": "0.2.0",
+  "description": "Interactive bilingual (English/German) simulation of how fast AI replaces cognitive and physical work, with starting values for Austria",
   "license": "AGPL-3.0-or-later",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "annahmen": "node tools/annahmen.js > docs/ANNAHMEN.md"
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='js/**' --test-coverage-include='tools/**' --test-coverage-lines=95 --test-coverage-functions=90 --test-coverage-branches=90 test/*.test.js",
+    "test:e2e": "node --test test/e2e/*.test.js",
+    "test:all": "npm run test:coverage && npm run test:e2e",
+    "assumptions": "node tools/assumptions.js --write"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
   }
 }
