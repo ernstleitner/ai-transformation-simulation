@@ -125,6 +125,14 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | BIP-Zuwachs je Prozentpunkt Umsetzung | `beta` | 0,5 | Setzung | Die einflussreichste Annahme im Finanzteil. Deutlich vorsichtiger als Modelle wie GATE von Epoch AI. |
 | Realzins auf die Staatsschuld | `zins` | 0,5 % | Aus Suchergebnissen berechnet | Rendite zehnjähriger Bundesanleihen 2,7 % (Jänner 2026) abzüglich der für 2026 erwarteten Inflation von 2,2 bis 2,4 %. |
 
+## Innovation und neue Märkte
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Zusätzliches Wachstum pro Jahr bei voller Umstellung | `ig` | 0,5 % | Szenario | Reine Szenario-Annahme, Messwerte gibt es nicht. Ein halber Punkt ist vorsichtig; Modelle wie GATE von Epoch AI rechnen mit einem Vielfachen. |
+| Anteil der neuen Produkte, der in den Export geht | `iexp` | 40 % | Überschlag | Grobe Schätzung, in der Nähe des Anteils des BIP, der an Exporten hängt. |
+| Arbeit in jungen Märkten leisten noch Menschen | `ihum` | 50 % | Überschlag | Grobe Schätzung. Die Dauer von rund fünf Jahren, bis junge Märkte automatisiert sind, ist fest eingestellt. |
+
 ## Gewinnabfluss und eigene Rechenzentren
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
