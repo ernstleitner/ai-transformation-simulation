@@ -95,7 +95,7 @@ The model was developed in conversation with an AI assistant (Claude by Anthropi
 
 ## Licence
 
-Copyright © 2026 the authors of AI Transformation Simulation.
+Copyright © 2026 [Ernst Leitner](https://www.ernstleitner.com) and the contributors to AI Transformation Simulation.
 
 Free software under the [GNU Affero General Public License](LICENSE), version 3 or (at your option) any later version. Anyone who runs a modified version publicly must make its source code available under the same licence.
 

@@ -126,7 +126,7 @@ de:{
 </ul>
 <p>Feste Annahmen: Die Denkarbeit verteilt sich zu 40 % auf die wenig regulierte Privatwirtschaft, zu 35 % auf regulierte Branchen und zu 25 % auf den öffentlichen Sektor. 55 % der Erwerbstätigen leisten überwiegend Denkarbeit; das entspricht in Österreich den Führungskräften, akademischen Berufen, Technikern und Bürokräften. Die Lohnquote beträgt 58 % des BIP, gerechnet aus den Arbeitnehmerentgelten und hochgerechnet auf alle Erwerbstätigen. Anfang 2027 sind 3 % der Denkarbeit ersetzt.</p>
 <p>Alle Größen sind real, also ohne Inflation. Nicht enthalten sind Rezessionen, die Kosten der Roboter im Vergleich zum Lohn, die Wirkung der Alterung auf Pensionen und Trendwachstum sowie Zuwanderung als eigene Größe.</p>`,
- footer:'Freie Software unter der <a href="LICENSE">GNU Affero General Public License</a>, Version 3 oder später. Alle Ausgangswerte und ihre Herkunft stehen in der <a href="docs/ANNAHMEN.md">Liste der Annahmen</a>.'
+ footer:'© 2026 <a href="https://www.ernstleitner.com" rel="author">Ernst Leitner</a>. Freie Software unter der <a href="LICENSE">GNU Affero General Public License</a>, Version 3 oder später. Alle Ausgangswerte und ihre Herkunft stehen in der <a href="docs/ANNAHMEN.md">Liste der Annahmen</a>.'
 },
 en:{
  locale:'en-GB',pctSign:'%',
@@ -250,6 +250,6 @@ en:{
 </ul>
 <p>Fixed assumptions: 40% of cognitive work is in the lightly regulated private sector, 35% in regulated industries and 25% in the public sector. 55% of the workforce do mainly cognitive work; in Austria this corresponds to managers, professionals, technicians and clerical workers. The wage share is 58% of GDP, calculated from compensation of employees and scaled up to the whole workforce. At the start of 2027, 3% of cognitive work has been replaced.</p>
 <p>All quantities are real, that is, without inflation. Not included are recessions, the cost of robots compared with wages, the effect of ageing on pensions and trend growth, and immigration as a separate quantity.</p>`,
- footer:'Free software under the <a href="LICENSE">GNU Affero General Public License</a>, version 3 or later. All starting values and where they come from are in the <a href="docs/ASSUMPTIONS.md">list of assumptions</a>.'
+ footer:'© 2026 <a href="https://www.ernstleitner.com" rel="author">Ernst Leitner</a>. Free software under the <a href="LICENSE">GNU Affero General Public License</a>, version 3 or later. All starting values and where they come from are in the <a href="docs/ASSUMPTIONS.md">list of assumptions</a>.'
 }};
 if(typeof module!=='undefined')module.exports={I18N};

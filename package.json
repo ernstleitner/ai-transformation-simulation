@@ -2,6 +2,7 @@
   "name": "ai-transformation-simulation",
   "version": "0.2.0",
   "description": "Interactive bilingual (English/German) simulation of how fast AI replaces cognitive and physical work, with starting values for Austria",
+  "author": "Ernst Leitner (https://www.ernstleitner.com)",
   "license": "AGPL-3.0-or-later",
   "private": true,
   "engines": {

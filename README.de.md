@@ -95,7 +95,7 @@ Das Modell ist im Gespräch mit einem KI-Assistenten (Claude von Anthropic) ents
 
 ## Lizenz
 
-Copyright © 2026 die Autorinnen und Autoren von AI Transformation Simulation.
+Copyright © 2026 [Ernst Leitner](https://www.ernstleitner.com) und die Mitwirkenden von AI Transformation Simulation.
 
 Freie Software unter der [GNU Affero General Public License](LICENSE), Version 3 oder (nach Ihrer Wahl) jede spätere Version. Wer eine veränderte Fassung öffentlich betreibt, muss deren Quellcode unter derselben Lizenz zugänglich machen.
 
