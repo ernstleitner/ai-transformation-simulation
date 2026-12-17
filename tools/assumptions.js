@@ -48,6 +48,7 @@ const SRC = {
   dom: ['choice', { de: 'Offen, ob die Gewinne bei ausländischen KI-Anbietern oder bei inländischen Anwendern anfallen.', en: 'Open whether the profits accrue to foreign AI providers or to domestic users.' }],
   tax: ['choice', { de: 'Zwischen Körperschaftsteuer (23 %) und Gesamtbelastung ausgeschütteter Gewinne (rund 44 %).', en: 'Between corporate income tax (23%) and the total burden on distributed profits (about 44%).' }],
   defmax: ['choice', { de: 'Das Defizit lag zuletzt über der 3-%-Grenze, ein EU-Defizitverfahren läuft.', en: 'The deficit was recently above the 3% limit, and an EU excessive deficit procedure is under way.' }],
+  qmin: ['choice', { de: 'Politische Untergrenze, etwa in der Größenordnung einer Mindestsicherung. Nicht recherchiert.', en: 'A political floor, roughly of the order of a minimum income scheme. Not researched.' }],
   trend: ['memory', { de: 'Etwa das geschätzte Potenzialwachstum.', en: 'Roughly the estimated potential growth.' }],
   beta: ['choice', { de: 'Die einflussreichste Annahme im Finanzteil. Deutlich vorsichtiger als Modelle wie GATE von Epoch AI.', en: 'The most influential assumption in the fiscal part. Much more cautious than models such as GATE by Epoch AI.' }],
   zins: ['memory', { de: 'Rendite der Bundesanleihen abzüglich Inflation.', en: 'Yield of federal government bonds minus inflation.' }],

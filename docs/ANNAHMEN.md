@@ -84,6 +84,7 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
 |---|---|---|---|---|
 | Höchste zusätzliche Haushaltslücke | `defmax` | 1 % | Setzung | Das Defizit lag zuletzt über der 3-%-Grenze, ein EU-Defizitverfahren läuft. |
+| Lohnersatz sinkt nicht unter | `qmin` | 40 % | Setzung | Politische Untergrenze, etwa in der Größenordnung einer Mindestsicherung. Nicht recherchiert. |
 
 ## Wirtschaftswachstum und Zinsen
 

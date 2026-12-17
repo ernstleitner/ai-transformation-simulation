@@ -84,6 +84,7 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Control | Id | Starting value | Status | Rationale |
 |---|---|---|---|---|
 | Largest additional budget gap | `defmax` | 1% | Judgement call | The deficit was recently above the 3% limit, and an EU excessive deficit procedure is under way. |
+| Wage replacement does not fall below | `qmin` | 40% | Judgement call | A political floor, roughly of the order of a minimum income scheme. Not researched. |
 
 ## Economic growth and interest
 

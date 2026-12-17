@@ -156,7 +156,7 @@ function update(){
     tile(L.unemp,pct(am,1),L.unempSub(Math.floor(o.t[ia]),pct(o.A[n-1],1))),
     ON.fund?tile(L.fund,L.ofGdp(pct(o.S[n-1])),L.fundSub(pct(o.P[n-1],1))):tile(L.fund,T.off,L.fundOff),
     tile(L.debt,L.ofGdp(pct(o.D[n-1])),ON.fund?L.debtSubFund:L.debtSub),
-    tile(L.repl,pct(qm),qm<p.q-1e-6?L.replCut(pct(p.q)):ON.limit?L.replOk:L.replOff),
+    tile(L.repl,pct(qm),qm<p.q-1e-6?L.replCut(pct(p.q),pct(Math.max(...o.E),1)):ON.limit?L.replOk:L.replOff),
     !ON.exp?tile(L.exp,T.off,L.expOff):gain?tile(L.expGain,spct(-xn,1),L.expSub(Math.floor(o.t[in_]),pct(-xn*p.eshare,1))):tile(L.exp,pct(Math.max(0,xm),1),L.expSub(Math.floor(o.t[ix]),pct(Math.max(0,xm)*p.eshare,1))),
     !ON.cons?tile(L.gap,T.off,L.gapOff):tile(L.gap,L.ofGdp(pct(gmx,1)),L.gapSub(Math.floor(o.t[o.G.indexOf(gmx)]),pct(Math.max(...o.Yl),1))),
     !ON.wage?tile(L.wage,T.off,L.wageOff):tile(L.wage,'−'+pct(1-o.om[n-1],1),L.wageSub(pct(p.prem/(1+p.prem),1))),

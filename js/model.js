@@ -20,7 +20,7 @@ function simulate(p){
     const Wf=cog*sum3(w,Uf)+phys*sum3(wr,Urf),ga=WfP==null?0:(Wf-WfP)/dt,ret=p.fbase+p.fextra*ga;WfP=Wf;
     const paying=t-t0>=p.fyears-1e-9,pay=paying?p.fpay*S:0,contrib=paying?0:p.fin*Yp;
     const W=wage*A*Yt,W2=wage*(1-A)*(1-om)*Yt,R=(W+W2+dY)*(1-p.pass)*p.dom*p.tax+pay,L=p.abg*(W+W2),Tw=p.q*W*(1-p.abg),cap=p.defmax*Yp;
-    const T=Math.min(Tw,Math.max(0,cap+R-L-Z)),E=Math.max(0,T+L+Z-R-cap),B=T+L+Z-R-E;
+    const T=Math.min(Tw,Math.max(p.qmin/p.q*Tw||0,cap+R-L-Z)),E=Math.max(0,T+L+Z-R-cap),B=T+L+Z-R-E;
     const Hs=(W+W2)*(1-p.abg)-T,Gabs=Math.max(0,Cs+E-p.resp*p.pass*(W+W2+dY)),Y=Math.max(.3*Yp,Yp-p.mult*Gabs),G=Gabs/Y,qe=Tw>1e-9?p.q*T/Tw:p.q;
     const mF=1-p.sigma*(1-F), mD=Math.max(0.2,1-p.phi*G), mP=1/(1+p.pol*Math.max(0,1-p.eshare*Math.max(0,X)/p.egive)*Math.max(0,A-p.theta)/p.theta);
     const d=Ui.map((u,i)=>Math.max(0,F-u)/(tau[i]+p.law)*mF*mD*mP*om*dt);

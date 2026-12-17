@@ -226,12 +226,23 @@ test('budget: the limit is respected, replacement is cut first, other spending s
   o.t.forEach((_, i) => {
     assert.ok(o.B[i] <= p.defmax * 1.05 + 1e-9, `gap above the limit at ${o.t[i]}`); // B is measured against Y, the limit against potential GDP
     assert.ok(o.qe[i] <= p.q + EPS);
-    if (o.E[i] > 1e-12) assert.ok(o.T[i] < 1e-12, 'other spending is only cut once replacement is zero');
+    if (o.E[i] > 1e-12) near(o.qe[i], p.qmin, 1e-9, 'other spending is only cut once replacement is at its minimum');
+    assert.ok(o.qe[i] >= p.qmin - EPS, 'replacement never falls below its minimum');
   });
 });
 
+test('budget: the minimum wage replacement shifts the cuts to other spending', () => {
+  const none = run({ qmin: 0 }), floor = run({ qmin: 0.4 });
+  near(Math.min(...none.qe), 0, 1e-9);
+  near(Math.min(...floor.qe), 0.4, 1e-9);
+  assert.ok(max(floor.E) > max(none.E));
+  assert.ok(max(floor.B) <= 0.0105, 'the limit still holds');
+  near(Math.min(...run({ qmin: 1 }).qe), 0.55, 1e-9, 'a minimum above the intended value pays the intended value');
+  assert.ok(run({ q: 0 }).Y.every(Number.isFinite), 'no replacement at all stays valid');
+});
+
 test('budget: more room allows more wage replacement and more debt', () => {
-  const tight = run({ defmax: 0.01 }), loose = run({ defmax: 0.05 });
+  const tight = run({ defmax: 0.01, qmin: 0 }), loose = run({ defmax: 0.05, qmin: 0 });
   assert.ok(Math.min(...loose.qe) >= Math.min(...tight.qe));
   assert.ok(last(loose.D) > last(tight.D));
 });
@@ -338,11 +349,12 @@ test('regression: key results of the default scenario', () => {
   assert.equal(Math.floor(o.t[half] + 1e-9), 2036);
   near(last(o.U), 0.87, 0.005, 'cognitive work replaced');
   near(last(o.Ur), 0.62, 0.005, 'physical work replaced');
-  near(max(o.A), 0.367, 0.001, 'peak unemployment');
+  near(max(o.A), 0.366, 0.001, 'peak unemployment');
+  near(Math.min(...o.qe), 0.4, 1e-9, 'lowest wage replacement');
   near(last(o.S), 0.15, 0.005, 'fund');
   near(last(o.D), 0.21, 0.005, 'debt');
-  near(max(o.X), 0.086, 0.001, 'export loss');
-  near(max(o.G), 0.039, 0.001, 'consumption gap');
+  near(max(o.X), 0.087, 0.001, 'export loss');
+  near(max(o.G), 0.043, 0.001, 'consumption gap');
   near(1 - last(o.om), 0.129, 0.001, 'wage decline');
   near(last(o.Y) - 1, 0.99, 0.01, 'GDP');
 });
