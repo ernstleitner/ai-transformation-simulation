@@ -2,6 +2,8 @@
 
 *English: [README.md](README.md)*
 
+**Ausprobieren: https://ernstleitner.github.io/ai-transformation-simulation/#de**
+
 Ein interaktives Rechenmodell für die Frage: Wie schnell ersetzt KI die Arbeit, und was folgt daraus für Arbeitsmarkt, Staatshaushalt und Export? Die Ausgangswerte sind auf Österreich eingestellt. Die Seite gibt es auf Deutsch und Englisch.
 
 **Das Modell ist keine Prognose.** Es ist ein Gedankenwerkzeug, das zeigt, wie die Mechanismen ineinandergreifen. Die meisten Ausgangswerte sind Setzungen ohne belastbare empirische Grundlage. Welche das sind, steht in der [Liste der Annahmen](docs/ANNAHMEN.md).

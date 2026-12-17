@@ -2,6 +2,8 @@
 
 *Deutsch: [README.de.md](README.de.md)*
 
+**Try it: https://ernstleitner.github.io/ai-transformation-simulation/**
+
 An interactive model for the question: how fast does AI replace work, and what follows for the labour market, public finances and exports? The starting values are set for Austria. The page is available in English and German.
 
 **The model is not a forecast.** It is a thinking tool that shows how the mechanisms interact. Most starting values are judgement calls without a solid empirical basis. Which ones is stated in the [list of assumptions](docs/ASSUMPTIONS.md).
