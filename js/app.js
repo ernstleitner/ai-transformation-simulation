@@ -187,7 +187,7 @@ function update(){
   chart($('c7'),{t:o.t,series:s7,ymin:x7lo,ymax:x7hi,nticks:Math.round((x7hi-x7lo)/xs),fmt:v=>spct(v,1),tick:v=>spct(v),note:i=>[gp[i]<-.005?N.lead(nf(0).format(-gp[i]*100)):N.lag(nf(0).format(Math.max(0,gp[i])*100)),N.loss(spct(-o.X[i]*p.eshare,1))]});
   const s9=[{name:S.G,color:'var(--s5)',v:o.G,area:true,end:true}];
   chart($('c9'),{t:o.t,series:s9,ymax:Math.max(.04,Math.ceil(gmx*1.15*50)/50),note:i=>[N.inc(pct(o.Hs[i],1)),N.gdpLoss(pct(o.Yl[i],1)),N.wages(pct(1-o.om[i],1))]});
-  chart($('c4'),{t:o.t,series:s4,ymax:y4,ref:ref4,note:i=>[N.repl(pct(o.T[i],1)),N.levies(pct(o.L[i],1)),N.rev(pct(o.R[i],1)),N.revLevy(pct(o.Lv[i],1)),N.revFund(pct(o.P[i],1)),N.int(pct(o.Z[i],1)),N.pcut(pct(o.Pc[i],1)),N.cuts(pct(o.E[i],1))]});
+  chart($('c4'),{t:o.t,series:s4,ymax:y4,ref:ref4,note:i=>[N.repl(pct(o.T[i],1)),N.levies(pct(o.L[i],1)),N.rev(pct(o.R[i],1)),N.revPub(pct(o.Gs[i],1)),N.revLevy(pct(o.Lv[i],1)),N.revFund(pct(o.P[i],1)),N.int(pct(o.Z[i],1)),N.pcut(pct(o.Pc[i],1)),N.cuts(pct(o.E[i],1))]});
   $('cR').closest('section').hidden=!ON.rob;$('c7').closest('section').hidden=!ON.exp;$('c9').closest('section').hidden=!ON.cons;
   const tb=$('tbl');tb.replaceChildren();
   const hr=el('tr');T.cols.forEach(h=>hr.append(el('th',{scope:'col'},h)));tb.append(hr);

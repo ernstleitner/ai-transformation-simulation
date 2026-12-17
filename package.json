@@ -1,6 +1,6 @@
 {
   "name": "ai-transformation-simulation",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Interactive bilingual (English/German) simulation of how fast AI replaces cognitive and physical work, with starting values for Austria",
   "author": "Ernst Leitner (https://www.ernstleitner.com)",
   "repository": "github:ernstleitner/ai-transformation-simulation",
