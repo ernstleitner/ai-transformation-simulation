@@ -170,6 +170,7 @@ function update(){
     tile(L.half,yr(i50),L.halfSub(pct(Fe))),
     tile(L.cog,pct(o.U[n-1]),L.cogSub(yr(i90))),
     ON.rob?tile(L.phys,pct(o.Ur[n-1]),L.physSub(pct(o.Fr[n-1]))):tile(L.phys,T.off,L.physOff),
+    ON.ppl?tile(L.ppl,pct(o.Uh[n-1]),L.pplSub(pct(p.hsh),pct(p.hacc))):tile(L.ppl,T.off,L.pplOff),
     tile(L.brake,T.brakes[top[0]],L.brakeSub(nf(0).format(top[1]/10),nf(0).format(lim/10))),
     tile(L.unemp,pct(am,1),L.unempSub(Math.floor(o.t[ia]),pct(o.A[n-1],1))),
     B?tile(L.wcog,spct(o.wc[n-1]-1),L.wSub(pct(ucm,1),Math.floor(o.t[o.uc.indexOf(ucm)]+1e-9))):ON.newwork?tile(L.nw,L.nwVal(pct(o.NJ[n-1],1)),L.nwSub(pct(njm,1),Math.floor(o.t[o.NJ.indexOf(njm)]+1e-9))):tile(L.nw,T.off,L.nwOff),
@@ -191,7 +192,7 @@ function update(){
   // show or hide sections first: a chart takes its width from the visible page
   $('c10').closest('section').hidden=!B;$('cR').closest('section').hidden=!ON.rob;$('c7').closest('section').hidden=!ON.exp;$('c9').closest('section').hidden=!ON.cons;
   const s1=[{name:S.F,color:'var(--s2)',v:o.F},{name:S.C,color:'var(--s3)',v:o.C},{name:S.U,color:'var(--s1)',v:o.U,area:true,end:true}];
-  const s2=[{name:S.priv,color:'var(--s5)',v:o.Us[0]},{name:S.reg,color:'var(--s6)',v:o.Us[1]},{name:S.pub,color:'var(--s7)',v:o.Us[2]},{name:S.abroad,color:'var(--ink2)',v:o.Uf,dash:true}];
+  const s2=[{name:S.priv,color:'var(--s5)',v:o.Us[0]},{name:S.reg,color:'var(--s6)',v:o.Us[1]},{name:S.pub,color:'var(--s7)',v:o.Us[2]},{name:S.abroad,color:'var(--ink2)',v:o.Uf,dash:true}];if(ON.ppl)s2.splice(3,0,{name:S.hum,color:'var(--s8)',v:o.Uh});
   const sR=[{name:S.Fr,color:'var(--s2)',v:o.Fr},{name:S.Cr,color:'var(--s3)',v:o.Cr},{name:S.U,color:'var(--s1)',v:o.Ur,area:true,end:true}];
   const xc=o.X.map(x=>-x),s7=[{name:S.X,color:'var(--s3)',v:xc,area:true,end:true}];
   const xs=[.02,.04,.05,.1,.2,.25].find(s=>(Math.max(.04,xm)+Math.max(0,-xn))*1.1/s<=5),x7lo=-Math.max(1,Math.ceil(xm*1.1/xs))*xs,x7hi=Math.max(xn<-1e-4?1:0,Math.ceil(-xn*1.1/xs))*xs;
@@ -209,18 +210,19 @@ function update(){
   chart($('c6'),{t:o.t,series:s6,ymax:Math.max(.2,Math.ceil(Math.max(dm,...o.S)*1.1*5)/5),note:i=>[N.interest(mpct(o.Z[i],1)),N.ret(pct(o.ret[i],1)),N.payout(pct(o.P[i],1)),N.addDebt(spct(o.D[i],1))]});
   chart($('c1'),{t:o.t,series:s1,ymax:1,note:i=>[N.brake(T.brakes[o.brake[i]]),N.think(mult(o.M[i]))]});
   chart($('c2'),{t:o.t,series:s2,ymax:1});
-  chart($('c3'),{t:o.t,series:s3,ymax:y3,ref,note:i=>B?[N.ucog(pct(o.uc[i],1)),N.uphys(pct(o.up[i],1)),N.gap(pct(o.G[i],1))]:[N.nw(pct(o.NJ[i],1)),N.ij(pct(o.IJ[i],1)),N.hj(pct(o.Hj[i],1)),N.vac(pct(o.V[i],1)),N.gap(pct(o.G[i],1))]});
+  chart($('c3'),{t:o.t,series:s3,ymax:y3,ref,note:i=>B?[N.ucog(pct(o.uc[i],1)),N.uphys(pct(o.up[i],1)),N.uhum(pct(o.uh[i],1)),N.gap(pct(o.G[i],1))]:[N.nw(pct(o.NJ[i],1)),N.ij(pct(o.IJ[i],1)),N.hj(pct(o.Hj[i],1)),N.vac(pct(o.V[i],1)),N.gap(pct(o.G[i],1))]});
   legend('lgR',sR);chart($('cR'),{t:o.t,series:sR,ymax:1,note:i=>[N.fab(pct(o.Urs[0][i])),N.build(pct(o.Urs[1][i])),N.care(pct(o.Urs[2][i]))]});
   chart($('c7'),{t:o.t,series:s7,ymin:x7lo,ymax:x7hi,nticks:Math.round((x7hi-x7lo)/xs),fmt:v=>spct(v,1),tick:v=>spct(v),note:i=>[gp[i]<-.005?N.lead(nf(0).format(-gp[i]*100)):N.lag(nf(0).format(Math.max(0,gp[i])*100)),N.loss(spct(-o.X[i]*p.eshare,1))]});
   const s9=[{name:S.G,color:'var(--s5)',v:o.G,area:true,end:true}];
   chart($('c9'),{t:o.t,series:s9,ymax:Math.max(.04,Math.ceil(gmx*1.15*50)/50),note:i=>[N.sold(pct(Math.max(0,Math.min(1,o.sold[i])))),N.pd(pct(o.Pd[i],1)),N.inc(spct(-o.Hs[i],1)),N.gdpLoss(pct(o.Yl[i],1)),B?N.wavg(spct(o.om[i]-1,1)):N.wages(pct(1-o.om[i],1))]});
   chart($('c4'),{t:o.t,series:s4,ymax:y4,ref:ref4,note:i=>[N.repl(pct(o.T[i],1)),N.levies(pct(o.L[i],1)),N.rev(pct(o.R[i],1)),N.revPub(pct(o.Gs[i],1)),N.revLevy(pct(o.Lv[i],1)),N.revFund(pct(o.P[i],1)),N.int(mpct(o.Z[i],1)),N.divN(pct(o.Div[i],1)),N.baseGap(pct(o.Bn[i],1)),N.pcut(pct(o.Pc[i],1)),N.cuts(pct(o.E[i],1))]});
-  const s10=[{name:S.wc,color:'var(--s1)',v:o.wc,end:true},{name:S.wp,color:'var(--s4)',v:o.wp,end:true}],wm=Math.max(...o.wc,...o.wp),u10=wm<=2?.5:wm<=4?1:wm<=10?2:wm<=20?5:Math.ceil(wm/40)*10;
-  legend('lg10',s10);chart($('c10'),{t:o.t,series:s10,ymax:Math.ceil(wm*1.05/u10)*u10,fmt:idx,tick:idx,note:i=>[N.ls(pct(o.ls[i])),N.ucog(pct(o.uc[i],1)),N.uphys(pct(o.up[i],1))]});
+  const s10=[{name:S.wc,color:'var(--s1)',v:o.wc,end:true},{name:S.wp,color:'var(--s4)',v:o.wp,end:true}];if(ON.ppl)s10.push({name:S.wh,color:'var(--s8)',v:o.wh,end:true});
+  const wm=Math.max(...s10.flatMap(s=>s.v)),u10=wm<=2?.5:wm<=4?1:wm<=10?2:wm<=20?5:Math.ceil(wm/40)*10;
+  legend('lg10',s10);chart($('c10'),{t:o.t,series:s10,ymax:Math.ceil(wm*1.05/u10)*u10,fmt:idx,tick:idx,note:i=>[N.ls(pct(o.ls[i])),N.ucog(pct(o.uc[i],1)),N.uphys(pct(o.up[i],1))].concat(ON.ppl?[N.uhum(pct(o.uh[i],1))]:[])});
   const tb=$('tbl');tb.replaceChildren();
   const hr=el('tr');T.cols.forEach(h=>hr.append(el('th',{scope:'col'},h)));tb.append(hr);
   YEARS.forEach((y,k)=>{const i=k*10,tr=el('tr');
-    [String(y),pct(o.F[i]),pct(o.C[i]),pct(o.U[i]),pct(o.Us[0][i]),pct(o.Us[1][i]),pct(o.Us[2][i]),pct(o.Uf[i]),pct(o.Fr[i]),pct(o.Ur[i]),spct(-o.X[i],1),pct(o.A[i],1),pct(o.NJ[i],1),spct(-o.h[i]),pct(o.G[i],1),mpct(1-o.om[i],1),nf(0).format(o.wc[i]*100),nf(0).format(o.wp[i]*100),pct(o.Lv[i],1),pct(o.qe[i]),pct(o.pen[i]),pct(o.B[i],1),mpct(o.Z[i],1),pct(o.Div[i],1),pct(o.Dt[i]),pct(o.S[i]),pct(o.P[i],1),pct(o.Po[i],1),mult(o.M[i]),pct(o.In[i],1),nf(0).format(o.Y[i]*100),nf(0).format(o.NI[i]*100),T.brakes[o.brake[i]]].forEach(c=>tr.append(el('td',null,c)));tb.append(tr);});
+    [String(y),pct(o.F[i]),pct(o.C[i]),pct(o.U[i]),pct(o.Us[0][i]),pct(o.Us[1][i]),pct(o.Us[2][i]),pct(o.Uf[i]),pct(o.Fr[i]),pct(o.Ur[i]),pct(o.Uh[i]),spct(-o.X[i],1),pct(o.A[i],1),pct(o.NJ[i],1),spct(-o.h[i]),pct(o.G[i],1),mpct(1-o.om[i],1),nf(0).format(o.wc[i]*100),nf(0).format(o.wp[i]*100),pct(o.Lv[i],1),pct(o.qe[i]),pct(o.pen[i]),pct(o.B[i],1),mpct(o.Z[i],1),pct(o.Div[i],1),pct(o.Dt[i]),pct(o.S[i]),pct(o.P[i],1),pct(o.Po[i],1),mult(o.M[i]),pct(o.In[i],1),nf(0).format(o.Y[i]*100),nf(0).format(o.NI[i]*100),T.brakes[o.brake[i]]].forEach(c=>tr.append(el('td',null,c)));tb.append(tr);});
 }
 buildControls();
 for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>{setLang(b.dataset.lang);try{history.replaceState(null,'','#'+b.dataset.lang);}catch(e){}});

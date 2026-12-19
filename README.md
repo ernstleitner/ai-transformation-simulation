@@ -34,6 +34,7 @@ The model advances in steps of a tenth of a year from the start of 2027 to 2050.
 | AI capability | Share of cognitive work that AI is technically able to do. An input, not a result. |
 | Adoption | Follows capability with a delay in three sectors: lightly regulated private sector, regulated industries, public sector. |
 | Computing power | Caps total adoption and grows at a fixed rate. |
+| Work with people | A third kind of work (advice, leadership, sales, teaching, care): customers leave only part of it to machines, whatever AI could do |
 | Robots | Their own capability, coupled to AI, their own production capacity, three areas of physical work. |
 | Labour market | Workers displaced from cognitive work, physical work and exports. Extra demand and moves into other work dampen the effect. |
 | New work from growth | Growth above trend creates jobs, as far as people still do the work. |

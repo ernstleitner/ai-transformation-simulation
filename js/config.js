@@ -23,6 +23,7 @@ const CTL=[
  ['innov',[['ix',0,10,.5,3,'%'],['iphys',0,100,5,50,'%'],['iacc',0,50,5,10,'%'],['iexp',0,100,5,40,'%'],['ihum',0,100,5,50,'%']]],
  ['nat',[['kfall',0,50,2.5,10,'%'],['kdom',0,100,5,5,'%'],['kdomT',0,100,5,60,'%'],['khalf',1,20,1,6,'J'],['kleak',0,100,5,50,'%']]],
  ['rob',[['R0',0,50,1,5,'%'],['hr',2,25,.5,6,'H'],['Cr0',0,30,.5,2,'%'],['gr',5,100,5,30,'%'],['tr',1,15,.5,4,'J'],['eadvR',0,50,1,25,'%']]],
+ ['ppl',[['hsh',0,60,5,25,'%'],['hacc',0,100,5,20,'%'],['tauH',1,20,.5,8,'J']]],
  ['demo',[['demog',0,1.5,.1,.2,'%'],['vac',0,8,.5,3,'%']]],
  ['fund',[['fin',0,5,.25,1,'%'],['fyears',1,23,1,10,'J'],['fbase',0,8,.5,4,'%'],['fextra',0,3,.1,1,''],['fpay',0,10,.5,4,'%']]],
  ['exp',[['fspeed',30,300,5,70,'%'],['fbrake',0,100,10,0,'%'],['eadv',0,50,1,20,'%'],['elast',0,4,.25,1.5,''],['eshare',0,70,1,38,'%'],['egive',.5,10,.5,3,'%']]]
@@ -30,10 +31,10 @@ const CTL=[
 // Capability scenarios, in slider units.
 const PRESETS=[['asym',{F0:40,F1:60,Fm:80,F2:90,half:1}],['p95',{F0:40,F1:60,Fm:77.5,F2:95,half:0}],['p100',{F0:40,F1:60,Fm:80,F2:100,half:0}],['p80',{F0:40,F1:60,Fm:70,F2:80,half:0}]];
 // Policy scenarios, in slider units: found by tools/optimize.js. Only levers that politics can decide are set; all starting values stay.
-const POLICY=[['maxni',{law:0,hmax:40,hthr:2,hcomp:100,theta:6,pol:0,q:100,tax:90,lrate:0,lexp:50,defmax:1,qmin:40,pmin:65,kdomT:100,fin:5,fyears:23,fpay:4,gsp:100}],
- ['minun',{law:5,hmax:40,hthr:2,hcomp:0,theta:5,pol:3,q:95,tax:60,lrate:60,lexp:0,defmax:1,qmin:40,pmin:65,kdomT:85,fin:4.75,fyears:13,fpay:6,gsp:55}]];
+const POLICY=[['maxni',{law:0,hmax:40,hthr:2,hcomp:100,theta:15,pol:0.5,q:45,tax:90,lrate:0,lexp:50,defmax:1,qmin:40,pmin:65,kdomT:100,fin:5,fyears:23,fpay:4,gsp:100}],
+ ['minun',{law:5,hmax:37.5,hthr:2,hcomp:0,theta:4,pol:3,q:65,tax:90,lrate:60,lexp:0,defmax:1,qmin:40,pmin:65,kdomT:45,fin:5,fyears:9,fpay:3,gsp:50}]];
 // Mechanisms that can be switched off: group -> values the model receives while the switch is off.
-const SWITCH={comp:{C0:1},newwork:{eta:0},hours:{hmax:0},cons:{mult:0,phi:0},wage:{prem:0},pol:{pol:0},levy:{lrate:0},limit:{defmax:1e9},pens:{pmin:1},div:{gsp:0},innov:{ix:0,iacc:0},nat:{kfall:0,khalf:1e9},rob:{Cr0:0},demo:{demog:0,vac:0},fund:{fin:0},exp:{elast:0}};
+const SWITCH={comp:{C0:1},newwork:{eta:0},hours:{hmax:0},cons:{mult:0,phi:0},wage:{prem:0},pol:{pol:0},levy:{lrate:0},limit:{defmax:1e9},pens:{pmin:1},div:{gsp:0},innov:{ix:0,iacc:0},nat:{kfall:0,khalf:1e9},rob:{Cr0:0},ppl:{hsh:0},demo:{demog:0,vac:0},fund:{fin:0},exp:{elast:0}};
 // Groups that belong to one way of calculating only: 0 = variant A (replacement of work), 1 = variant B (supply and demand).
 const ONLY={labour:0,newwork:0,hours:0,wage:0,innov:0,prod:1};
 function defaultParams(){const p={U0:.03};for(const [,items] of CTL)for(const [id,,,,def,unit] of items)p[id]=unit==='%'?def/100:def;return p;}

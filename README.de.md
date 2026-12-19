@@ -34,6 +34,7 @@ Das Modell rechnet in Schritten von einem Zehnteljahr von Anfang 2027 bis 2050.
 | Fähigkeit der KI | Anteil der Denkarbeit, den KI technisch leisten kann. Eingabe, nicht Ergebnis. |
 | Umsetzung | Folgt der Fähigkeit mit Verzögerung in drei Sektoren: wenig regulierte Privatwirtschaft, regulierte Branchen, öffentlicher Sektor. |
 | Rechenleistung | Begrenzt die gesamte Umsetzung und wächst mit festem Satz. |
+| Arbeit mit Menschen | Eine dritte Art der Arbeit (Beratung, Führung, Verkauf, Unterricht, Pflege): Kunden überlassen nur einen Teil davon Maschinen, egal was die KI könnte |
 | Roboter | Eigene Fähigkeit, die an die KI gekoppelt ist, eigene Produktionskapazität, drei Bereiche körperlicher Arbeit. |
 | Arbeitsmarkt | Freigesetzte aus Denkarbeit, körperlicher Arbeit und Export. Mehrnachfrage und Wechsel in andere Arbeit dämpfen. |
 | Neue Arbeit aus Wachstum | Wachstum über dem Trend schafft Stellen, soweit Menschen die Arbeit noch leisten. |

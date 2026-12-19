@@ -174,6 +174,14 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Delay in factories and logistics | `tr` | 4 years | Judgement call | No empirical basis. |
 | Cost advantage of robots in exports | `eadvR` | 25% | Judgement call | No empirical basis. |
 
+## Work with people
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Share of the workforce in work with people | `hsh` | 25% | Rough estimate | A rough estimate without a source: leadership, advice, sales, teaching, care and support together. The line to other cognitive work is blurred. |
+| Share that customers leave to a machine | `hacc` | 20% | Judgement call | No empirical basis. Depends on how much customers trust machines and may change over the years. |
+| Delay in work with people | `tauH` | 8 years | Judgement call | No empirical basis. |
+
 ## Demography
 
 | Control | Id | Starting value | Status | Rationale |

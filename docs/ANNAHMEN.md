@@ -174,6 +174,14 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Verzögerung in Fabrik und Logistik | `tr` | 4 Jahre | Setzung | Keine empirische Grundlage. |
 | Kostenvorteil der Roboter im Export | `eadvR` | 25 % | Setzung | Keine empirische Grundlage. |
 
+## Arbeit mit Menschen
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Anteil der Erwerbstätigen in Arbeit mit Menschen | `hsh` | 25 % | Überschlag | Grobe Schätzung ohne Quelle: Führung, Beratung, Verkauf, Unterricht, Pflege und Betreuung zusammen. Die Abgrenzung zur übrigen Denkarbeit ist unscharf. |
+| Anteil, den Kunden einer Maschine überlassen | `hacc` | 20 % | Setzung | Keine empirische Grundlage. Hängt davon ab, wie sehr Kunden Maschinen vertrauen, und kann sich über die Jahre ändern. |
+| Verzögerung in der Arbeit mit Menschen | `tauH` | 8 Jahre | Setzung | Keine empirische Grundlage. |
+
 ## Demografie
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |

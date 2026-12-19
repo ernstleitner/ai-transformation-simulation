@@ -203,11 +203,13 @@ test('new work: growth above trend creates jobs, as far as people still do the w
   assert.ok(max(on.NJ) > 0.05 && max(strong.NJ) > max(on.NJ));
   assert.ok(max(on.A) < max(off.A) && max(strong.A) < max(on.A), 'more new work, less unemployment');
   on.t.forEach((_, i) => {
-    const target = p.eta * Math.max(0, on.Y[i] / on.Yt[i] - 1) * (1 - 0.55 * on.U[i] - 0.45 * on.Ur[i]);
+    const target = p.eta * Math.max(0, on.Y[i] / on.Yt[i] - 1) * (1 - (1 - p.hsh) * (0.55 * on.U[i] + 0.45 * on.Ur[i]) - p.hsh * on.Uh[i]);
     assert.ok(on.NJ[i] >= -EPS && on.NJ[i] <= Math.max(target, max(on.NJ)) + EPS);
     if (i > 100) near(on.NJ[i], target, 0.02, 'follows its target with a short delay');
   });
-  assert.ok(last(on.NJ) < max(on.NJ), 'shrinks again once AI and robots do most of the work');
+  const noPpl = run(SWITCH.ppl);
+  assert.ok(last(noPpl.NJ) < max(noPpl.NJ), 'shrinks again once AI and robots do most of the work');
+  assert.ok(last(on.NJ) > last(noPpl.NJ), 'work with people keeps more of the new work for people');
   assert.ok(all(run({ beta: 0, eshare: 0, mult: 0, ix: 0 }).NJ, (v) => Math.abs(v) < EPS), 'no growth above trend, no new work');
 });
 
@@ -320,7 +322,7 @@ test('public sector: the state keeps the wages of the posts it replaces itself',
   const p = defaultParams();
   const o = noLevy();
   o.t.forEach((_, i) => {
-    near(o.Gs[i] * o.Y[i], p.gsave * 0.58 * 0.55 * 0.25 * Math.max(0, o.Us[2][i] - 0.03) * (1 - p.r) * o.Yt[i], 1e-9, 'saving = share × wage of the public posts replaced');
+    near(o.Gs[i] * o.Y[i], p.gsave * 0.58 * 0.55 * (1 - p.hsh) * 0.25 * Math.max(0, o.Us[2][i] - 0.03) * (1 - p.r) * o.Yt[i], 1e-9, 'saving = share × wage of the public posts replaced');
     assert.ok(o.R[i] >= o.Gs[i] - EPS, 'the saving is part of the new revenue');
   });
   assert.equal(o.Gs[0], 0);
@@ -472,39 +474,40 @@ test('regression: key results of the default scenario', () => {
   const o = run();
   const half = o.U.findIndex((u) => u >= 0.5 * last(o.F));
   assert.equal(Math.floor(o.t[half] + 1e-9), 2035);
-  near(last(o.U), 0.930, 0.005, 'cognitive work replaced');
-  near(last(o.Ur), 0.716, 0.005, 'physical work replaced');
+  near(last(o.U), 0.940, 0.005, 'cognitive work replaced');
+  near(last(o.Uh), 0.181, 0.003, 'work with people replaced');
+  near(last(o.Ur), 0.734, 0.005, 'physical work replaced');
   near(last(o.M), 115, 2, 'thinking power');
-  near(max(o.A), 0.306, 0.001, 'peak unemployment');
+  near(max(o.A), 0.169, 0.001, 'peak unemployment');
   near(last(o.h), 0.2, 1e-9, 'working hours');
-  near(last(o.Hj), 0.077, 0.001, 'jobs from shorter hours');
-  near(last(o.NJ), 0.081, 0.001, 'new work');
+  near(last(o.Hj), 0.092, 0.001, 'jobs from shorter hours');
+  near(last(o.NJ), 0.118, 0.001, 'new work');
   near(Math.min(...o.qe), 0.55, 1e-9, 'lowest wage replacement');
   near(Math.min(...o.pen), 1, 1e-9, 'lowest pensions');
-  near(last(o.Gs), 0.018, 0.001, 'saved wages of the state');
-  near(last(o.Lv), 0.022, 0.001, 'automation levy');
-  near(last(o.S), 0.121, 0.005, 'fund');
+  near(last(o.Gs), 0.015, 0.001, 'saved wages of the state');
+  near(last(o.Lv), 0.020, 0.001, 'automation levy');
+  near(last(o.S), 0.107, 0.005, 'fund');
   near(max(o.D), 0.036, 0.005, 'peak additional debt');
-  near(last(o.D), -0.107, 0.01, 'additional debt');
-  near(last(o.Dt), 0.428, 0.01, 'public debt');
+  near(last(o.D), -0.116, 0.01, 'additional debt');
+  near(last(o.Dt), 0.462, 0.01, 'public debt');
   near(last(o.Dn), 1.058, 0.01, 'public debt without AI');
-  near(last(o.Div), 0.074, 0.003, 'payout to households');
+  near(last(o.Div), 0.076, 0.003, 'payout to households');
   near(last(o.In), 0.138, 0.002, 'new products and markets');
   near(last(o.IJ), 0.032, 0.001, 'jobs in young markets');
   near(last(o.fo), 0.033, 0.002, 'foreign share of profits');
-  near(max(o.Po), 0.033, 0.002, 'peak outflow');
-  near(last(o.NI) - 1, 1.47, 0.01, 'national income');
-  near(max(o.X), 0.078, 0.001, 'export loss');
-  near(max(o.G), 0.043, 0.002, 'demand gap');
-  near(1 - last(o.om), 0.128, 0.001, 'wage decline');
-  near(last(o.Y) - 1, 1.49, 0.01, 'GDP');
+  near(max(o.Po), 0.029, 0.002, 'peak outflow');
+  near(last(o.NI) - 1, 1.28, 0.01, 'national income');
+  near(max(o.X), 0.070, 0.001, 'export loss');
+  near(max(o.G), 0.039, 0.002, 'demand gap');
+  near(1 - last(o.om), 0.127, 0.001, 'wage decline');
+  near(last(o.Y) - 1, 1.30, 0.01, 'GDP');
 });
 
 test('thinking power: switched off, computing capacity beyond human level achieves nothing', () => {
   const o = run(SWITCH.innov);
   assert.ok(all(o.In, (v) => v === 0) && all(o.IJ, (v) => v === 0) && all(o.Nx, (v) => v === 0));
-  near(last(o.Y) - 1, 1.09, 0.01, 'GDP as before the mechanism existed');
-  near(max(o.A), 0.307, 0.001, 'unemployment');
+  near(last(o.Y) - 1, 0.94, 0.01, 'GDP without the mechanism');
+  near(max(o.A), 0.191, 0.001, 'unemployment');
   assert.ok(last(o.M) > 100, 'the thinking power is still reported');
 });
 
@@ -656,13 +659,13 @@ test('outflow: extreme settings stay within bounds', () => {
 
 test('regression: key results without the automation levy', () => {
   const o = noLevy();
-  near(last(o.U), 0.835, 0.005, 'cognitive work replaced');
-  near(max(o.A), 0.296, 0.002, 'peak unemployment');
+  near(last(o.U), 0.856, 0.005, 'cognitive work replaced');
+  near(max(o.A), 0.228, 0.002, 'peak unemployment');
   near(Math.min(...o.qe), 0.4, 0.002, 'lowest wage replacement');
-  near(Math.min(...o.pen), 0.656, 0.005, 'lowest pensions');
-  near(last(o.D), 0.268, 0.01, 'additional debt');
-  near(max(o.G), 0.266, 0.005, 'demand gap');
-  near(last(o.Y) - 1, 0.57, 0.01, 'GDP');
+  near(Math.min(...o.pen), 0.699, 0.005, 'lowest pensions');
+  near(last(o.D), 0.265, 0.01, 'additional debt');
+  near(max(o.G), 0.237, 0.005, 'demand gap');
+  near(last(o.Y) - 1, 0.51, 0.01, 'GDP');
 });
 
 test('regression: key results with all mechanisms switched off', () => {
@@ -677,10 +680,10 @@ test('regression: key results with all mechanisms switched off', () => {
 test('policy scenarios: each one beats the starting values and the other scenario on its own goal', () => {
   const base = stats({});
   const [ni, un] = POLICY.map(([, vals]) => stats(vals));
-  near(ni.income, 1.88, 0.01, 'highest national income');
-  near(un.unemployment, 0.100, 0.002, 'lowest peak unemployment');
+  near(ni.income, 1.60, 0.01, 'highest national income');
+  near(un.unemployment, 0.045, 0.002, 'lowest peak unemployment');
   assert.ok(ni.income > base.income + 0.3 && ni.income > un.income);
-  assert.ok(un.unemployment < base.unemployment - 0.15 && un.unemployment < ni.unemployment);
+  assert.ok(un.unemployment < base.unemployment - 0.1 && un.unemployment < ni.unemployment);
   assert.ok(un.income < base.income, 'low unemployment is bought with less income');
 });
 
@@ -829,10 +832,10 @@ test('variant B: machines add to output, and the tasks that still need people li
   const o = runB();
   assert.ok(last(o.Y) > 3 * last(run().Y), 'far more output than in variant A');
   for (let i = 1; i < o.t.length; i++) assert.ok(o.Y[i] >= o.Yt[i] * 0.97, 'output does not fall far below the trend');
-  assert.ok(last(runB({ Cr0: 0 }).Y) < last(o.Y) / 3, 'without robots physical work is the bottleneck');
+  assert.ok(last(runB({ Cr0: 0 }).Y) < last(o.Y) / 2, 'without robots physical work is the bottleneck');
   const p80 = runB(presetParams(PRESETS[3][1]));
-  assert.ok(last(p80.Y) < last(o.Y) * 0.6, 'if AI stays at 80%, the remaining cognitive tasks limit output');
-  assert.ok(last(p80.wc) > last(p80.wp), 'and cognitive work is then the scarce, better-paid kind');
+  assert.ok(last(p80.Y) < last(o.Y) * 0.7, 'if AI stays at 80%, the remaining cognitive tasks limit output');
+  assert.ok(last(p80.wc) > last(p80.wp), 'and cognitive work is then scarcer and better paid than physical work');
 });
 
 test('variant B: the easier tasks stand in for each other, the higher output and the lower the wage share', () => {
@@ -850,8 +853,8 @@ test('variant B: wages follow from scarcity and never fall below the floor', () 
   const p = defaultParams();
   assert.ok(all(o.wc, (w) => w >= p.wfl - EPS) && all(o.wp, (w) => w >= p.wfl - EPS));
   assert.ok(Math.min(...o.wc) < 0.9, 'cognitive wages fall first');
-  assert.ok(last(o.wc) > 1.5 && last(o.wp) > last(o.wc), 'later scarce human work is paid more, physical work most');
-  assert.ok(last(o.ls) < o.ls[0] / 2, 'the wage share falls although wages rise');
+  assert.ok(last(o.wc) > 1.5 && last(o.wp) > last(o.wc) && last(o.wh) > last(o.wp), 'later scarce human work is paid more, work with people most');
+  assert.ok(last(o.ls) < o.ls[0] - 0.1, 'the wage share falls although wages rise');
   // while people are out of work although firms would hire, the wage is at the floor
   const i = o.uc.indexOf(max(o.uc));
   near(o.wc[i], p.wfl, 1e-9);
@@ -875,7 +878,7 @@ test('variant B: hiring pace and moves between kinds of work', () => {
 test('variant B: demand limits what supply can sell', () => {
   const o = runB(), keep = runB({ gsp: 0 }), off = runB(SWITCH.cons);
   assert.ok(max(o.G) > 0.02, 'a demand gap opens during the changeover');
-  assert.ok(last(keep.Y) < last(o.Y) / 2, 'a state that keeps its surpluses leaves output unsold');
+  assert.ok(last(keep.Y) < last(o.Y) * 0.6, 'a state that keeps its surpluses leaves output unsold');
   assert.ok(max(keep.A) > max(o.A), 'and missing demand costs jobs');
   assert.ok(all(off.G.slice(1), (g, i) => g <= o.G[i + 1] + EPS));
 });
@@ -889,11 +892,13 @@ test('variant B: a shrinking workforce lowers output, export losses cost jobs', 
 
 test('variant B: regression snapshot of the default scenario', () => {
   const o = runB();
-  near(last(o.Y), 20.68, 0.05, 'GDP 2050');
-  near(max(o.A), 0.122, 0.002, 'peak unemployment');
-  near(last(o.wc), 2.93, 0.02, 'cognitive wage');
-  near(last(o.wp), 7.43, 0.03, 'physical wage');
-  near(last(o.ls), 0.19, 0.01, 'wage share');
+  near(last(o.Y), 8.87, 0.03, 'GDP 2050');
+  near(max(o.A), 0.093, 0.002, 'peak unemployment');
+  near(last(o.wc), 1.77, 0.02, 'cognitive wage');
+  near(last(o.wp), 3.36, 0.03, 'physical wage');
+  near(last(o.wh), 8.65, 0.05, 'wage for work with people');
+  near(last(o.ls), 0.44, 0.01, 'wage share');
+  near(last(runB(SWITCH.ppl).Y), 20.68, 0.05, 'GDP 2050 without work with people');
 });
 
 test('variant A: the wage share and the wages by kind of work are reported too', () => {
@@ -903,4 +908,38 @@ test('variant A: the wage share and the wages by kind of work are reported too',
   assert.deepEqual(o.wc, o.om);
   assert.deepEqual(o.wp, o.om);
   assert.deepEqual(o.uc, o.A);
+});
+
+// ---------- Work with people ----------
+test('work with people: customers leave only the accepted share to machines', () => {
+  const p = defaultParams();
+  for (const o of [run(), runB()]) {
+    o.t.forEach((_, i) => {
+      near(o.Fh[i], p.hacc * o.F[i], EPS);
+      assert.ok(o.Uh[i] <= o.Fh[i] + EPS, 'adoption stays below acceptance × capability');
+      if (i) assert.ok(o.Uh[i] >= o.Uh[i - 1] - EPS);
+    });
+    assert.equal(o.Uh[0], 0);
+    assert.ok(last(o.Uh) > 0.15);
+  }
+  assert.ok(last(run({ tauH: 20 }).Uh) < last(run().Uh), 'a longer delay slows it');
+  assert.ok(all(run({ hacc: 0 }).Uh, (v) => v === 0));
+  assert.ok(last(run({ hacc: 1 }).Uh) > 0.8);
+});
+
+test('work with people: the more work stays human, the lower unemployment and the smaller the gain in output', () => {
+  const none = run(SWITCH.ppl), def = run(), many = run({ hsh: 0.5 }), given = run({ hacc: 1 });
+  assert.ok(max(many.A) < max(def.A) && max(def.A) < max(none.A), 'unemployment');
+  assert.ok(last(many.Y) < last(def.Y) && last(def.Y) < last(none.Y), 'output in variant A');
+  assert.ok(max(given.A) > max(def.A) + 0.1, 'if customers accept machines, it is replaced like other work');
+  near(run().ls[0], 0.58, 1e-9, 'the wage share today does not depend on the split');
+});
+
+test('work with people: in variant B it becomes the bottleneck and the best-paid work', () => {
+  const none = runB(SWITCH.ppl), def = runB(), given = runB({ hacc: 1 });
+  assert.ok(last(def.Y) < last(none.Y) / 2 && last(given.Y) > 2 * last(def.Y), 'what stays human limits output');
+  assert.ok(last(def.ls) > last(none.ls) + 0.2, 'and keeps the wage share up');
+  assert.ok(last(def.wh) > 2 * last(def.wp), 'its wage rises most');
+  assert.ok(max(def.uh) > 0.02, 'people who move there take time to find a job');
+  assert.ok(all(def.wh, (w) => w >= defaultParams().wfl - EPS));
 });
