@@ -80,6 +80,14 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Effect of the demand gap on GDP | `mult` | 1 | Judgement call | The usual range for multipliers is roughly 0.5 to 1.5. |
 | Strength of the demand brake | `phi` | 2 | Judgement call | No empirical basis. |
 
+## Saturation
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Highest goods consumption as a multiple of today | `cmax` | 4 | Scenario | Purely a scenario assumption. For orientation, from memory: real consumption per head in Austria has risen roughly four- to sixfold since 1950, while working hours fell clearly. A fixed limit is not documented. |
+| Unspent income that buys work done by people | `sppl` | 40% | Judgement call | No empirical basis. |
+| Unspent income that becomes free time | `sfree` | 30% | Judgement call | No empirical basis. |
+
 ## Wages
 
 | Control | Id | Starting value | Status | Rationale |
@@ -229,6 +237,12 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Price sensitivity of exports | `elast` | 1.5 | Judgement call | Usual estimates lie roughly between 1 and 2. |
 | Share of GDP that depends on exports | `eshare` | 38% | Calculated from search results | Exports of goods and services in 2025 about 55% of GDP, of which about 70% is domestic value added. The value-added share comes from an older report. |
 | GDP loss at which politics gives up the brake | `egive` | 3% | Judgement call | No empirical basis. |
+
+## Demand abroad
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Share of possible growth abroad that turns into demand | `xabs` | 100% | Judgement call | At 100% demand abroad grows as much as those economies could produce in addition. No empirical basis. |
 
 ## Assumptions fixed in the model
 

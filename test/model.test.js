@@ -9,7 +9,10 @@ const { LEVERS, GOALS, grid, stats, search, optimise } = require('../tools/optim
 
 const EPS = 1e-9;
 const DT = 0.1;
-const run = (over = {}) => simulate({ ...defaultParams(), ...over });
+// tests of mechanisms that were written before saturation and demand abroad run with these two switched off; runD uses the starting values as they are
+const OPEN = { ...SWITCH.sat, ...SWITCH.xdem };
+const runD = (over = {}) => simulate({ ...defaultParams(), ...over });
+const run = (over = {}) => runD({ ...OPEN, ...over });
 const all = (arr, f) => arr.every(f);
 const last = (a) => a[a.length - 1];
 const max = (a) => Math.max(...a);
@@ -687,11 +690,11 @@ test('regression: key results with all mechanisms switched off', () => {
 test('policy scenarios: each one beats the starting values and the other scenario on its own goal', () => {
   const base = stats({});
   const [ni, un] = POLICY.map(([, vals]) => stats(vals));
-  near(ni.income, 1.808, 0.01, 'highest national income');
-  near(un.unemployment, 0.044, 0.002, 'lowest peak unemployment');
+  near(ni.income, 1.776, 0.01, 'highest national income');
+  near(un.unemployment, 0.033, 0.002, 'lowest peak unemployment');
   assert.ok(ni.income > base.income + 0.3 && ni.income > un.income);
   assert.ok(un.unemployment < base.unemployment - 0.1 && un.unemployment < ni.unemployment);
-  assert.ok(un.income < base.income, 'low unemployment is bought with less income');
+  assert.ok(un.income < ni.income - 0.3, 'low unemployment is bought with less income than would be possible');
 });
 
 test('policy scenarios: no single lever can be moved to a better value', () => {
@@ -1092,4 +1095,70 @@ test('investment: spending on machines is the investment above the level of toda
   const o = run();
   o.t.forEach((_, i) => near(o.Mc[i] * o.Y[i], Math.max(0, o.Ic[i] * o.Y[i] - p.ic0 * o.Yt[i]) + Math.max(0, o.Ir[i] * o.Y[i] - p.ir0 * o.Yt[i]), 1e-9));
   assert.ok(max(o.Mc) > 0.02);
+});
+
+// ---------- Saturation and demand abroad ----------
+const runDB = (over = {}) => runD({ vb: 1, ...over });
+
+test('saturation: goods consumption stays below the limit, and what could be afforded beyond it is not bought', () => {
+  for (const f of [runD, runDB]) {
+    const o = f();
+    assert.ok(all(o.cg, (v, i) => v <= o.cw[i] + EPS && v < 4), 'bought is at most what could be afforded and below the limit');
+    assert.ok(last(o.cw) > last(o.cg) + 0.05 && last(o.un) > 0.03);
+    assert.ok(last(f({ cmax: 2 }).cg) < 2 && last(f({ cmax: 2 }).Y) < last(o.Y) && last(o.Y) < last(f({ cmax: 8 }).Y), 'a higher limit means more output');
+    assert.ok(max(o.G) > max(f(SWITCH.sat).G) && last(o.Y) < last(f(SWITCH.sat).Y), 'what nobody wants is not produced');
+    const off = f(SWITCH.sat);
+    assert.deepEqual(off.cg, off.cw);
+    assert.ok(all(off.un, (v) => v === 0) && all(off.lz, (v) => v === 0));
+  }
+  near(last(runD().cg), 1.53, 0.01, 'variant A');
+  near(last(runDB().cg), 2.06, 0.02, 'variant B');
+});
+
+test('saturation: unspent income buys work done by people, becomes free time or is saved', () => {
+  for (const f of [runD, runDB]) {
+    assert.ok(last(f({ sppl: 1 }).Y) > last(f().Y) && last(f().Y) > last(f({ sppl: 0 }).Y), 'what buys work done by people is demand');
+    assert.ok(all(f({ sfree: 0 }).lz, (v) => v === 0));
+    assert.ok(all(f({ sppl: 1, sfree: 1 }).lz, (v) => v === 0), 'free time can only take what is not spent on work done by people');
+    const o = f({ sppl: 0, sfree: 1 });
+    assert.ok(all(o.lz, (v, i) => v <= 0.5 + EPS && (i === 0 || v >= o.lz[i - 1])), 'working time falls step by step, by half at most');
+    assert.ok(last(f({ sfree: 0.6 }).lz) > last(f().lz));
+  }
+  near(last(runD().lz), 0.108, 0.005, 'variant A');
+  near(last(runDB({ sfree: 0.6 }).lz), 0.5, EPS, 'variant B reaches the ceiling');
+  assert.ok(last(runD({ sfree: 0.6 }).A) < last(runD({ sfree: 0 }).A) - 0.05, 'variant A: shorter hours spread the work over more people');
+  assert.ok(last(runDB({ sfree: 0.6 }).wh) > last(runDB({ sfree: 0 }).wh) && max(runDB({ sfree: 0.6 }).G) < max(runDB({ sfree: 0 }).G), 'variant B: scarcer work is paid better, and less output is left unsold');
+  assert.ok(all(runDB().A, (v) => v >= 0) && all(runDB().uc, (v) => v >= 0), 'free time is not unemployment');
+});
+
+test('demand abroad: other countries buy extra exports only as far as they grow themselves', () => {
+  for (const f of [runD, runDB]) {
+    assert.ok(all(f(SWITCH.xdem).xu, (v) => v === 0), 'switched off, every export finds a buyer');
+    const y = [0, 0.5, 1, 1.5].map((xabs) => last(f({ xabs }).Y));
+    assert.ok(y[0] < y[1] && y[1] < y[2] && y[2] <= y[3], 'the more other countries buy, the higher output');
+    assert.ok(last(f({ xabs: 0 }).xu) > last(f({ xabs: 0.5 }).xu) && last(f({ xabs: 0.5 }).xu) > last(f().xu) && last(f().xu) > 0);
+    assert.ok(max(f({ xabs: 0.5 }).G) > max(f().G), 'unsold exports widen the demand gap');
+    assert.ok(all(f(SWITCH.sat).xu, (v) => v < 1e-3), 'without saturation abroad a world that grows as fast buys everything');
+    assert.ok(last(f({ ...SWITCH.sat, xabs: 0.5 }).xu) > 0.1);
+    assert.ok(last(f({ fspeed: 3 }).xu) > last(f().xu), 'markets that convert more slowly buy less');
+  }
+  near(last(runD().xu), 0.044, 0.003, 'variant A');
+  near(last(runDB().xu), 0.104, 0.005, 'variant B');
+});
+
+test('regression: key results with saturation and demand abroad at their starting values', () => {
+  const a = runD(), b = runDB();
+  near(last(a.Y), 1.943, 0.01, 'A: GDP');
+  near(last(a.NI), 1.894, 0.01, 'A: national income');
+  near(max(a.A), 0.17, 0.002, 'A: peak unemployment');
+  near(max(a.G), 0.233, 0.003, 'A: largest demand gap');
+  near(last(a.Dt), 0.627, 0.01, 'A: public debt');
+  near(last(b.Y), 2.58, 0.02, 'B: GDP');
+  near(last(b.NI), 2.486, 0.02, 'B: national income');
+  near(max(b.A), 0.065, 0.002, 'B: peak unemployment');
+  near(max(b.G), 0.35, 0.005, 'B: largest demand gap');
+  near(last(b.lz), 0.368, 0.005, 'B: working time given up');
+  near(last(b.wc), 1.59, 0.02, 'B: cognitive wage');
+  near(last(b.wh), 2.56, 0.03, 'B: wage for work with people');
+  near(last(b.ls), 0.362, 0.005, 'B: wage share');
 });

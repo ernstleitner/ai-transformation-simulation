@@ -80,6 +80,14 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Wirkung der Nachfragelücke auf das BIP | `mult` | 1 | Setzung | Üblicher Bereich für Multiplikatoren liegt etwa zwischen 0,5 und 1,5. |
 | Stärke der Nachfragebremse | `phi` | 2 | Setzung | Keine empirische Grundlage. |
 
+## Sättigung
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Höchster Güterkonsum als Vielfaches von heute | `cmax` | 4 | Szenario | Reine Szenario-Annahme. Zur Einordnung aus dem Gedächtnis: Der reale Konsum pro Kopf hat sich in Österreich seit 1950 etwa vervierfacht bis versechsfacht, während die Arbeitszeit deutlich gesunken ist. Eine feste Grenze ist nicht belegt. |
+| Nicht ausgegebenes Einkommen, das Arbeit von Menschen kauft | `sppl` | 40 % | Setzung | Keine empirische Grundlage. |
+| Nicht ausgegebenes Einkommen, das zu Freizeit wird | `sfree` | 30 % | Setzung | Keine empirische Grundlage. |
+
 ## Löhne
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
@@ -229,6 +237,12 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Preisempfindlichkeit der Exporte | `elast` | 1,5 | Setzung | Übliche Schätzungen liegen etwa zwischen 1 und 2. |
 | Anteil des BIP, der an Exporten hängt | `eshare` | 38 % | Aus Suchergebnissen berechnet | Exporte von Waren und Dienstleistungen 2025 rund 55 % des BIP, davon rund 70 % heimische Wertschöpfung. Der Wertschöpfungsanteil stammt aus einem älteren Bericht. |
 | BIP-Verlust, bei dem die Politik die Bremse aufgibt | `egive` | 3 % | Setzung | Keine empirische Grundlage. |
+
+## Nachfrage im Ausland
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Anteil des möglichen Wachstums im Ausland, der zu Nachfrage wird | `xabs` | 100 % | Setzung | Bei 100 % wächst die Nachfrage im Ausland so stark, wie dessen Wirtschaft zusätzlich erzeugen könnte. Keine empirische Grundlage. |
 
 ## Feste Annahmen im Modell
 

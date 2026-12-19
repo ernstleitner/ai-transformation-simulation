@@ -36,6 +36,8 @@ The model advances in steps of a tenth of a year from the start of 2027 to 2050.
 | Computing power | Caps total adoption and grows at a fixed rate. |
 | Cost of machines | Yearly cost of AI and robots per job replaced, falling every year: replacement only pays below the wage, spending comes out of profits, the imported part lowers national income |
 | Investment in data centres and robots | Capacity follows from investment and falling costs instead of fixed growth rates; Austria’s own investment in data centres sets the domestic share of AI services |
+| Saturation | Goods consumption is limited to a multiple of today's level; income beyond that buys work done by people, becomes free time or is saved |
+| Demand abroad | Other countries buy extra exports only as far as their own economies grow; the rest needs buyers at home |
 | Work with people | A third kind of work (advice, leadership, sales, teaching, care): customers leave only part of it to machines, whatever AI could do |
 | Robots | Their own capability, coupled to AI, their own production capacity, three areas of physical work. |
 | Labour market | Workers displaced from cognitive work, physical work and exports. Extra demand and moves into other work dampen the effect. |

@@ -36,6 +36,8 @@ Das Modell rechnet in Schritten von einem Zehnteljahr von Anfang 2027 bis 2050.
 | Rechenleistung | Begrenzt die gesamte Umsetzung und wächst mit festem Satz. |
 | Kosten der Maschinen | Jährliche Kosten von KI und Robotern je ersetzter Stelle, jedes Jahr sinkend: Ersatz lohnt sich nur unter dem Lohn, die Ausgaben gehen von den Gewinnen ab, der importierte Teil senkt das Nationaleinkommen |
 | Investitionen in Rechenzentren und Roboter | Kapazität folgt aus Investitionen und sinkenden Kosten statt aus festen Wachstumsraten; Österreichs eigene Investitionen in Rechenzentren bestimmen den Inlandsanteil der KI-Leistung |
+| Sättigung | Der Güterkonsum ist auf ein Vielfaches von heute begrenzt; Einkommen darüber kauft Arbeit von Menschen, wird zu Freizeit oder gespart |
+| Nachfrage im Ausland | Das Ausland kauft zusätzliche Exporte nur, soweit seine eigene Wirtschaft wächst; der Rest braucht Käufer im Inland |
 | Arbeit mit Menschen | Eine dritte Art der Arbeit (Beratung, Führung, Verkauf, Unterricht, Pflege): Kunden überlassen nur einen Teil davon Maschinen, egal was die KI könnte |
 | Roboter | Eigene Fähigkeit, die an die KI gekoppelt ist, eigene Produktionskapazität, drei Bereiche körperlicher Arbeit. |
 | Arbeitsmarkt | Freigesetzte aus Denkarbeit, körperlicher Arbeit und Export. Mehrnachfrage und Wechsel in andere Arbeit dämpfen. |
