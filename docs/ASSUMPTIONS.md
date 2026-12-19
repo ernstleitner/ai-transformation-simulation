@@ -158,7 +158,7 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Control | Id | Starting value | Status | Rationale |
 |---|---|---|---|---|
 | Foreign share of the profits falls per year | `kfall` | 10% | Scenario | A scenario assumption. Prices for the same AI service have recently fallen several-fold per year (from memory, not looked up). The providers’ share of the profit falls more slowly, because use per task rises and a few providers hold the market. |
-| AI services from domestic data centres today | `kdom` | 5% | Rough estimate | A rough estimate: Austria has hardly any data centres for large AI models. |
+| AI services from domestic data centres today | `kdom` | 10% | Calculated from search results | Depending on the source, Austria operates 100 to 220 MW of data centres (Colliers, Mordor Intelligence, 2026), against roughly 100 GW worldwide (derived from the JLL outlook). That is a quarter to a half of what would match Austria’s share of the world economy of about 0.45% (from memory). For AI computing the share is smaller, because the facilities mainly serve cloud and colocation; 10% is a judgement call. |
 | AI services from domestic data centres, target | `kdomT` | 60% | Judgement call | A political and business decision. Limited by electricity, sites and capital. |
 | Halfway to the target after | `khalf` | 6 years | Rough estimate | A rough estimate for building, grid connection and permits of large data centres. The cost of building them is not included. |
 | Share of domestic data centres’ revenue that still flows abroad | `kleak` | 50% | Rough estimate | A rough estimate: chips and the leading models come from abroad. |
@@ -183,6 +183,16 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Cost of a robot per job replaced today | `kr0` | 70% | Rough estimate | A rough estimate without a source for a versatile robot including maintenance and energy, spread over its lifetime. Uncertain by a factor of two. |
 | Cost decline of robots per year | `krf` | 12% | Judgement call | Based on industrial learning curves: costs fall by a fixed share with every doubling of units produced. Not a measurement for versatile robots. |
 | Import share of robots | `krimp` | 70% | Rough estimate | A rough estimate: Austria builds machinery and components, but hardly any versatile robots. |
+
+## Investment in data centres and robots
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Investment in computing capacity today | `ic0` | 1% | Calculated from search results | Goldman Sachs estimates global AI investment at 0.9% of world GDP in 2026 and 1.3% in 2027. Set at the same level for Austria, because the economy rents or builds the capacity. |
+| Investment in computing capacity, ceiling | `icm` | 2% | Judgement call | Goldman Sachs expects 1.4% of world GDP for 2028; for the USA alone about 3% is quoted. How long investment stays that high is open. |
+| Investment in robots today | `ir0` | 0.05% | Calculated from search results | The robotics market is estimated at 50 to 90 billion US dollars for 2025 and 2026 (ABI Research, Mordor Intelligence), that is 0.04 to 0.08% of world GDP. |
+| Investment in robots, ceiling | `irm` | 2% | Judgement call | No empirical basis. |
+| Investment in domestic data centres | `idc` | 0.15% | Calculated from search results | About 170 MW are under concrete development in Austria (Colliers 2026), at construction costs of 11 to 12 million US dollars per MW; in addition there are large projects such as Microsoft (about 1 billion euros, opened in 2025) and Google in Kronstorf. Spread over a few years this is roughly 0.5 to 1 billion euros per year, or 0.1 to 0.2% of GDP. The bottleneck is the grid connection: the grid operator APG reports requests for about 6,000 MW. |
 
 ## Work with people
 

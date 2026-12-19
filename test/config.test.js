@@ -54,7 +54,8 @@ test('every switch belongs to a group and only sets controls of that group', () 
   const groups = new Map(CTL.map(([g, list]) => [g, list.map((i) => i[0])]));
   for (const [group, off] of Object.entries(SWITCH)) {
     assert.ok(groups.has(group), group);
-    for (const id of Object.keys(off)) assert.ok(groups.get(group).includes(id), `${group}: ${id}`);
+    // the investment mechanism has no control that could switch it off, so it uses a flag of its own
+    for (const id of Object.keys(off)) assert.ok(groups.get(group).includes(id) || (group === 'capx' && id === 'ivon'), `${group}: ${id}`);
   }
 });
 

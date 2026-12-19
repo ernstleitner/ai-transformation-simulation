@@ -158,7 +158,7 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
 |---|---|---|---|---|
 | Auslandsanteil der Gewinne sinkt pro Jahr | `kfall` | 10 % | Szenario | Szenario-Annahme. Die Preise für gleiche KI-Leistung sind zuletzt um ein Vielfaches pro Jahr gefallen (aus dem Gedächtnis, nicht nachgeschlagen). Der Anteil der Anbieter am Gewinn sinkt langsamer, weil der Verbrauch je Aufgabe steigt und wenige Anbieter den Markt halten. |
-| KI-Leistung aus Rechenzentren im Inland heute | `kdom` | 5 % | Überschlag | Grobe Schätzung: Österreich hat kaum Rechenzentren für große KI-Modelle. |
+| KI-Leistung aus Rechenzentren im Inland heute | `kdom` | 10 % | Aus Suchergebnissen berechnet | Österreich betreibt je nach Quelle 100 bis 220 MW Rechenzentren (Colliers, Mordor Intelligence, 2026), bei rund 100 GW weltweit (aus dem Ausblick von JLL abgeleitet). Das ist ein Viertel bis die Hälfte dessen, was Österreichs Anteil an der Weltwirtschaft von rund 0,45 % (aus dem Gedächtnis) entspräche. Für KI-Rechenleistung ist der Anteil kleiner, weil die Anlagen vor allem Cloud und Colocation bedienen; 10 % ist eine Setzung. |
 | KI-Leistung aus Rechenzentren im Inland, Ziel | `kdomT` | 60 % | Setzung | Politische und unternehmerische Entscheidung. Begrenzt durch Strom, Flächen und Kapital. |
 | Halber Weg zum Ziel nach | `khalf` | 6 Jahre | Überschlag | Grobe Schätzung für Bau, Stromanschluss und Genehmigung großer Rechenzentren. Die Kosten des Aufbaus sind nicht eingerechnet. |
 | Von inländischen Rechenzentren fließt trotzdem ab | `kleak` | 50 % | Überschlag | Grobe Schätzung: Chips und die führenden Modelle kommen aus dem Ausland. |
@@ -183,6 +183,16 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Kosten eines Roboters je ersetzter Stelle heute | `kr0` | 70 % | Überschlag | Grobe Schätzung ohne Quelle für einen vielseitigen Roboter samt Wartung und Energie, verteilt über die Lebensdauer. Um den Faktor zwei unsicher. |
 | Kostensenkung der Roboter pro Jahr | `krf` | 12 % | Setzung | Angelehnt an Lernkurven der Industrie: Die Kosten sinken mit jeder Verdopplung der Stückzahl um einen festen Anteil. Kein Messwert für vielseitige Roboter. |
 | Importanteil bei Robotern | `krimp` | 70 % | Überschlag | Grobe Schätzung: Österreich baut Maschinen und Teile, aber kaum vielseitige Roboter. |
+
+## Investitionen in Rechenzentren und Roboter
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Investitionen in Rechenkapazität heute | `ic0` | 1 % | Aus Suchergebnissen berechnet | Goldman Sachs schätzt die weltweiten KI-Investitionen 2026 auf 0,9 % des Welt-BIP und 2027 auf 1,3 %. Für Österreich in gleicher Höhe angesetzt, weil die Wirtschaft die Leistung mietet oder baut. |
+| Investitionen in Rechenkapazität, Obergrenze | `icm` | 2 % | Setzung | Goldman Sachs erwartet 1,4 % des Welt-BIP für 2028; für die USA allein werden rund 3 % genannt. Wie lange die Investitionen so hoch bleiben, ist offen. |
+| Investitionen in Roboter heute | `ir0` | 0,05 % | Aus Suchergebnissen berechnet | Der Robotikmarkt wird für 2025 und 2026 auf 50 bis 90 Mrd. US-Dollar geschätzt (ABI Research, Mordor Intelligence), das sind 0,04 bis 0,08 % des Welt-BIP. |
+| Investitionen in Roboter, Obergrenze | `irm` | 2 % | Setzung | Keine empirische Grundlage. |
+| Investitionen in Rechenzentren im Inland | `idc` | 0,15 % | Aus Suchergebnissen berechnet | Rund 170 MW sind in Österreich konkret in Entwicklung (Colliers 2026), bei Baukosten von 11 bis 12 Mio. US-Dollar je MW; dazu Großprojekte wie Microsoft (rund 1 Mrd. Euro, 2025 eröffnet) und Google in Kronstorf. Über einige Jahre verteilt sind das grob 0,5 bis 1 Mrd. Euro pro Jahr, also 0,1 bis 0,2 % des BIP. Engpass ist der Stromanschluss: Der Netzbetreiber APG meldet Anfragen über rund 6.000 MW. |
 
 ## Arbeit mit Menschen
 

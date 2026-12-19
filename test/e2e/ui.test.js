@@ -36,11 +36,11 @@ for (const lang of ['de', 'en']) {
     assert.equal(await page.title(), 'AI Transformation Simulation');
     assert.equal(await page.innerText('h1'), 'AI Transformation Simulation');
     assert.equal(await page.innerText('header .tag'), T.tagline);
-    assert.equal((await tiles(page)).length, 23);
+    assert.equal((await tiles(page)).length, 24);
     assert.equal(await page.locator('.plot svg').count(), 10);
     assert.equal(await page.locator('#tbl tr').count(), 25);
     assert.equal(await page.locator('#tbl th').count(), T.cols.length);
-    assert.equal(await page.locator('.model li').count(), 26);
+    assert.equal(await page.locator('.model li').count(), 27);
     assert.equal(await page.locator('.grp').count(), CTL.length);
     assert.equal(await page.locator('.sw').count(), Object.keys(SWITCH).length);
     assert.equal(await page.locator('input[type=range]').count(), CTL.reduce((s, [, l]) => s + l.length, 0));
@@ -175,7 +175,7 @@ test('policy scenarios: the buttons set the levers, switch everything on and mar
     assert.equal(await page.getAttribute('#preset0', 'aria-pressed'), 'true', 'capability stays');
   }
   const t = await tiles(page);
-  assert.match(t[5], /4\.5%/);
+  assert.match(t[5], /4\.4%/);
   await page.click('#sw_hours');
   assert.equal(await page.getAttribute('#policy1', 'aria-pressed'), 'false', 'a switched-off mechanism is no longer the scenario');
   await page.click('#reset');
@@ -190,13 +190,13 @@ test('profit outflow: national income is shown next to GDP, and the switch freez
   const L = I18N.en.tiles;
   let t = await tiles(page);
   assert.ok(t[19].startsWith(L.out + ' | '), t[19]);
-  assert.ok(t[22].startsWith(L.ni + ' | +'), t[22]);
-  const ni = t[22];
+  assert.ok(t[23].startsWith(L.ni + ' | +'), t[23]);
+  const ni = t[23];
   assert.equal(await page.locator('#c5 svg path[fill=none]').count(), 3, 'trend, GDP and national income');
   await page.click('#sw_nat');
   t = await tiles(page);
   assert.ok(t[19].includes('| off |') && t[19].includes('50%'), t[19]);
-  assert.notEqual(t[22], ni, 'national income changes');
+  assert.notEqual(t[23], ni, 'national income changes');
   assert.equal(await page.locator('#tbl th').nth(27).textContent(), I18N.en.cols[27]);
   assert.deepEqual(errors, []);
   await close();
@@ -248,7 +248,7 @@ test('variants: B swaps the groups, tiles and the wage chart, and A comes back u
   for (const key of ['labour', 'newwork', 'hours', 'wage', 'innov']) assert.equal(await page.locator('#info_' + key).isVisible(), false, key);
   assert.equal(await page.locator('#policies').isVisible(), false);
   const b = await tiles(page);
-  assert.equal(b.length, 23);
+  assert.equal(b.length, 24);
   for (const key of ['wcog', 'wphys', 'lshare', 'grow']) assert.ok(b.some((t) => t.startsWith(L[key] + ' |')), key);
   assert.ok(!b.some((t) => t.startsWith(L.nw + ' |')));
   const box = await page.locator('#c10 svg').boundingBox();

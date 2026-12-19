@@ -23,7 +23,7 @@ Die Schaltflächen oben bei den Reglern wählen zwischen zwei Varianten. Beide t
 - **A: Ersatz von Arbeit.** KI ersetzt Arbeit Schritt für Schritt. Arbeitslosigkeit, neue Arbeit, Arbeitszeit, Löhne und der Zuwachs der Wirtschaftsleistung folgen aus eigenen Annahmen je Baustein.
 - **B: Angebot und Nachfrage.** KI und Roboter kommen zur menschlichen Arbeit dazu. Die Wirtschaftsleistung entsteht aus Aufgaben, die Menschen oder Maschinen erledigen (eine Produktionsfunktion mit konstanter Substitutionselastizität, wie in den meisten Modellen der Forschung). Maschinen können fast beliebig viel leisten, deshalb begrenzen die Aufgaben, die noch Menschen brauchen, die Wirtschaftsleistung. Löhne und Stellen ergeben sich aus der Knappheit, mit einer Lohnuntergrenze; die Nachfrage begrenzt den Absatz. Neue Arbeit, Arbeitszeit, Überzahlung und Innovation brauchen hier keine eigenen Annahmen.
 
-In Variante B folgt das Wachstum von Rechenkapazität und Roboterproduktion nicht aus Investitionen, sondern ist eine Annahme. Mit den Ausgangswerten liegt ihr Wachstum am oberen Rand dessen, was die Forschung für möglich hält. Die optimierte Politik gibt es nur in Variante A.
+Mit den Ausgangswerten liegt das Wachstum von Variante B am oberen Rand dessen, was die Forschung für möglich hält. Die optimierte Politik gibt es nur in Variante A.
 
 ## Was das Modell abbildet
 
@@ -35,6 +35,7 @@ Das Modell rechnet in Schritten von einem Zehnteljahr von Anfang 2027 bis 2050.
 | Umsetzung | Folgt der Fähigkeit mit Verzögerung in drei Sektoren: wenig regulierte Privatwirtschaft, regulierte Branchen, öffentlicher Sektor. |
 | Rechenleistung | Begrenzt die gesamte Umsetzung und wächst mit festem Satz. |
 | Kosten der Maschinen | Jährliche Kosten von KI und Robotern je ersetzter Stelle, jedes Jahr sinkend: Ersatz lohnt sich nur unter dem Lohn, die Ausgaben gehen von den Gewinnen ab, der importierte Teil senkt das Nationaleinkommen |
+| Investitionen in Rechenzentren und Roboter | Kapazität folgt aus Investitionen und sinkenden Kosten statt aus festen Wachstumsraten; Österreichs eigene Investitionen in Rechenzentren bestimmen den Inlandsanteil der KI-Leistung |
 | Arbeit mit Menschen | Eine dritte Art der Arbeit (Beratung, Führung, Verkauf, Unterricht, Pflege): Kunden überlassen nur einen Teil davon Maschinen, egal was die KI könnte |
 | Roboter | Eigene Fähigkeit, die an die KI gekoppelt ist, eigene Produktionskapazität, drei Bereiche körperlicher Arbeit. |
 | Arbeitsmarkt | Freigesetzte aus Denkarbeit, körperlicher Arbeit und Export. Mehrnachfrage und Wechsel in andere Arbeit dämpfen. |

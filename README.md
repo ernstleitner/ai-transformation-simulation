@@ -23,7 +23,7 @@ The buttons at the top of the controls choose between two variants. Both share t
 - **A: Replacement of work.** AI replaces work step by step. Unemployment, new work, working hours, wages and the gain in output each follow from the assumptions of their own mechanism.
 - **B: Supply and demand.** AI and robots come on top of human work. Output is produced from tasks done by people or by machines (a production function with constant elasticity of substitution, as in most research models). Machines can become plentiful, so the tasks that still need people limit output. Wages and jobs follow from scarcity, with a wage floor; demand limits what can be sold. New work, working hours, overpayment and innovation need no assumptions of their own here.
 
-In variant B the growth of computing capacity and robot production does not follow from investment but is an assumption. With the default values its growth is at the upper end of what research considers possible. The optimised policy exists only in variant A.
+With the default values the growth of variant B is at the upper end of what research considers possible. The optimised policy exists only in variant A.
 
 ## What the model covers
 
@@ -35,6 +35,7 @@ The model advances in steps of a tenth of a year from the start of 2027 to 2050.
 | Adoption | Follows capability with a delay in three sectors: lightly regulated private sector, regulated industries, public sector. |
 | Computing power | Caps total adoption and grows at a fixed rate. |
 | Cost of machines | Yearly cost of AI and robots per job replaced, falling every year: replacement only pays below the wage, spending comes out of profits, the imported part lowers national income |
+| Investment in data centres and robots | Capacity follows from investment and falling costs instead of fixed growth rates; Austria’s own investment in data centres sets the domestic share of AI services |
 | Work with people | A third kind of work (advice, leadership, sales, teaching, care): customers leave only part of it to machines, whatever AI could do |
 | Robots | Their own capability, coupled to AI, their own production capacity, three areas of physical work. |
 | Labour market | Workers displaced from cognitive work, physical work and exports. Extra demand and moves into other work dampen the effect. |
