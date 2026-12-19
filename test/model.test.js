@@ -778,3 +778,129 @@ test('public debt: the debt of today grows with the existing gap and shrinks rel
   assert.ok(last(surplus.Dn) < p.debt0 && last(surplus.Dt) < last(run(SWITCH.div).Dt));
   assert.ok(Math.min(...run({ ...SWITCH.div, debt0: 0.05, lrate: 0.3 }).Z) < 0, 'interest saved');
 });
+
+// ---------- Variant B: supply and demand ----------
+const runB = (over = {}) => run({ vb: 1, ...over });
+
+test('variant B: all series are finite in every scenario and at the ends of its controls', () => {
+  const cases = [{}, { sig: 0.1 }, { sig: 1 }, { sig: 2 }, { wfl: 0 }, { wfl: 1 }, { mob: 0.05 }, { mob: 1 }, { xmob: 0 }, { xmob: 0.5 }, ALL_OFF,
+    ...PRESETS.map(([, v]) => presetParams(v))];
+  for (const c of cases) {
+    const o = runB(c);
+    assert.equal(o.t.length, 231);
+    for (const [k, v] of Object.entries(o)) {
+      for (const s of Array.isArray(v[0]) ? v : [v]) if (k !== 'brake') assert.ok(all(s, Number.isFinite), `${k} with ${JSON.stringify(c)}`);
+    }
+    assert.ok(all(o.uc, (u) => u >= -EPS && u <= 1) && all(o.up, (u) => u >= -EPS && u <= 1), 'unemployment by kind of work is a share');
+    assert.ok(all(o.A, (a) => a >= -1e-6 && a <= 1), 'total unemployment is a share');
+    assert.ok(all(o.Lv, (v) => v >= -EPS) && all(o.Po, (v) => v >= -EPS), 'profits do not turn negative');
+    assert.ok(all(o.ls, (v) => v > 0 && v < 1), 'the wage share stays between 0 and 1');
+  }
+});
+
+test('variant B: starts from today', () => {
+  const o = runB();
+  near(o.Y[0], 1, 1e-9);
+  near(o.wc[0], 1, EPS);
+  near(o.wp[0], 1, EPS);
+  near(o.uc[0], 0, EPS);
+  near(o.up[0], 0, EPS);
+  near(o.ls[0], 0.58, 1e-9);
+  near(o.A[0], 0, EPS);
+});
+
+test('variant B: its controls have no effect in variant A, and the controls of variant A none in B', () => {
+  assert.deepEqual(run({ sig: 2, wfl: 0, mob: 1, xmob: 0.5 }), run());
+  assert.deepEqual(runB({ eta: 0, hmax: 0, prem: 0, ix: 0, iacc: 0, rho: 0, beta: 3, vac: 0 }), runB());
+  const o = runB();
+  assert.ok(all(o.h, (v) => v === 0) && all(o.NJ, (v) => v === 0) && all(o.In, (v) => v === 0));
+});
+
+test('variant B: the budget identity holds, and debt is the sum of the gaps', () => {
+  const o = runB();
+  for (let i = 0; i < o.t.length; i++) near(o.B[i], o.T[i] + o.L[i] + o.Z[i] - o.R[i] - o.Pc[i] - o.E[i] + o.Div[i], 1e-9, 'budget at ' + i);
+  let d = 0;
+  const p = defaultParams();
+  for (let i = 0; i < o.t.length - 1; i++) d += (o.B[i] + (o.t[i] - 2027 >= p.fyears - 1e-9 ? 0 : p.fin * o.Y[i] / (1 - o.Yl[i])) / o.Y[i]) * o.Y[i] * DT;
+  near(last(o.D) * last(o.Y), d, 1e-6, 'additional debt');
+});
+
+test('variant B: machines add to output, and the tasks that still need people limit it', () => {
+  const o = runB();
+  assert.ok(last(o.Y) > 3 * last(run().Y), 'far more output than in variant A');
+  for (let i = 1; i < o.t.length; i++) assert.ok(o.Y[i] >= o.Yt[i] * 0.97, 'output does not fall far below the trend');
+  assert.ok(last(runB({ Cr0: 0 }).Y) < last(o.Y) / 3, 'without robots physical work is the bottleneck');
+  const p80 = runB(presetParams(PRESETS[3][1]));
+  assert.ok(last(p80.Y) < last(o.Y) * 0.6, 'if AI stays at 80%, the remaining cognitive tasks limit output');
+  assert.ok(last(p80.wc) > last(p80.wp), 'and cognitive work is then the scarce, better-paid kind');
+});
+
+test('variant B: the easier tasks stand in for each other, the higher output and the lower the wage share', () => {
+  const y = [0.2, 0.5, 1, 1.5].map((sig) => runB({ sig }));
+  for (let i = 1; i < y.length; i++) {
+    assert.ok(last(y[i].Y) > last(y[i - 1].Y), 'output');
+    assert.ok(last(y[i].ls) < last(y[i - 1].ls), 'wage share');
+    assert.ok(max(y[i].A) < max(y[i - 1].A), 'peak unemployment');
+  }
+  near(last(runB({ sig: 1 }).Y), last(runB({ sig: 0.9995 }).Y), 1e-9, 'an elasticity of exactly 1 is calculated just below 1');
+});
+
+test('variant B: wages follow from scarcity and never fall below the floor', () => {
+  const o = runB();
+  const p = defaultParams();
+  assert.ok(all(o.wc, (w) => w >= p.wfl - EPS) && all(o.wp, (w) => w >= p.wfl - EPS));
+  assert.ok(Math.min(...o.wc) < 0.9, 'cognitive wages fall first');
+  assert.ok(last(o.wc) > 1.5 && last(o.wp) > last(o.wc), 'later scarce human work is paid more, physical work most');
+  assert.ok(last(o.ls) < o.ls[0] / 2, 'the wage share falls although wages rise');
+  // while people are out of work although firms would hire, the wage is at the floor
+  const i = o.uc.indexOf(max(o.uc));
+  near(o.wc[i], p.wfl, 1e-9);
+});
+
+test('variant B: the wage floor turns falling wages into unemployment', () => {
+  const none = runB({ wfl: 0 }), def = runB(), high = runB({ wfl: 1 });
+  assert.ok(max(none.uc) < 0.01, 'without a floor nobody in cognitive work is unemployed');
+  assert.ok(Math.min(...none.wc) < Math.min(...def.wc), 'the wage falls instead');
+  assert.ok(max(high.A) > max(def.A) && max(def.A) > max(none.A));
+});
+
+test('variant B: hiring pace and moves between kinds of work', () => {
+  assert.ok(max(runB({ mob: 1 }).A) < max(runB({ mob: 0.1 }).A), 'faster hiring lowers the peak of unemployment');
+  const stay = runB({ xmob: 0 }), move = runB({ xmob: 0.5 });
+  assert.ok(last(stay.wp) / last(stay.wc) > last(move.wp) / last(move.wc), 'moves narrow the wage difference');
+  assert.ok(last(move.Y) > last(stay.Y), 'and raise output');
+  near(max(stay.up), 0, 1e-6, 'without moves nobody arrives in physical work looking for a job');
+});
+
+test('variant B: demand limits what supply can sell', () => {
+  const o = runB(), keep = runB({ gsp: 0 }), off = runB(SWITCH.cons);
+  assert.ok(max(o.G) > 0.02, 'a demand gap opens during the changeover');
+  assert.ok(last(keep.Y) < last(o.Y) / 2, 'a state that keeps its surpluses leaves output unsold');
+  assert.ok(max(keep.A) > max(o.A), 'and missing demand costs jobs');
+  assert.ok(all(off.G.slice(1), (g, i) => g <= o.G[i + 1] + EPS));
+});
+
+test('variant B: a shrinking workforce lowers output, export losses cost jobs', () => {
+  assert.ok(last(runB({ demog: 0.01 }).Y) < last(runB({ demog: 0 }).Y));
+  const o = runB(), behind = runB({ fspeed: 0.3 });
+  assert.ok(max(behind.X) > max(o.X), 'if other countries change over faster, more exports are lost');
+  assert.ok(behind.Y[at(o, 2035)] < o.Y[at(o, 2035)] && max(behind.A) > max(o.A), 'which costs output and jobs');
+});
+
+test('variant B: regression snapshot of the default scenario', () => {
+  const o = runB();
+  near(last(o.Y), 20.68, 0.05, 'GDP 2050');
+  near(max(o.A), 0.122, 0.002, 'peak unemployment');
+  near(last(o.wc), 2.93, 0.02, 'cognitive wage');
+  near(last(o.wp), 7.43, 0.03, 'physical wage');
+  near(last(o.ls), 0.19, 0.01, 'wage share');
+});
+
+test('variant A: the wage share and the wages by kind of work are reported too', () => {
+  const o = run();
+  near(o.ls[0], 0.58 * (1 - o.A[0]), 1e-9);
+  assert.ok(last(o.ls) < o.ls[0]);
+  assert.deepEqual(o.wc, o.om);
+  assert.deepEqual(o.wp, o.om);
+  assert.deepEqual(o.uc, o.A);
+});

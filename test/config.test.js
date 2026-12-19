@@ -2,7 +2,7 @@
 // Tests of the control definitions, scenarios and switches.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { CTL, PRESETS, POLICY, SWITCH, defaultParams } = require('../js/config.js');
+const { CTL, PRESETS, POLICY, SWITCH, ONLY, defaultParams } = require('../js/config.js');
 const { LEVERS } = require('../tools/optimize.js');
 
 const items = CTL.flatMap(([, list]) => list);
@@ -63,4 +63,16 @@ test('defaultParams converts percentages and includes every control', () => {
   assert.equal(p.U0, 0.03);
   for (const [id, , , , def, unit] of items) assert.equal(p[id], unit === '%' ? def / 100 : def, id);
   assert.equal(Object.keys(p).length, items.length + 1);
+});
+
+test('variants: groups of one variant exist, and variant B has no policy lever of its own', () => {
+  const keys = CTL.map(([k]) => k);
+  for (const [key, v] of Object.entries(ONLY)) {
+    assert.ok(keys.includes(key), key);
+    assert.ok(v === 0 || v === 1, key);
+  }
+  const onlyB = CTL.filter(([k]) => ONLY[k] === 1).flatMap(([, list]) => list.map((c) => c[0]));
+  assert.deepEqual(onlyB, ['sig', 'wfl', 'mob', 'xmob']);
+  for (const id of onlyB) assert.ok(!LEVERS.includes(id), id);
+  assert.equal(defaultParams().vb, undefined, 'variant A is the default');
 });

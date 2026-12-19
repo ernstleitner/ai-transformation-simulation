@@ -39,6 +39,15 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Capacity today | `C0` | 5% | Rough estimate | Tokens processed worldwide relative to what all cognitive work would need. Uncertain by about a factor of ten. |
 | Expansion per year | `g` | 40% | Judgement call | Combines new data centres and efficiency gains. |
 
+## Production and labour market
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| How well tasks can stand in for each other | `sig` | 0.5 | Judgement call | Research models use values below 1, often around 0.5: tasks depend on each other. There are no measurements for an economy with AI. The value has a strong effect on the result. |
+| Wage floor compared with today | `wfl` | 85% | Rough estimate | Equals the wage without the overpayment of about 15% above the collective agreement, as in variant A. |
+| Pace of hiring | `mob` | 50% | Judgement call | No empirical basis. |
+| Moves between cognitive and physical work | `xmob` | 10% | Judgement call | No empirical basis. Retraining between office work and trades or care takes years. |
+
 ## Labour market
 
 | Control | Id | Starting value | Status | Rationale |

@@ -30,6 +30,9 @@ function setGroup(g,on,open){
   g.state.textContent=isOn?'':T.off;
 }
 const GROUPS=[];
+let VB=0;const VUI={btn:[]};// way of calculating: 0 = variant A, 1 = variant B
+function setVariant(v){VB=v;GROUPS.forEach(g=>g.box.hidden=ONLY[g.key]!=null&&ONLY[g.key]!==VB);VUI.pol.hidden=VB===1;
+  VUI.btn.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===VB)));VUI.hint.textContent=T.variants[VB?'b':'a'][1];}
 const TXT=[];// functions that (re)write language-dependent texts of the controls
 function buildControls(){
   const form=$('controls'),pre=$('presets');
@@ -44,6 +47,11 @@ function buildControls(){
     TXT.push(()=>{b.textContent=T.policy[key][0];b.title=T.policy[key][1];});
     b.addEventListener('click',()=>{for(const k in vals){$(k).value=vals[k];}GROUPS.forEach(g=>setGroup(g,true));update();});pol.append(b);});
   pre.after(pol);
+  // the two ways of calculating
+  const vr=el('div',{class:'presets',id:'variants'}),vl=el('span',{class:'plabel'}),vh=el('p',{class:'vhint',id:'vhint'});TXT.push(()=>vl.textContent=T.variantLabel);vr.append(vl);
+  ['a','b'].forEach((key,i)=>{const b=el('button',{type:'button',id:'variant'+i,'aria-pressed':'false'});TXT.push(()=>b.textContent=T.variants[key][0]);
+    b.addEventListener('click',()=>{setVariant(i);update();});vr.append(b);VUI.btn.push(b);});
+  pre.before(vr,vh);VUI.pol=pol;VUI.hint=vh;
   CTL.forEach(([key,items],gi)=>{
     const sw=SWITCH[key],g={key,open:gi===0};
     g.box=el('div',{class:'grp'});
@@ -84,10 +92,10 @@ function setLang(l){
   for(const e of document.querySelectorAll('[data-i18n-html]'))e.innerHTML=T[e.dataset.i18nHtml];
   for(const id in T.sections){const sec=$(id).closest('section'),[h,sub,aria]=T.sections[id];
     sec.querySelector('h2').textContent=h;sec.querySelector('.sub').textContent=sub;$(id).setAttribute('aria-label',aria+' '+T.arrowKeys);}
-  TXT.forEach(f=>f());update();
+  TXT.forEach(f=>f());setVariant(VB);update();
 }
 function readParams(){
-  const p={U0:.03};
+  const p={U0:.03,vb:VB};
   for(const [key,items] of CTL){
     for(const [id,,,,,unit] of items){
       const v=+$(id).value;$(id+'_o').textContent=fmtCtl(v,unit);p[id]=unit==='%'?v/100:v;}
@@ -154,6 +162,7 @@ function update(){
   const i50=when(.5),i90=when(.9);
   const yr=i=>i==null?T.after2050:String(Math.floor(o.t[i]+1e-9));
   const xm=Math.max(...o.X),ix=o.X.indexOf(xm),xn=Math.min(...o.X),in_=o.X.indexOf(xn),gain=-xn>xm,gp=o.Uf.map((u,i)=>u-o.Us[0][i]);const am=Math.max(...o.A),ia=o.A.indexOf(am),bm=Math.max(...o.B),qm=Math.min(...o.qe),njm=Math.max(...o.NJ),pom=Math.max(...o.Po),idv=o.Div.findIndex(v=>v>1e-4),pmn=Math.min(...o.pen),gmx=Math.max(...o.G);
+  const B=VB===1,gr=o.Y.map((y,i)=>i<10?0:y/o.Y[i-10]-1),grm=Math.max(...gr),ucm=Math.max(...o.uc),upm=Math.max(...o.up);
   const lim=i90==null?n:Math.max(i90,1),cnt={};
   for(let i=0;i<lim;i++)cnt[o.brake[i]]=(cnt[o.brake[i]]||0)+1;
   const top=Object.entries(cnt).filter(e=>e[0]!=='none').sort((a,b)=>b[1]-a[1])[0]||['none',0];
@@ -163,8 +172,8 @@ function update(){
     ON.rob?tile(L.phys,pct(o.Ur[n-1]),L.physSub(pct(o.Fr[n-1]))):tile(L.phys,T.off,L.physOff),
     tile(L.brake,T.brakes[top[0]],L.brakeSub(nf(0).format(top[1]/10),nf(0).format(lim/10))),
     tile(L.unemp,pct(am,1),L.unempSub(Math.floor(o.t[ia]),pct(o.A[n-1],1))),
-    ON.newwork?tile(L.nw,L.nwVal(pct(o.NJ[n-1],1)),L.nwSub(pct(njm,1),Math.floor(o.t[o.NJ.indexOf(njm)]+1e-9))):tile(L.nw,T.off,L.nwOff),
-    !ON.hours?tile(L.hours,T.off,L.hoursOff):tile(L.hours,spct(-o.h[n-1]),o.h[n-1]>0?L.hoursSub(pct(o.Hj[n-1],1),pct(o.h[n-1]*(1-p.hcomp),1)):L.hoursNone),
+    B?tile(L.wcog,spct(o.wc[n-1]-1),L.wSub(pct(ucm,1),Math.floor(o.t[o.uc.indexOf(ucm)]+1e-9))):ON.newwork?tile(L.nw,L.nwVal(pct(o.NJ[n-1],1)),L.nwSub(pct(njm,1),Math.floor(o.t[o.NJ.indexOf(njm)]+1e-9))):tile(L.nw,T.off,L.nwOff),
+    B?tile(L.wphys,spct(o.wp[n-1]-1),L.wSub(pct(upm,1),Math.floor(o.t[o.up.indexOf(upm)]+1e-9))):!ON.hours?tile(L.hours,T.off,L.hoursOff):tile(L.hours,spct(-o.h[n-1]),o.h[n-1]>0?L.hoursSub(pct(o.Hj[n-1],1),pct(o.h[n-1]*(1-p.hcomp),1)):L.hoursNone),
     ON.fund?tile(L.fund,L.ofGdp(pct(o.S[n-1])),L.fundSub(pct(o.P[n-1],1))):tile(L.fund,T.off,L.fundOff),
     tile(L.debt,L.ofGdp((o.Dt[n-1]<-.005?'−':'')+pct(Math.abs(o.Dt[n-1]))),L.debtSub(pct(o.Dt[0]),pct(o.Dn[n-1]))),
     !ON.div?tile(L.div,T.off,L.divOff):tile(L.div,L.ofGdp(pct(o.Div[n-1],1)),idv<0?L.divNone:L.divSub(Math.floor(o.t[idv]+1e-9))),
@@ -173,12 +182,14 @@ function update(){
     !ON.pens?tile(L.pens,T.off,L.pensOff):tile(L.pens,L.pensVal(pct(pmn)),pmn<1-1e-6?L.pensSub(Math.floor(o.t[o.pen.indexOf(pmn)]+1e-9),pct(Math.max(...o.E),1)):L.pensOk(pct(Math.max(...o.E),1))),
     !ON.exp?tile(L.exp,T.off,L.expOff):gain?tile(L.expGain,spct(-xn,1),L.expSub(Math.floor(o.t[in_]),pct(-xn*p.eshare,1))):tile(L.exp,pct(Math.max(0,xm),1),L.expSub(Math.floor(o.t[ix]),pct(Math.max(0,xm)*p.eshare,1))),
     !ON.cons?tile(L.gap,T.off,L.gapOff):tile(L.gap,L.ofGdp(pct(gmx,1)),L.gapSub(Math.floor(o.t[o.G.indexOf(gmx)]),pct(Math.max(...o.Yl),1))),
-    !ON.wage?tile(L.wage,T.off,L.wageOff):tile(L.wage,'−'+pct(1-o.om[n-1],1),L.wageSub(pct(p.prem/(1+p.prem),1))),
-    ON.innov?tile(L.think,L.thinkVal(mult(o.M[n-1])),L.thinkSub(nf(1).format(Math.log2(o.M[n-1])))):tile(L.think,T.off,L.thinkOff),
-    ON.innov?tile(L.inn,L.ofGdp(pct(o.In[n-1],1)),L.innSub(pct(o.Nx[n-1],1),pct(o.IJ[n-1],1))):tile(L.inn,T.off,L.innOff),
+    B?tile(L.lshare,L.ofGdp(pct(o.ls[n-1])),L.lshareSub(pct(o.ls[0]),spct(o.om[n-1]-1))):!ON.wage?tile(L.wage,T.off,L.wageOff):tile(L.wage,'−'+pct(1-o.om[n-1],1),L.wageSub(pct(p.prem/(1+p.prem),1))),
+    B||ON.innov?tile(L.think,L.thinkVal(mult(o.M[n-1])),L.thinkSub(nf(1).format(Math.log2(o.M[n-1])))):tile(L.think,T.off,L.thinkOff),
+    B?tile(L.grow,pct(grm,1),L.growSub(Math.floor(o.t[gr.indexOf(grm)]+1e-9))):ON.innov?tile(L.inn,L.ofGdp(pct(o.In[n-1],1)),L.innSub(pct(o.Nx[n-1],1),pct(o.IJ[n-1],1))):tile(L.inn,T.off,L.innOff),
     ON.nat?tile(L.out,L.outVal(pct(o.fo[n-1])),L.outSub(pct(o.fo[0]),pct(o.Ks[n-1]))):tile(L.out,T.off,L.outOff(pct(o.fo[0]))),
     tile(L.gdp,L.gdpVal(pct(o.Y[n-1]-1)),L.gdpSub(pct(o.Yt[n-1]-1))),
     tile(L.ni,L.gdpVal(pct(o.NI[n-1]-1)),L.niSub(pct(pom,1),Math.floor(o.t[o.Po.indexOf(pom)]+1e-9))));
+  // show or hide sections first: a chart takes its width from the visible page
+  $('c10').closest('section').hidden=!B;$('cR').closest('section').hidden=!ON.rob;$('c7').closest('section').hidden=!ON.exp;$('c9').closest('section').hidden=!ON.cons;
   const s1=[{name:S.F,color:'var(--s2)',v:o.F},{name:S.C,color:'var(--s3)',v:o.C},{name:S.U,color:'var(--s1)',v:o.U,area:true,end:true}];
   const s2=[{name:S.priv,color:'var(--s5)',v:o.Us[0]},{name:S.reg,color:'var(--s6)',v:o.Us[1]},{name:S.pub,color:'var(--s7)',v:o.Us[2]},{name:S.abroad,color:'var(--ink2)',v:o.Uf,dash:true}];
   const sR=[{name:S.Fr,color:'var(--s2)',v:o.Fr},{name:S.Cr,color:'var(--s3)',v:o.Cr},{name:S.U,color:'var(--s1)',v:o.Ur,area:true,end:true}];
@@ -194,21 +205,22 @@ function update(){
   const ym=o.Y[n-1],u5=ym<=2?.4:ym<=4?.8:ym<=10?2:4,idx=v=>nf(0).format(v*100);
   const dm=Math.max(...o.Dt,...o.Dn),s6=[{name:S.Dn,color:'var(--ink2)',v:o.Dn,dash:true},{name:S.D,color:'var(--s8)',v:o.Dt.map(d=>Math.max(0,d)),end:true},{name:S.S,color:'var(--s6)',v:o.S,area:true,end:true}];legend('lg6',s6);
   legend('lg5',s5);
-  chart($('c5'),{t:o.t,series:s5,ymax:Math.ceil(ym*1.05/u5)*u5,fmt:idx,tick:idx,note:i=>[N.innov(pct(o.In[i],1)),N.outflow(pct(o.Po[i],1)),N.foShare(pct(o.fo[i])),N.dc(pct(o.Ks[i])),N.fundInc(pct(o.Fi[i],1))]});
+  chart($('c5'),{t:o.t,series:s5,ymax:Math.ceil(ym*1.05/u5)*u5,fmt:idx,tick:idx,note:i=>[B?N.growth(spct(gr[i],1)):N.innov(pct(o.In[i],1)),N.outflow(pct(o.Po[i],1)),N.foShare(pct(o.fo[i])),N.dc(pct(o.Ks[i])),N.fundInc(pct(o.Fi[i],1))]});
   chart($('c6'),{t:o.t,series:s6,ymax:Math.max(.2,Math.ceil(Math.max(dm,...o.S)*1.1*5)/5),note:i=>[N.interest(mpct(o.Z[i],1)),N.ret(pct(o.ret[i],1)),N.payout(pct(o.P[i],1)),N.addDebt(spct(o.D[i],1))]});
   chart($('c1'),{t:o.t,series:s1,ymax:1,note:i=>[N.brake(T.brakes[o.brake[i]]),N.think(mult(o.M[i]))]});
   chart($('c2'),{t:o.t,series:s2,ymax:1});
-  chart($('c3'),{t:o.t,series:s3,ymax:y3,ref,note:i=>[N.nw(pct(o.NJ[i],1)),N.ij(pct(o.IJ[i],1)),N.hj(pct(o.Hj[i],1)),N.vac(pct(o.V[i],1)),N.gap(pct(o.G[i],1))]});
+  chart($('c3'),{t:o.t,series:s3,ymax:y3,ref,note:i=>B?[N.ucog(pct(o.uc[i],1)),N.uphys(pct(o.up[i],1)),N.gap(pct(o.G[i],1))]:[N.nw(pct(o.NJ[i],1)),N.ij(pct(o.IJ[i],1)),N.hj(pct(o.Hj[i],1)),N.vac(pct(o.V[i],1)),N.gap(pct(o.G[i],1))]});
   legend('lgR',sR);chart($('cR'),{t:o.t,series:sR,ymax:1,note:i=>[N.fab(pct(o.Urs[0][i])),N.build(pct(o.Urs[1][i])),N.care(pct(o.Urs[2][i]))]});
   chart($('c7'),{t:o.t,series:s7,ymin:x7lo,ymax:x7hi,nticks:Math.round((x7hi-x7lo)/xs),fmt:v=>spct(v,1),tick:v=>spct(v),note:i=>[gp[i]<-.005?N.lead(nf(0).format(-gp[i]*100)):N.lag(nf(0).format(Math.max(0,gp[i])*100)),N.loss(spct(-o.X[i]*p.eshare,1))]});
   const s9=[{name:S.G,color:'var(--s5)',v:o.G,area:true,end:true}];
-  chart($('c9'),{t:o.t,series:s9,ymax:Math.max(.04,Math.ceil(gmx*1.15*50)/50),note:i=>[N.sold(pct(Math.max(0,Math.min(1,o.sold[i])))),N.pd(pct(o.Pd[i],1)),N.inc(spct(-o.Hs[i],1)),N.gdpLoss(pct(o.Yl[i],1)),N.wages(pct(1-o.om[i],1))]});
+  chart($('c9'),{t:o.t,series:s9,ymax:Math.max(.04,Math.ceil(gmx*1.15*50)/50),note:i=>[N.sold(pct(Math.max(0,Math.min(1,o.sold[i])))),N.pd(pct(o.Pd[i],1)),N.inc(spct(-o.Hs[i],1)),N.gdpLoss(pct(o.Yl[i],1)),B?N.wavg(spct(o.om[i]-1,1)):N.wages(pct(1-o.om[i],1))]});
   chart($('c4'),{t:o.t,series:s4,ymax:y4,ref:ref4,note:i=>[N.repl(pct(o.T[i],1)),N.levies(pct(o.L[i],1)),N.rev(pct(o.R[i],1)),N.revPub(pct(o.Gs[i],1)),N.revLevy(pct(o.Lv[i],1)),N.revFund(pct(o.P[i],1)),N.int(mpct(o.Z[i],1)),N.divN(pct(o.Div[i],1)),N.baseGap(pct(o.Bn[i],1)),N.pcut(pct(o.Pc[i],1)),N.cuts(pct(o.E[i],1))]});
-  $('cR').closest('section').hidden=!ON.rob;$('c7').closest('section').hidden=!ON.exp;$('c9').closest('section').hidden=!ON.cons;
+  const s10=[{name:S.wc,color:'var(--s1)',v:o.wc,end:true},{name:S.wp,color:'var(--s4)',v:o.wp,end:true}],wm=Math.max(...o.wc,...o.wp),u10=wm<=2?.5:wm<=4?1:wm<=10?2:wm<=20?5:Math.ceil(wm/40)*10;
+  legend('lg10',s10);chart($('c10'),{t:o.t,series:s10,ymax:Math.ceil(wm*1.05/u10)*u10,fmt:idx,tick:idx,note:i=>[N.ls(pct(o.ls[i])),N.ucog(pct(o.uc[i],1)),N.uphys(pct(o.up[i],1))]});
   const tb=$('tbl');tb.replaceChildren();
   const hr=el('tr');T.cols.forEach(h=>hr.append(el('th',{scope:'col'},h)));tb.append(hr);
   YEARS.forEach((y,k)=>{const i=k*10,tr=el('tr');
-    [String(y),pct(o.F[i]),pct(o.C[i]),pct(o.U[i]),pct(o.Us[0][i]),pct(o.Us[1][i]),pct(o.Us[2][i]),pct(o.Uf[i]),pct(o.Fr[i]),pct(o.Ur[i]),spct(-o.X[i],1),pct(o.A[i],1),pct(o.NJ[i],1),spct(-o.h[i]),pct(o.G[i],1),pct(1-o.om[i],1),pct(o.Lv[i],1),pct(o.qe[i]),pct(o.pen[i]),pct(o.B[i],1),mpct(o.Z[i],1),pct(o.Div[i],1),pct(o.Dt[i]),pct(o.S[i]),pct(o.P[i],1),pct(o.Po[i],1),mult(o.M[i]),pct(o.In[i],1),nf(0).format(o.Y[i]*100),nf(0).format(o.NI[i]*100),T.brakes[o.brake[i]]].forEach(c=>tr.append(el('td',null,c)));tb.append(tr);});
+    [String(y),pct(o.F[i]),pct(o.C[i]),pct(o.U[i]),pct(o.Us[0][i]),pct(o.Us[1][i]),pct(o.Us[2][i]),pct(o.Uf[i]),pct(o.Fr[i]),pct(o.Ur[i]),spct(-o.X[i],1),pct(o.A[i],1),pct(o.NJ[i],1),spct(-o.h[i]),pct(o.G[i],1),mpct(1-o.om[i],1),nf(0).format(o.wc[i]*100),nf(0).format(o.wp[i]*100),pct(o.Lv[i],1),pct(o.qe[i]),pct(o.pen[i]),pct(o.B[i],1),mpct(o.Z[i],1),pct(o.Div[i],1),pct(o.Dt[i]),pct(o.S[i]),pct(o.P[i],1),pct(o.Po[i],1),mult(o.M[i]),pct(o.In[i],1),nf(0).format(o.Y[i]*100),nf(0).format(o.NI[i]*100),T.brakes[o.brake[i]]].forEach(c=>tr.append(el('td',null,c)));tb.append(tr);});
 }
 buildControls();
 for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>{setLang(b.dataset.lang);try{history.replaceState(null,'','#'+b.dataset.lang);}catch(e){}});

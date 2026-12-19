@@ -44,6 +44,7 @@ for (const lang of ['de', 'en']) {
     }
     assert.equal(Object.keys(T.ctl).length, ids.length);
     for (const [key] of PRESETS) assert.ok(T.presets[key], key);
+    for (const key of ['a', 'b']) assert.ok(T.variants[key][0] && T.variants[key][1].length > 80, key);
     for (const [key] of POLICY) assert.ok(T.policy[key][0] && T.policy[key][1], key);
     assert.equal(Object.keys(T.policy).length, POLICY.length);
     assert.equal(new Set(Object.values(T.ctl).map((c) => c[0])).size >= ids.length - 2, true, 'labels are distinct');
@@ -51,8 +52,8 @@ for (const lang of ['de', 'en']) {
 
   test(`${lang}: brakes, table columns and chart sections are complete`, () => {
     for (const b of ['levy', 'compute', 'politics', 'demand', 'immature', 'sectors', 'none']) assert.ok(T.brakes[b], b);
-    assert.equal(T.cols.length, 31);
-    for (const id of ['c1', 'c2', 'cR', 'c7', 'c3', 'c9', 'c4', 'c6', 'c5']) assert.equal(T.sections[id].length, 3, id);
+    assert.equal(T.cols.length, 33);
+    for (const id of ['c1', 'c2', 'cR', 'c7', 'c3', 'c10', 'c9', 'c4', 'c6', 'c5']) assert.equal(T.sections[id].length, 3, id);
   });
 
   test(`${lang}: no text is empty and every text function returns a string`, () => {
@@ -82,7 +83,7 @@ for (const lang of ['de', 'en']) {
       }
       assert.ok(!/<script|on\w+=/i.test(html));
     }
-    assert.equal((T.model.match(/<li>/g) || []).length, 23);
+    assert.equal((T.model.match(/<li>/g) || []).length, 24);
   });
 }
 

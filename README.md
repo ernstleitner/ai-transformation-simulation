@@ -16,6 +16,15 @@ Two buttons under “Optimised policy” set the levers that politics can decide
 
 To host it publicly with GitHub Pages, choose the main branch as the source under “Pages” in the repository settings.
 
+### Two ways of calculating
+
+The buttons at the top of the controls choose between two variants. Both share the path of adoption, the public budget, demand, exports and the profit outflow.
+
+- **A: Replacement of work.** AI replaces work step by step. Unemployment, new work, working hours, wages and the gain in output each follow from the assumptions of their own mechanism.
+- **B: Supply and demand.** AI and robots come on top of human work. Output is produced from tasks done by people or by machines (a production function with constant elasticity of substitution, as in most research models). Machines can become plentiful, so the tasks that still need people limit output. Wages and jobs follow from scarcity, with a wage floor; demand limits what can be sold. New work, working hours, overpayment and innovation need no assumptions of their own here.
+
+Variant B does not contain that data centres and robots cost money and have to be financed first. With the default values its growth is therefore at the upper end of what research considers possible. The optimised policy exists only in variant A.
+
 ## What the model covers
 
 The model advances in steps of a tenth of a year from the start of 2027 to 2050.

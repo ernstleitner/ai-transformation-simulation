@@ -4,7 +4,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { CTL, SWITCH, PRESETS, POLICY } = require('../../js/config.js');
+const { CTL, SWITCH, PRESETS, POLICY, ONLY } = require('../../js/config.js');
 const { I18N } = require('../../js/i18n.js');
 
 let chromium;
@@ -37,10 +37,10 @@ for (const lang of ['de', 'en']) {
     assert.equal(await page.innerText('h1'), 'AI Transformation Simulation');
     assert.equal(await page.innerText('header .tag'), T.tagline);
     assert.equal((await tiles(page)).length, 21);
-    assert.equal(await page.locator('.plot svg').count(), 9);
+    assert.equal(await page.locator('.plot svg').count(), 10);
     assert.equal(await page.locator('#tbl tr').count(), 25);
     assert.equal(await page.locator('#tbl th').count(), T.cols.length);
-    assert.equal(await page.locator('.model li').count(), 23);
+    assert.equal(await page.locator('.model li').count(), 24);
     assert.equal(await page.locator('.grp').count(), CTL.length);
     assert.equal(await page.locator('.sw').count(), Object.keys(SWITCH).length);
     assert.equal(await page.locator('input[type=range]').count(), CTL.reduce((s, [, l]) => s + l.length, 0));
@@ -54,6 +54,7 @@ for (const lang of ['de', 'en']) {
     const { page, errors, close } = await open(lang);
     for (const [key] of CTL) {
       const [name, what, why] = I18N[lang].groups[key];
+      await page.click(ONLY[key] === 1 ? '#variant1' : '#variant0'); // a group of one variant is only shown there
       const btn = page.locator('#info_' + key), panel = page.locator('#infob_' + key);
       assert.equal(await panel.isVisible(), false, key);
       assert.equal(await btn.getAttribute('aria-label'), I18N[lang].infoBtn(name));
@@ -230,6 +231,38 @@ test('groups: open and close with the header button', opts, async () => {
   await close();
 });
 
+test('variants: B swaps the groups, tiles and the wage chart, and A comes back unchanged', opts, async () => {
+  const { page, errors, close } = await open('en');
+  const L = I18N.en.tiles;
+  const start = await tiles(page);
+  assert.equal(await page.getAttribute('#variant0', 'aria-pressed'), 'true');
+  assert.equal(await page.locator('#c10').isVisible(), false);
+  assert.equal(await page.locator('#sig').count(), 1);
+  assert.equal(await page.locator('#info_prod').isVisible(), false);
+  await page.click('#variant1');
+  assert.equal(await page.getAttribute('#variant1', 'aria-pressed'), 'true');
+  assert.equal(await page.getAttribute('#variant0', 'aria-pressed'), 'false');
+  assert.equal(await page.innerText('#vhint'), I18N.en.variants.b[1]);
+  assert.equal(await page.locator('#c10').isVisible(), true);
+  assert.equal(await page.locator('#info_prod').isVisible(), true);
+  for (const key of ['labour', 'newwork', 'hours', 'wage', 'innov']) assert.equal(await page.locator('#info_' + key).isVisible(), false, key);
+  assert.equal(await page.locator('#policies').isVisible(), false);
+  const b = await tiles(page);
+  assert.equal(b.length, 21);
+  for (const key of ['wcog', 'wphys', 'lshare', 'grow']) assert.ok(b.some((t) => t.startsWith(L[key] + ' |')), key);
+  assert.ok(!b.some((t) => t.startsWith(L.nw + ' |')));
+  const box = await page.locator('#c10 svg').boundingBox();
+  assert.ok(box.width > 400, 'the wage chart is drawn at full width');
+  await page.click('#grp' + CTL.findIndex(([k]) => k === 'prod'));
+  await setRange(page, 'sig', 1.5);
+  assert.notDeepEqual(await tiles(page), b);
+  await page.click('#variant0');
+  assert.deepEqual(await tiles(page), start, 'the controls of variant B do not change variant A');
+  assert.equal(await page.locator('#policies').isVisible(), true);
+  assert.deepEqual(errors, []);
+  await close();
+});
+
 test('charts: the keyboard moves the crosshair and shows a tooltip', opts, async () => {
   const { page, errors, close } = await open('en');
   await page.focus('#c1');
@@ -253,7 +286,7 @@ test('layout: works on a phone and in dark mode without horizontal scrolling', o
     const { page, errors, close } = await open('de', context);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     assert.ok(wide <= 1, 'page is wider than the screen by ' + wide);
-    assert.equal(await page.locator('.plot svg').count(), 9);
+    assert.equal(await page.locator('.plot svg').count(), 10);
     assert.deepEqual(errors, []);
     await close();
   }

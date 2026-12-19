@@ -16,6 +16,15 @@ Zwei Schaltflächen unter „Optimierte Politik“ stellen die Hebel, über die 
 
 Über GitHub Pages lässt sich die Seite öffentlich bereitstellen: in den Einstellungen des Repositorys unter „Pages“ den Hauptzweig als Quelle wählen.
 
+### Zwei Rechenwege
+
+Die Schaltflächen oben bei den Reglern wählen zwischen zwei Varianten. Beide teilen den Verlauf der Umsetzung, den Staatshaushalt, die Nachfrage, den Export und den Gewinnabfluss.
+
+- **A: Ersatz von Arbeit.** KI ersetzt Arbeit Schritt für Schritt. Arbeitslosigkeit, neue Arbeit, Arbeitszeit, Löhne und der Zuwachs der Wirtschaftsleistung folgen aus eigenen Annahmen je Baustein.
+- **B: Angebot und Nachfrage.** KI und Roboter kommen zur menschlichen Arbeit dazu. Die Wirtschaftsleistung entsteht aus Aufgaben, die Menschen oder Maschinen erledigen (eine Produktionsfunktion mit konstanter Substitutionselastizität, wie in den meisten Modellen der Forschung). Maschinen können fast beliebig viel leisten, deshalb begrenzen die Aufgaben, die noch Menschen brauchen, die Wirtschaftsleistung. Löhne und Stellen ergeben sich aus der Knappheit, mit einer Lohnuntergrenze; die Nachfrage begrenzt den Absatz. Neue Arbeit, Arbeitszeit, Überzahlung und Innovation brauchen hier keine eigenen Annahmen.
+
+Variante B enthält nicht, dass Rechenzentren und Roboter Geld kosten und erst finanziert werden müssen. Mit den Ausgangswerten liegt ihr Wachstum deshalb am oberen Rand dessen, was die Forschung für möglich hält. Die optimierte Politik gibt es nur in Variante A.
+
 ## Was das Modell abbildet
 
 Das Modell rechnet in Schritten von einem Zehnteljahr von Anfang 2027 bis 2050.

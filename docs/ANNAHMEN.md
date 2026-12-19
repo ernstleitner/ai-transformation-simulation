@@ -39,6 +39,15 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Kapazität heute | `C0` | 5 % | Überschlag | Weltweit verarbeitete Tokens im Verhältnis zum Bedarf für alle Denkarbeit. Um etwa den Faktor zehn unsicher. |
 | Ausbau pro Jahr | `g` | 40 % | Setzung | Fasst Zubau an Rechenzentren und Effizienzgewinne zusammen. |
 
+## Produktion und Arbeitsmarkt
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Ersetzbarkeit der Aufgaben untereinander | `sig` | 0,5 | Setzung | Modelle der Forschung setzen Werte unter 1 an, oft um 0,5: Aufgaben sind aufeinander angewiesen. Messwerte für eine Wirtschaft mit KI gibt es nicht. Der Wert entscheidet stark über das Ergebnis. |
+| Lohnuntergrenze gegenüber heute | `wfl` | 85 % | Überschlag | Entspricht dem Lohn ohne die Überzahlung von rund 15 % über dem Kollektivvertrag, wie in Variante A. |
+| Tempo der Neueinstellungen | `mob` | 50 % | Setzung | Keine empirische Grundlage. |
+| Wechsel zwischen Denkarbeit und körperlicher Arbeit | `xmob` | 10 % | Setzung | Keine empirische Grundlage. Umschulung zwischen Büro und Handwerk oder Pflege dauert Jahre. |
+
 ## Arbeitsmarkt
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
