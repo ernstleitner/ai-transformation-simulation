@@ -47,7 +47,7 @@ test('structure: the model is deterministic and does not change its input', () =
 });
 
 test('structure: brake codes are from the known set', () => {
-  const known = new Set(['levy', 'compute', 'politics', 'demand', 'immature', 'sectors', 'none']);
+  const known = new Set(['cost', 'levy', 'compute', 'politics', 'demand', 'immature', 'sectors', 'none']);
   for (const over of [{}, ALL_OFF, { F0: 1, F1: 1, Fm: 1, F2: 1, half: 0, C0: 1 }]) {
     assert.ok(all(run(over).brake, (b) => known.has(b)));
   }
@@ -476,38 +476,39 @@ test('regression: key results of the default scenario', () => {
   assert.equal(Math.floor(o.t[half] + 1e-9), 2035);
   near(last(o.U), 0.940, 0.005, 'cognitive work replaced');
   near(last(o.Uh), 0.181, 0.003, 'work with people replaced');
-  near(last(o.Ur), 0.734, 0.005, 'physical work replaced');
+  near(last(o.Ur), 0.715, 0.005, 'physical work replaced');
   near(last(o.M), 115, 2, 'thinking power');
-  near(max(o.A), 0.169, 0.001, 'peak unemployment');
+  near(max(o.A), 0.164, 0.001, 'peak unemployment');
   near(last(o.h), 0.2, 1e-9, 'working hours');
-  near(last(o.Hj), 0.092, 0.001, 'jobs from shorter hours');
-  near(last(o.NJ), 0.118, 0.001, 'new work');
+  near(last(o.Hj), 0.093, 0.001, 'jobs from shorter hours');
+  near(last(o.NJ), 0.116, 0.001, 'new work');
   near(Math.min(...o.qe), 0.55, 1e-9, 'lowest wage replacement');
   near(Math.min(...o.pen), 1, 1e-9, 'lowest pensions');
   near(last(o.Gs), 0.015, 0.001, 'saved wages of the state');
   near(last(o.Lv), 0.020, 0.001, 'automation levy');
   near(last(o.S), 0.107, 0.005, 'fund');
-  near(max(o.D), 0.036, 0.005, 'peak additional debt');
-  near(last(o.D), -0.116, 0.01, 'additional debt');
-  near(last(o.Dt), 0.462, 0.01, 'public debt');
+  near(max(o.D), 0.044, 0.005, 'peak additional debt');
+  near(last(o.D), -0.110, 0.01, 'additional debt');
+  near(last(o.Dt), 0.472, 0.01, 'public debt');
   near(last(o.Dn), 1.058, 0.01, 'public debt without AI');
   near(last(o.Div), 0.076, 0.003, 'payout to households');
   near(last(o.In), 0.138, 0.002, 'new products and markets');
   near(last(o.IJ), 0.032, 0.001, 'jobs in young markets');
   near(last(o.fo), 0.033, 0.002, 'foreign share of profits');
-  near(max(o.Po), 0.029, 0.002, 'peak outflow');
-  near(last(o.NI) - 1, 1.28, 0.01, 'national income');
-  near(max(o.X), 0.070, 0.001, 'export loss');
-  near(max(o.G), 0.039, 0.002, 'demand gap');
+  near(max(o.Po), 0.0275, 0.002, 'peak outflow');
+  near(last(o.NI) - 1, 1.265, 0.01, 'national income');
+  near(max(o.X), 0.075, 0.001, 'export loss');
+  near(max(o.G), 0.043, 0.002, 'demand gap');
   near(1 - last(o.om), 0.127, 0.001, 'wage decline');
-  near(last(o.Y) - 1, 1.30, 0.01, 'GDP');
+  near(last(o.Y) - 1, 1.285, 0.01, 'GDP');
+  near(max(o.Mc), 0.0064, 0.0005, 'peak spending on machines');
 });
 
 test('thinking power: switched off, computing capacity beyond human level achieves nothing', () => {
   const o = run(SWITCH.innov);
   assert.ok(all(o.In, (v) => v === 0) && all(o.IJ, (v) => v === 0) && all(o.Nx, (v) => v === 0));
-  near(last(o.Y) - 1, 0.94, 0.01, 'GDP without the mechanism');
-  near(max(o.A), 0.191, 0.001, 'unemployment');
+  near(last(o.Y) - 1, 0.93, 0.01, 'GDP without the mechanism');
+  near(max(o.A), 0.184, 0.001, 'unemployment');
   assert.ok(last(o.M) > 100, 'the thinking power is still reported');
 });
 
@@ -634,10 +635,10 @@ test('outflow: more domestic data centres keep more profit, revenue and income a
 test('outflow: national income is GDP minus the outflow plus the returns of the fund', () => {
   for (const o of [run(), run(SWITCH.nat), run(ALL_OFF)]) {
     near(o.NI[0], 1, EPS);
-    o.NI.forEach((v, i) => near(v, o.Y[i] * (1 - o.Po[i] + o.Fi[i]), 1e-9));
+    o.NI.forEach((v, i) => near(v, o.Y[i] * (1 - o.Po[i] - o.Mi[i] + o.Fi[i]), 1e-9));
     assert.ok(all(o.Po, (v) => v >= 0) && all(o.Fi, (v) => v >= 0));
   }
-  const noFund = run({ ...SWITCH.fund, ...SWITCH.nat });
+  const noFund = run({ ...SWITCH.fund, ...SWITCH.nat, ...SWITCH.inv });
   assert.ok(noFund.NI.every((v, i) => v <= noFund.Y[i] + EPS), 'without a fund national income cannot exceed GDP');
   assert.ok(last(noFund.NI) < 0.9 * last(noFund.Y));
 });
@@ -659,13 +660,13 @@ test('outflow: extreme settings stay within bounds', () => {
 
 test('regression: key results without the automation levy', () => {
   const o = noLevy();
-  near(last(o.U), 0.856, 0.005, 'cognitive work replaced');
-  near(max(o.A), 0.228, 0.002, 'peak unemployment');
+  near(last(o.U), 0.859, 0.005, 'cognitive work replaced');
+  near(max(o.A), 0.222, 0.002, 'peak unemployment');
   near(Math.min(...o.qe), 0.4, 0.002, 'lowest wage replacement');
-  near(Math.min(...o.pen), 0.699, 0.005, 'lowest pensions');
+  near(Math.min(...o.pen), 0.704, 0.005, 'lowest pensions');
   near(last(o.D), 0.265, 0.01, 'additional debt');
-  near(max(o.G), 0.237, 0.005, 'demand gap');
-  near(last(o.Y) - 1, 0.51, 0.01, 'GDP');
+  near(max(o.G), 0.235, 0.005, 'demand gap');
+  near(last(o.Y) - 1, 0.50, 0.01, 'GDP');
 });
 
 test('regression: key results with all mechanisms switched off', () => {
@@ -680,7 +681,7 @@ test('regression: key results with all mechanisms switched off', () => {
 test('policy scenarios: each one beats the starting values and the other scenario on its own goal', () => {
   const base = stats({});
   const [ni, un] = POLICY.map(([, vals]) => stats(vals));
-  near(ni.income, 1.60, 0.01, 'highest national income');
+  near(ni.income, 1.587, 0.01, 'highest national income');
   near(un.unemployment, 0.045, 0.002, 'lowest peak unemployment');
   assert.ok(ni.income > base.income + 0.3 && ni.income > un.income);
   assert.ok(un.unemployment < base.unemployment - 0.1 && un.unemployment < ni.unemployment);
@@ -892,13 +893,14 @@ test('variant B: a shrinking workforce lowers output, export losses cost jobs', 
 
 test('variant B: regression snapshot of the default scenario', () => {
   const o = runB();
-  near(last(o.Y), 8.87, 0.03, 'GDP 2050');
+  near(last(o.Y), 8.74, 0.03, 'GDP 2050');
   near(max(o.A), 0.093, 0.002, 'peak unemployment');
-  near(last(o.wc), 1.77, 0.02, 'cognitive wage');
-  near(last(o.wp), 3.36, 0.03, 'physical wage');
+  near(last(o.wc), 1.78, 0.02, 'cognitive wage');
+  near(last(o.wp), 3.40, 0.03, 'physical wage');
   near(last(o.wh), 8.65, 0.05, 'wage for work with people');
-  near(last(o.ls), 0.44, 0.01, 'wage share');
-  near(last(runB(SWITCH.ppl).Y), 20.68, 0.05, 'GDP 2050 without work with people');
+  near(last(o.ls), 0.45, 0.01, 'wage share');
+  near(last(runB({ ...SWITCH.ppl, ...SWITCH.inv }).Y), 20.68, 0.05, 'GDP 2050 without work with people and without machine costs');
+  near(last(runB(SWITCH.inv).Y), 8.87, 0.03, 'GDP 2050 without machine costs');
 });
 
 test('variant A: the wage share and the wages by kind of work are reported too', () => {
@@ -942,4 +944,63 @@ test('work with people: in variant B it becomes the bottleneck and the best-paid
   assert.ok(last(def.wh) > 2 * last(def.wp), 'its wage rises most');
   assert.ok(max(def.uh) > 0.02, 'people who move there take time to find a job');
   assert.ok(all(def.wh, (w) => w >= defaultParams().wfl - EPS));
+});
+
+// ---------- Cost of machines ----------
+test('cost of machines: unit costs fall every year at the chosen rate', () => {
+  const p = defaultParams();
+  for (const o of [run(), runB()]) {
+    near(o.cc[0], p.kc0, EPS);
+    near(o.cr[0], p.kr0, EPS);
+    near(o.cc[at(o, 2037)], p.kc0 * Math.pow(1 - p.kcf, 10), 1e-9);
+    near(o.cr[at(o, 2037)], p.kr0 * Math.pow(1 - p.krf, 10), 1e-9);
+    assert.equal(o.Mc[0], 0, 'only spending above today is counted');
+    assert.ok(all(o.Mc, (v) => v >= 0) && o.Mi.every((v, i) => v >= -EPS && v <= o.Mc[i] + EPS), 'the imported part is part of the spending');
+    assert.ok(max(o.Mc) > 0.003);
+  }
+});
+
+test('cost of machines: switched off, machines are free and nothing else changes its meaning', () => {
+  for (const f of [run, runB]) {
+    const off = f(SWITCH.inv);
+    assert.ok(all(off.Mc, (v) => v === 0) && all(off.Mi, (v) => v === 0));
+    assert.deepEqual(f({ ...SWITCH.inv, kcf: 0, krf: 0, krimp: 0 }).Y, off.Y, 'without costs their decline and import share do not matter');
+  }
+});
+
+test('cost of machines: replacement only pays below the wage', () => {
+  const off = run(SWITCH.inv), def = run(), dear = run({ kr0: 1.5 });
+  assert.ok(def.Ur[at(def, 2035)] < off.Ur[at(off, 2035)] && dear.Ur[at(dear, 2035)] < def.Ur[at(def, 2035)] / 2, 'expensive robots come later');
+  assert.ok(all(run({ kr0: 2, krf: 0 }).Ur, (v) => v === 0), 'a robot that stays dearer than a person replaces nobody');
+  const noAi = run({ kc0: 1, kcf: 0 });
+  near(last(noAi.U), 0.03, 1e-9, 'AI at the price of the wage replaces nobody');
+  assert.ok(noAi.brake.includes('cost'), 'and the brake is reported');
+  assert.ok(max(run({ kc0: 1, kcf: 0, fspeed: 1, lrate: 0, ...SWITCH.rob }).X) < 1e-9, 'the same costs apply abroad, so no exports are lost');
+});
+
+test('cost of machines: slower cost declines mean more spending, less income and more imports', () => {
+  for (const f of [run, runB]) {
+    const def = f(), slow = f({ kcf: 0.1, krf: 0.04 });
+    assert.ok(last(slow.Mc) > 2 * last(def.Mc), 'spending');
+    assert.ok(last(slow.NI) < last(def.NI) && last(slow.Y) < last(def.Y), 'income and output');
+    assert.ok(last(slow.Mi) > last(def.Mi), 'imports');
+  }
+  assert.ok(last(runB({ kcf: 0.1, krf: 0.04 }).Mc) > 0.05, 'in variant B this ties up several per cent of GDP');
+});
+
+test('cost of machines: the imported part lowers national income, the rest is demand at home', () => {
+  const home = run({ krimp: 0, kdomT: 1, kdom: 1, kleak: 0 }), abroad = run({ krimp: 1, kdomT: 0, kdom: 0 });
+  assert.ok(all(home.Mi, (v) => Math.abs(v) < EPS));
+  abroad.Mi.forEach((v, i) => near(v, abroad.Mc[i], 1e-9));
+  const a = run({ krimp: 0 }), b = run({ krimp: 1 });
+  assert.ok(max(a.G) < max(b.G), 'robots built at home fill part of the demand gap');
+  assert.ok(last(a.NI) > last(b.NI));
+});
+
+test('cost of machines: in variant B firms buy machines only while one more pays for itself', () => {
+  const cheap = runB(), dear = runB({ kcf: 0, krf: 0 });
+  assert.ok(last(dear.Y) < last(cheap.Y) * 0.8, 'machines that stay expensive stay scarce');
+  assert.ok(last(dear.Mc) > last(cheap.Mc));
+  // profits never turn negative, even when today's machines cost more than they bring
+  for (const o of [run({ kc0: 1, kcf: -0.2 }), runB({ kc0: 1, kcf: -0.2 })]) assert.ok(all(o.Lv, (v) => v >= 0) && all(o.Y, Number.isFinite));
 });

@@ -174,6 +174,16 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Delay in factories and logistics | `tr` | 4 years | Judgement call | No empirical basis. |
 | Cost advantage of robots in exports | `eadvR` | 25% | Judgement call | No empirical basis. |
 
+## Cost of machines
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Cost of AI per job replaced today | `kc0` | 20% | Rough estimate | A rough estimate without a source, in line with the share of 20% in the labour market mechanism. The cost depends strongly on how much computing a task needs. |
+| Cost decline of AI per year | `kcf` | 30% | From memory, not verified | The price per unit of computing has fallen much faster in recent years; in return, more demanding tasks need more of it. 30% is a cautious judgement call. |
+| Cost of a robot per job replaced today | `kr0` | 70% | Rough estimate | A rough estimate without a source for a versatile robot including maintenance and energy, spread over its lifetime. Uncertain by a factor of two. |
+| Cost decline of robots per year | `krf` | 12% | Judgement call | Based on industrial learning curves: costs fall by a fixed share with every doubling of units produced. Not a measurement for versatile robots. |
+| Import share of robots | `krimp` | 70% | Rough estimate | A rough estimate: Austria builds machinery and components, but hardly any versatile robots. |
+
 ## Work with people
 
 | Control | Id | Starting value | Status | Rationale |

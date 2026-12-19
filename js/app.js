@@ -11,6 +11,7 @@ const nf=d=>new Intl.NumberFormat(T.locale,{minimumFractionDigits:d,maximumFract
 const pct=(x,d=0)=>nf(d).format(x*100)+T.pctSign;
 const spct=(x,d=0)=>{const r=Math.abs(x*100)<.5*Math.pow(10,-d)?0:x;return (r>0?'+':r<0?'−':'')+pct(Math.abs(r),d);};// signed, for gains and losses
 const mpct=(x,d=0)=>(x<-.5*Math.pow(10,-d-2)?'−':'')+pct(Math.abs(x),d);// may be negative
+const small=v=>v<.0005?'<'+pct(.001,1):pct(v,v<.0095?1:0);// a share that may be tiny
 const mult=v=>nf(v<10?1:0).format(v);// a multiple of today's level
 const $=id=>document.getElementById(id);
 function el(tag,attrs,text){const e=document.createElement(tag);for(const k in attrs||{})e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
@@ -187,6 +188,7 @@ function update(){
     B||ON.innov?tile(L.think,L.thinkVal(mult(o.M[n-1])),L.thinkSub(nf(1).format(Math.log2(o.M[n-1])))):tile(L.think,T.off,L.thinkOff),
     B?tile(L.grow,pct(grm,1),L.growSub(Math.floor(o.t[gr.indexOf(grm)]+1e-9))):ON.innov?tile(L.inn,L.ofGdp(pct(o.In[n-1],1)),L.innSub(pct(o.Nx[n-1],1),pct(o.IJ[n-1],1))):tile(L.inn,T.off,L.innOff),
     ON.nat?tile(L.out,L.outVal(pct(o.fo[n-1])),L.outSub(pct(o.fo[0]),pct(o.Ks[n-1]))):tile(L.out,T.off,L.outOff(pct(o.fo[0]))),
+    ON.inv?tile(L.mach,L.ofGdp(pct(o.Mc[n-1],1)),L.machSub(pct(o.Mi[n-1],1),small(o.cc[n-1]),small(o.cr[n-1]))):tile(L.mach,T.off,L.machOff),
     tile(L.gdp,L.gdpVal(pct(o.Y[n-1]-1)),L.gdpSub(pct(o.Yt[n-1]-1))),
     tile(L.ni,L.gdpVal(pct(o.NI[n-1]-1)),L.niSub(pct(pom,1),Math.floor(o.t[o.Po.indexOf(pom)]+1e-9))));
   // show or hide sections first: a chart takes its width from the visible page
@@ -206,7 +208,7 @@ function update(){
   const ym=o.Y[n-1],u5=ym<=2?.4:ym<=4?.8:ym<=10?2:4,idx=v=>nf(0).format(v*100);
   const dm=Math.max(...o.Dt,...o.Dn),s6=[{name:S.Dn,color:'var(--ink2)',v:o.Dn,dash:true},{name:S.D,color:'var(--s8)',v:o.Dt.map(d=>Math.max(0,d)),end:true},{name:S.S,color:'var(--s6)',v:o.S,area:true,end:true}];legend('lg6',s6);
   legend('lg5',s5);
-  chart($('c5'),{t:o.t,series:s5,ymax:Math.ceil(ym*1.05/u5)*u5,fmt:idx,tick:idx,note:i=>[B?N.growth(spct(gr[i],1)):N.innov(pct(o.In[i],1)),N.outflow(pct(o.Po[i],1)),N.foShare(pct(o.fo[i])),N.dc(pct(o.Ks[i])),N.fundInc(pct(o.Fi[i],1))]});
+  chart($('c5'),{t:o.t,series:s5,ymax:Math.ceil(ym*1.05/u5)*u5,fmt:idx,tick:idx,note:i=>[B?N.growth(spct(gr[i],1)):N.innov(pct(o.In[i],1)),N.outflow(pct(o.Po[i],1)),N.foShare(pct(o.fo[i])),N.dc(pct(o.Ks[i])),N.fundInc(pct(o.Fi[i],1)),N.mach(pct(o.Mc[i],1)),N.machImp(pct(o.Mi[i],1))]});
   chart($('c6'),{t:o.t,series:s6,ymax:Math.max(.2,Math.ceil(Math.max(dm,...o.S)*1.1*5)/5),note:i=>[N.interest(mpct(o.Z[i],1)),N.ret(pct(o.ret[i],1)),N.payout(pct(o.P[i],1)),N.addDebt(spct(o.D[i],1))]});
   chart($('c1'),{t:o.t,series:s1,ymax:1,note:i=>[N.brake(T.brakes[o.brake[i]]),N.think(mult(o.M[i]))]});
   chart($('c2'),{t:o.t,series:s2,ymax:1});
@@ -222,7 +224,7 @@ function update(){
   const tb=$('tbl');tb.replaceChildren();
   const hr=el('tr');T.cols.forEach(h=>hr.append(el('th',{scope:'col'},h)));tb.append(hr);
   YEARS.forEach((y,k)=>{const i=k*10,tr=el('tr');
-    [String(y),pct(o.F[i]),pct(o.C[i]),pct(o.U[i]),pct(o.Us[0][i]),pct(o.Us[1][i]),pct(o.Us[2][i]),pct(o.Uf[i]),pct(o.Fr[i]),pct(o.Ur[i]),pct(o.Uh[i]),spct(-o.X[i],1),pct(o.A[i],1),pct(o.NJ[i],1),spct(-o.h[i]),pct(o.G[i],1),mpct(1-o.om[i],1),nf(0).format(o.wc[i]*100),nf(0).format(o.wp[i]*100),pct(o.Lv[i],1),pct(o.qe[i]),pct(o.pen[i]),pct(o.B[i],1),mpct(o.Z[i],1),pct(o.Div[i],1),pct(o.Dt[i]),pct(o.S[i]),pct(o.P[i],1),pct(o.Po[i],1),mult(o.M[i]),pct(o.In[i],1),nf(0).format(o.Y[i]*100),nf(0).format(o.NI[i]*100),T.brakes[o.brake[i]]].forEach(c=>tr.append(el('td',null,c)));tb.append(tr);});
+    [String(y),pct(o.F[i]),pct(o.C[i]),pct(o.U[i]),pct(o.Us[0][i]),pct(o.Us[1][i]),pct(o.Us[2][i]),pct(o.Uf[i]),pct(o.Fr[i]),pct(o.Ur[i]),pct(o.Uh[i]),spct(-o.X[i],1),pct(o.A[i],1),pct(o.NJ[i],1),spct(-o.h[i]),pct(o.G[i],1),mpct(1-o.om[i],1),nf(0).format(o.wc[i]*100),nf(0).format(o.wp[i]*100),pct(o.Lv[i],1),pct(o.qe[i]),pct(o.pen[i]),pct(o.B[i],1),mpct(o.Z[i],1),pct(o.Div[i],1),pct(o.Dt[i]),pct(o.S[i]),pct(o.P[i],1),pct(o.Po[i],1),pct(o.Mc[i],1),mult(o.M[i]),pct(o.In[i],1),nf(0).format(o.Y[i]*100),nf(0).format(o.NI[i]*100),T.brakes[o.brake[i]]].forEach(c=>tr.append(el('td',null,c)));tb.append(tr);});
 }
 buildControls();
 for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>{setLang(b.dataset.lang);try{history.replaceState(null,'','#'+b.dataset.lang);}catch(e){}});

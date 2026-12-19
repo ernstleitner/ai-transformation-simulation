@@ -11,7 +11,8 @@ const META = {};
 for (const [, items] of CTL) for (const [id, min, max, step, def, unit] of items) META[id] = { min, max, step, def, unit };
 const grid = (id) => {
   const m = META[id];
-  return Array.from({ length: Math.round((m.max - m.min) / m.step) + 1 }, (_, k) => +(m.min + k * m.step).toFixed(4));
+  // wage replacement is never searched below today's level: cutting it is not a political option
+  return Array.from({ length: Math.round((m.max - m.min) / m.step) + 1 }, (_, k) => +(m.min + k * m.step).toFixed(4)).filter((v) => id !== 'q' || v >= m.def);
 };
 // slider units -> model parameters
 const toParams = (vals) => {

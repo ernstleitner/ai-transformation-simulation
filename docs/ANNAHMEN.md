@@ -174,6 +174,16 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Verzögerung in Fabrik und Logistik | `tr` | 4 Jahre | Setzung | Keine empirische Grundlage. |
 | Kostenvorteil der Roboter im Export | `eadvR` | 25 % | Setzung | Keine empirische Grundlage. |
 
+## Kosten der Maschinen
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Kosten der KI je ersetzter Stelle heute | `kc0` | 20 % | Überschlag | Grobe Schätzung ohne Quelle, passend zum Anteil von 20 % im Baustein Arbeitsmarkt. Die Kosten hängen stark davon ab, wie viel Rechenleistung eine Aufgabe braucht. |
+| Kostensenkung der KI pro Jahr | `kcf` | 30 % | Aus dem Gedächtnis, nicht geprüft | Der Preis je Rechenleistung ist in den letzten Jahren deutlich schneller gefallen; dafür brauchen anspruchsvollere Aufgaben mehr davon. 30 % ist eine vorsichtige Setzung. |
+| Kosten eines Roboters je ersetzter Stelle heute | `kr0` | 70 % | Überschlag | Grobe Schätzung ohne Quelle für einen vielseitigen Roboter samt Wartung und Energie, verteilt über die Lebensdauer. Um den Faktor zwei unsicher. |
+| Kostensenkung der Roboter pro Jahr | `krf` | 12 % | Setzung | Angelehnt an Lernkurven der Industrie: Die Kosten sinken mit jeder Verdopplung der Stückzahl um einen festen Anteil. Kein Messwert für vielseitige Roboter. |
+| Importanteil bei Robotern | `krimp` | 70 % | Überschlag | Grobe Schätzung: Österreich baut Maschinen und Teile, aber kaum vielseitige Roboter. |
+
 ## Arbeit mit Menschen
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |

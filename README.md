@@ -12,7 +12,7 @@ An interactive model for the question: how fast does AI replace work, and what f
 
 The page needs no server and no installation: open `index.html` in a browser. Every mechanism has a switch and can be opened to adjust it, so you can see what it does on its own. The ⓘ next to each mechanism explains what it does and why it is in the model. Every slider movement recalculates the whole model in the browser; no data is stored or sent anywhere. The language follows the browser and can be changed at the top right (`index.html#en`, `index.html#de`).
 
-Two buttons under “Optimised policy” set the levers that politics can decide (regulation, working hours, taxes, levy, wage replacement, data centres, sovereign wealth fund) to the values that give the highest national income in 2050, or the lowest peak of additional unemployment. All starting values stay as they are. `node tools/optimize.js` reproduces both sets. They are optima of this model, not recommendations: the model contains neither risk nor the limits of what can be financed on the market.
+Two buttons under “Optimised policy” set the levers that politics can decide (regulation, working hours, taxes, levy, wage replacement, data centres, sovereign wealth fund) to the values that give the highest national income in 2050, or the lowest peak of additional unemployment. All starting values stay as they are, and wage replacement is never searched below today’s level. `node tools/optimize.js` reproduces both sets. They are optima of this model, not recommendations: the model contains neither risk nor the limits of what can be financed on the market.
 
 To host it publicly with GitHub Pages, choose the main branch as the source under “Pages” in the repository settings.
 
@@ -23,7 +23,7 @@ The buttons at the top of the controls choose between two variants. Both share t
 - **A: Replacement of work.** AI replaces work step by step. Unemployment, new work, working hours, wages and the gain in output each follow from the assumptions of their own mechanism.
 - **B: Supply and demand.** AI and robots come on top of human work. Output is produced from tasks done by people or by machines (a production function with constant elasticity of substitution, as in most research models). Machines can become plentiful, so the tasks that still need people limit output. Wages and jobs follow from scarcity, with a wage floor; demand limits what can be sold. New work, working hours, overpayment and innovation need no assumptions of their own here.
 
-Variant B does not contain that data centres and robots cost money and have to be financed first. With the default values its growth is therefore at the upper end of what research considers possible. The optimised policy exists only in variant A.
+In variant B the growth of computing capacity and robot production does not follow from investment but is an assumption. With the default values its growth is at the upper end of what research considers possible. The optimised policy exists only in variant A.
 
 ## What the model covers
 
@@ -34,6 +34,7 @@ The model advances in steps of a tenth of a year from the start of 2027 to 2050.
 | AI capability | Share of cognitive work that AI is technically able to do. An input, not a result. |
 | Adoption | Follows capability with a delay in three sectors: lightly regulated private sector, regulated industries, public sector. |
 | Computing power | Caps total adoption and grows at a fixed rate. |
+| Cost of machines | Yearly cost of AI and robots per job replaced, falling every year: replacement only pays below the wage, spending comes out of profits, the imported part lowers national income |
 | Work with people | A third kind of work (advice, leadership, sales, teaching, care): customers leave only part of it to machines, whatever AI could do |
 | Robots | Their own capability, coupled to AI, their own production capacity, three areas of physical work. |
 | Labour market | Workers displaced from cognitive work, physical work and exports. Extra demand and moves into other work dampen the effect. |
