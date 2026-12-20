@@ -4,7 +4,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { CTL, SWITCH, PRESETS, POLICY, ONLY } = require('../../js/config.js');
+const { CTL, SWITCH, PRESETS, POLICY, ONLY, UNUSED } = require('../../js/config.js');
 const { I18N } = require('../../js/i18n.js');
 
 let chromium;
@@ -40,7 +40,7 @@ for (const lang of ['de', 'en']) {
     assert.equal(await page.locator('.plot svg').count(), 10);
     assert.equal(await page.locator('#tbl tr').count(), 25);
     assert.equal(await page.locator('#tbl th').count(), T.cols.length);
-    assert.equal(await page.locator('.model li').count(), 28);
+    assert.equal(await page.locator('.model li').count(), 38);
     assert.equal(await page.locator('.grp').count(), CTL.length);
     assert.equal(await page.locator('.sw').count(), Object.keys(SWITCH).length);
     assert.equal(await page.locator('input[type=range]').count(), CTL.reduce((s, [, l]) => s + l.length, 0));
@@ -54,7 +54,7 @@ for (const lang of ['de', 'en']) {
     const { page, errors, close } = await open(lang);
     for (const [key] of CTL) {
       const [name, what, why] = I18N[lang].groups[key];
-      await page.click(ONLY[key] === 1 ? '#variant1' : '#variant0'); // a group of one variant is only shown there
+      await page.click('#variant' + (ONLY[key] ? ONLY[key][0] : 0)); // a group that is not part of every variant is only shown where it belongs
       const btn = page.locator('#info_' + key), panel = page.locator('#infob_' + key);
       assert.equal(await panel.isVisible(), false, key);
       assert.equal(await btn.getAttribute('aria-label'), I18N[lang].infoBtn(name));
@@ -151,7 +151,7 @@ test('switches: turning a mechanism off collapses it, hides its chart and change
     assert.equal(await page.locator(`#sw_${key}`).evaluate((e) => !e.closest('.grp').querySelector('.grp-b').hidden), true, 'opens when switched on');
   }
   const start = await tiles(page);
-  for (const key of Object.keys(SWITCH)) await page.click('#sw_' + key);
+  for (const key of Object.keys(SWITCH)) if (!ONLY[key] || ONLY[key].includes(0)) await page.click('#sw_' + key);
   const off = await tiles(page);
   assert.notDeepEqual(off, start);
   assert.ok(off.filter((t) => t.includes('| off |')).length >= 4);
@@ -278,6 +278,74 @@ test('variants: B swaps the groups, tiles and the wage chart, and A comes back u
   await page.click('#variant0');
   assert.deepEqual(await tiles(page), start, 'the controls of variant B do not change variant A');
   assert.equal(await page.locator('#policies').isVisible(), true);
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+for (const lang of ['de', 'en']) {
+  test(`${lang}: variant C shows its own groups, explanations, tiles and charts`, opts, async () => {
+    const { page, errors, close } = await open(lang);
+    const T = I18N[lang], L = T.tiles;
+    const start = await tiles(page);
+    for (const id of ['c11', 'c12']) assert.equal(await page.locator('#' + id).isVisible(), false, id);
+    await page.click('#variant2');
+    assert.equal(await page.getAttribute('#variant2', 'aria-pressed'), 'true');
+    assert.equal(await page.innerText('#vhint'), T.variants.c[1]);
+    assert.equal(await page.locator('#policies').isVisible(), false);
+    for (const [key] of CTL) assert.equal(await page.locator('#info_' + key).isVisible(), !ONLY[key] || ONLY[key].includes(2), key);
+    // controls that variant C does not use are hidden, all others can be reached
+    for (const id of UNUSED[2]) assert.equal(await page.locator('#' + id).evaluate((e) => e.closest('.ctl').hidden), true, id);
+    assert.equal(await page.locator('#pflex').evaluate((e) => e.closest('.ctl').hidden), false);
+    const c = await tiles(page);
+    assert.equal(c.length, 29);
+    for (const key of ['wcog', 'wphys', 'lshare', 'grow', 'ca', 'price', 'pov', 'fte']) assert.ok(c.some((t) => t.startsWith(L[key] + ' |')), key);
+    for (const id of ['c10', 'c11', 'c12']) {
+      assert.equal(await page.locator('#' + id).isVisible(), true, id);
+      assert.ok((await page.locator('#' + id + ' svg').boundingBox()).width > 400, id);
+    }
+    assert.equal(await page.locator('#c11').locator('xpath=ancestor::section').locator('h2').innerText(), T.sections.c11[0]);
+    // a shared mechanism is explained in the words of variant C
+    for (const key of Object.keys(T.groupsC)) {
+      await page.click('#info_' + key);
+      const txt = await page.locator('#infob_' + key).innerText();
+      assert.ok(txt.includes(T.groupsC[key][1]) && txt.includes(T.groupsC[key][2]), key);
+    }
+    assert.equal(await page.locator('label[for=kfall]').innerText(), T.ctlC.kfall[0]);
+    // tooltips of the two charts
+    await page.focus('#c11'); await page.keyboard.press('ArrowRight');
+    const t11 = await page.locator('#c11 .tip').innerText();
+    for (const s of ['Cq', 'Iq', 'Gq', 'NX']) assert.ok(t11.includes(T.series[s]), s);
+    await page.focus('#c12'); await page.keyboard.press('ArrowRight');
+    assert.ok((await page.locator('#c12 .tip').innerText()).includes(T.series.id));
+    // a control and a switch of variant C change the result
+    await page.click('#grp' + CTL.findIndex(([k]) => k === 'mkt'));
+    await setRange(page, 'pflex', 0);
+    const rigid = await tiles(page);
+    assert.notDeepEqual(rigid, c);
+    await page.click('#sw_cons');
+    assert.notDeepEqual(await tiles(page), rigid);
+    assert.ok(!/undefined|NaN/.test(await page.innerText('body')), 'no undefined or NaN on the page');
+    // back in variant A the texts and results are those of variant A
+    await page.click('#reset');
+    await page.click('#variant0');
+    assert.deepEqual(await tiles(page), start);
+    assert.equal(await page.locator('label[for=kfall]').innerText(), T.ctl.kfall[0]);
+    assert.equal(await page.locator('#mult').evaluate((e) => e.closest('.ctl').hidden), false);
+    assert.equal(await page.locator('#c11').isVisible(), false);
+    assert.deepEqual(errors, []);
+    await close();
+  });
+}
+
+test('variants: every switch can be turned off in variant C without errors', opts, async () => {
+  const { page, errors, close } = await open('en');
+  await page.click('#variant2');
+  for (const key of Object.keys(SWITCH)) {
+    if (ONLY[key] && !ONLY[key].includes(2)) continue;
+    await page.click('#sw_' + key);
+    assert.ok(!/undefined|NaN|Infinity/.test(await page.innerText('.results')), key);
+    await page.click('#sw_' + key);
+  }
   assert.deepEqual(errors, []);
   await close();
 });

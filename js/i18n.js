@@ -414,4 +414,4 @@ en:{
 <p>All quantities are real, that is, without inflation. Not included are recessions, the effect of ageing on pensions and trend growth, and immigration as a separate quantity.</p>`,
  footer:'© 2026 <a href="https://www.ernstleitner.com" rel="author">Ernst Leitner</a>. Free software under the <a href="LICENSE">GNU Affero General Public License</a>, version 3 or later. The <a href="https://github.com/ernstleitner/ai-transformation-simulation">source code</a> is on GitHub. All starting values and where they come from are in the <a href="docs/ASSUMPTIONS.md">list of assumptions</a>.'
 }};
-if(typeof module!=='undefined')module.exports={I18N};
+if(typeof module!=='undefined'){require('./i18nc.js').extendC(I18N);module.exports={I18N};}

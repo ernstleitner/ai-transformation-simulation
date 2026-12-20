@@ -244,6 +244,70 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 |---|---|---|---|---|
 | Share of possible growth abroad that turns into demand | `xabs` | 100% | Judgement call | At 100% demand abroad grows as much as those economies could produce in addition. No empirical basis. |
 
+## Prices and wages
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Flexibility of prices | `pflex` | 0.5 | Judgement call | No empirical basis for the model. As part of the euro area, prices in Austria react only through costs and wages, hence sluggishly. |
+| Pace of wage adjustment upwards | `wsp` | 35% | Judgement call | Based on the wage formula of the social partners (inflation plus part of productivity). Not researched. |
+| Wage pressure from unemployment | `wu` | 0.5 | From memory, not verified | Order of magnitude of wage curves in the literature (about 0.1 per doubling of unemployment), set higher here. Not verified. |
+
+## Wealth and caution
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Spending out of wealth per year | `omega` | 3% | From memory, not verified | Usual estimates of consumption out of wealth are 2 to 5% per year. Not verified. |
+| Precautionary saving | `prec` | 1 | Judgement call | No empirical basis. |
+| Minimum payout of profits | `pay` | 60% | Judgement call | No empirical basis. Firms pay out more when they invest less. |
+
+## Retraining and the labour force
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Duration of retraining | `retr` | 2 years | Judgement call | An apprenticeship or vocational course takes two to three years. |
+| Share that cannot move | `immob` | 50% | Judgement call | No empirical basis. Age, health and place of residence limit moves. |
+| Performance after the move | `mprod` | 80% | Judgement call | No empirical basis. |
+| Early withdrawal per year | `early` | 5% | Judgement call | No empirical basis. Austria has a long tradition of early retirement. |
+| Immigration when work is scarce | `mig` | 0.3% | Judgement call | No empirical basis. |
+| Shorter hours with higher income | `hinc` | 0.25 | From memory, not verified | Working hours have roughly halved in a hundred years while incomes multiplied; that corresponds to roughly 0.2 to 0.3. Not verified. |
+
+## Limits and costs of the changeover
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Tasks that stay with people | `over` | 10% | Scenario | Purely a scenario assumption: supervision, liability and responsibility stay with people. |
+| Share of imitators | `imi` | 50% | Judgement call | Based on diffusion curves of earlier technologies. Not estimated. |
+| Cost of the changeover | `conv` | 50% | Judgement call | No empirical basis. |
+| Tool effect | `aug` | 20% | From memory, not verified | Individual studies of AI tools report 10 to 40% higher output in certain activities. Not verified, and not transferable to all work. |
+| New tasks for people | `newt` | 30% | From memory, not verified | Historically new tasks have offset a large part of displacement (Acemoglu and Restrepo). The value is a judgement call. |
+| Substitutability of people and machines | `sigi` | 0.2 | Judgement call | No empirical basis. It strongly decides output: 0.1 gives about a tenth less in 2050, 1 almost twice as much. |
+| Cost floor of AI | `cfl` | 1% | Judgement call | Energy and chips have a price. No empirical basis for the level. |
+| Cost floor of robots | `rfl` | 10% | Judgement call | Materials and maintenance have a price. No empirical basis for the level. |
+| Acceptance rises with the price | `hpr` | 0.5 | Judgement call | No empirical basis. |
+| Effect of a slump on replacement | `phic` | 0 | Judgement call | The direction is disputed in research: crises slow investment but raise cost pressure. Hence 0. |
+| Innovation without own changeover | `iabs` | 30% | Judgement call | No empirical basis. |
+
+## Ownership and profit shifting
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Foreign ownership of domestic firms | `fown` | 30% | From memory, not verified | Foreign direct investment in Austria is high. The value has not been researched. |
+| Profit shifting | `pshift` | 1 | From memory, not verified | Estimates of the semi-elasticity of the profit tax base are around 1. Not verified. |
+
+## The state as an actor
+
+| Control | Id | Starting value | Status | Rationale |
+|---|---|---|---|---|
+| Taxes on consumption | `tc` | 20% | Rough estimate | VAT and excise duties are about 11% of GDP with consumption of a good half of GDP. From memory. |
+| Spending follows the economy | `gy` | 50% | Judgement call | No empirical basis. |
+| Ageing per year | `age` | 0.1% | From memory, not verified | Long-term projections for Austria name a few percentage points of GDP by 2050 to 2070. Not verified. |
+| Package: share of taxes | `ctax` | 50% | Judgement call | A political decision. |
+| Surplus for public services | `gpub` | 30% | Judgement call | A political decision. |
+| Public jobs for the unemployed | `pjob` | 0% | Judgement call | A political decision. Starting value 0: the instrument is off. |
+| Short-time work | `kua` | 30% | Judgement call | Based on short-time work in 2009 and 2020. Not researched. |
+| Attrition in the public service per year | `attr` | 4% | Rough estimate | With about 35 years of service about 3% leave each year, plus job changes. |
+| Interest premium with higher debt | `rprem` | 0.2% | From memory, not verified | Estimates are a few hundredths of a percentage point per percentage point of debt ratio. Not verified. |
+
 ## Assumptions fixed in the model
 
 | Assumption | Value | Status | Rationale |
@@ -262,3 +326,12 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Pace of the reduction in working hours | 2 percentage points per year | Judgement call | No empirical basis. |
 | Delay of new work from growth | 2 years | Judgement call | No empirical basis. |
 | Unfilled jobs at most | 10% of the workforce | Judgement call | Technical floor. |
+| Variant C: share of capital in production | 0.3 | From memory, not verified | Usual value in growth models. |
+| Variant C: depreciation of capital | 7% per year | Judgement call | No empirical basis. |
+| Variant C: investment and public purchases in the starting year | 22% and 20% of GDP | From memory, not verified | Order of magnitude of the national accounts. Consumption and imports result as the remainder. |
+| Variant C: household wealth and net foreign assets | 4 and 0.2 years of GDP | From memory, not verified | Not verified. |
+| Variant C: usual profit tax abroad | 25% | Judgement call | No empirical basis. |
+| Variant C: share of research in cognitive work | 5% | Judgement call | No empirical basis. |
+| Variant C: share of transfers that is spent | 95% | Judgement call | No empirical basis. |
+| Variant C: new entrants to the labour force per year | 2.5% | Rough estimate | With about 40 years of working life. |
+| Variant C: at-risk-of-poverty rate in the starting year | 14% | From memory, not verified | Not verified. The further path is an approximation from the incomes of the groups. |

@@ -2,7 +2,7 @@
 // Tests of the control definitions, scenarios and switches.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { CTL, PRESETS, POLICY, SWITCH, ONLY, defaultParams } = require('../js/config.js');
+const { CTL, PRESETS, POLICY, SWITCH, FLAGS, ONLY, UNUSED, defaultParams } = require('../js/config.js');
 const { LEVERS } = require('../tools/optimize.js');
 
 const items = CTL.flatMap(([, list]) => list);
@@ -54,8 +54,13 @@ test('every switch belongs to a group and only sets controls of that group', () 
   const groups = new Map(CTL.map(([g, list]) => [g, list.map((i) => i[0])]));
   for (const [group, off] of Object.entries(SWITCH)) {
     assert.ok(groups.has(group), group);
-    // the investment mechanism has no control that could switch it off, so it uses a flag of its own
-    for (const id of Object.keys(off)) assert.ok(groups.get(group).includes(id) || (group === 'capx' && id === 'ivon'), `${group}: ${id}`);
+    // investment and demand have no control that could switch them off, so they use flags of their own
+    for (const id of Object.keys(off)) assert.ok(groups.get(group).includes(id) || FLAGS.includes(id), `${group}: ${id}`);
+  }
+  assert.deepEqual(FLAGS, ['ivon', 'dmon']);
+  for (const f of FLAGS) {
+    assert.equal(Object.values(SWITCH).filter((off) => f in off).length, 1, f);
+    assert.equal(defaultParams()[f], undefined, f);
   }
 });
 
@@ -70,10 +75,20 @@ test('variants: groups of one variant exist, and variant B has no policy lever o
   const keys = CTL.map(([k]) => k);
   for (const [key, v] of Object.entries(ONLY)) {
     assert.ok(keys.includes(key), key);
-    assert.ok(v === 0 || v === 1, key);
+    assert.ok(Array.isArray(v) && v.length > 0 && v.length < 3 && v.every((x) => [0, 1, 2].includes(x)), key);
   }
-  const onlyB = CTL.filter(([k]) => ONLY[k] === 1).flatMap(([, list]) => list.map((c) => c[0]));
-  assert.deepEqual(onlyB, ['sig', 'wfl', 'mob', 'xmob']);
-  for (const id of onlyB) assert.ok(!LEVERS.includes(id), id);
+  const notA = CTL.filter(([k]) => ONLY[k] && !ONLY[k].includes(0)).flatMap(([, list]) => list.map((c) => c[0]));
+  assert.deepEqual(notA.slice(0, 4), ['sig', 'wfl', 'mob', 'xmob']);
+  for (const id of notA) assert.ok(!LEVERS.includes(id), id);
+  const onlyC = CTL.filter(([k]) => ONLY[k] && ONLY[k].join() === '2').map(([k]) => k);
+  assert.deepEqual(onlyC, ['mkt', 'wealth', 'lab', 'tec', 'ext', 'gov']);
+  for (const k of onlyC) assert.ok(SWITCH[k], 'every mechanism of variant C has a switch: ' + k);
+  // controls that a variant does not use exist, belong to a group shown in that variant, and are never policy levers of variant A
+  assert.deepEqual(Object.keys(UNUSED), ['0', '1', '2']);
+  assert.deepEqual(UNUSED[0], []);
+  for (const v of [1, 2]) for (const id of UNUSED[v]) {
+    const g = CTL.find(([, list]) => list.some((c) => c[0] === id));
+    assert.ok(g && (!ONLY[g[0]] || ONLY[g[0]].includes(v)), `${v}: ${id}`);
+  }
   assert.equal(defaultParams().vb, undefined, 'variant A is the default');
 });

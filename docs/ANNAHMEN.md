@@ -244,6 +244,70 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 |---|---|---|---|---|
 | Anteil des möglichen Wachstums im Ausland, der zu Nachfrage wird | `xabs` | 100 % | Setzung | Bei 100 % wächst die Nachfrage im Ausland so stark, wie dessen Wirtschaft zusätzlich erzeugen könnte. Keine empirische Grundlage. |
 
+## Preise und Löhne
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Beweglichkeit der Preise | `pflex` | 0,5 | Setzung | Keine empirische Grundlage für das Modell. Preise reagieren in Österreich als Teil des Euroraums nur über Kosten und Löhne, daher träge. |
+| Tempo der Lohnanpassung nach oben | `wsp` | 35 % | Setzung | Angelehnt an die Lohnformel der Sozialpartner (Inflation plus Teil der Produktivität). Nicht recherchiert. |
+| Lohndruck durch Arbeitslosigkeit | `wu` | 0,5 | Aus dem Gedächtnis, nicht geprüft | Größenordnung von Lohnkurven aus der Literatur (rund 0,1 je Verdopplung der Arbeitslosigkeit), hier höher angesetzt. Nicht geprüft. |
+
+## Vermögen und Vorsicht
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Ausgaben aus Vermögen pro Jahr | `omega` | 3 % | Aus dem Gedächtnis, nicht geprüft | Übliche Schätzungen für den Konsum aus Vermögen liegen bei 2 bis 5 % pro Jahr. Nicht geprüft. |
+| Vorsichtssparen | `prec` | 1 | Setzung | Keine empirische Grundlage. |
+| Mindestausschüttung der Gewinne | `pay` | 60 % | Setzung | Keine empirische Grundlage. Betriebe schütten mehr aus, wenn sie weniger investieren. |
+
+## Umschulung und Arbeitskräfte
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Dauer der Umschulung | `retr` | 2 Jahre | Setzung | Eine Lehre oder Fachausbildung dauert zwei bis drei Jahre. |
+| Anteil, der nicht wechseln kann | `immob` | 50 % | Setzung | Keine empirische Grundlage. Alter, Gesundheit und Wohnort begrenzen den Wechsel. |
+| Leistung nach dem Wechsel | `mprod` | 80 % | Setzung | Keine empirische Grundlage. |
+| Vorzeitiger Rückzug pro Jahr | `early` | 5 % | Setzung | Keine empirische Grundlage. Österreich hat eine lange Tradition vorzeitiger Pensionen. |
+| Zuwanderung bei knapper Arbeit | `mig` | 0,3 % | Setzung | Keine empirische Grundlage. |
+| Kürzer arbeiten bei höherem Einkommen | `hinc` | 0,25 | Aus dem Gedächtnis, nicht geprüft | Die Arbeitszeit ist in hundert Jahren bei vielfach höherem Einkommen etwa um die Hälfte gesunken; das entspricht grob 0,2 bis 0,3. Nicht geprüft. |
+
+## Grenzen und Kosten der Umstellung
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Aufgaben, die bei Menschen bleiben | `over` | 10 % | Szenario | Reine Szenario-Annahme: Aufsicht, Haftung und Verantwortung bleiben bei Menschen. |
+| Anteil der Nachahmer | `imi` | 50 % | Setzung | Angelehnt an Verbreitungskurven früherer Technologien. Nicht geschätzt. |
+| Kosten der Umstellung | `conv` | 50 % | Setzung | Keine empirische Grundlage. |
+| Werkzeugeffekt | `aug` | 20 % | Aus dem Gedächtnis, nicht geprüft | Einzelne Studien zu KI-Werkzeugen berichten 10 bis 40 % mehr Leistung bei bestimmten Tätigkeiten. Nicht geprüft und nicht auf alle Arbeit übertragbar. |
+| Neue Aufgaben für Menschen | `newt` | 30 % | Aus dem Gedächtnis, nicht geprüft | Historisch haben neue Aufgaben einen großen Teil der Verdrängung ausgeglichen (Acemoglu und Restrepo). Der Wert ist gesetzt. |
+| Ersetzbarkeit von Mensch und Maschine | `sigi` | 0,2 | Setzung | Keine empirische Grundlage. Entscheidet stark über die Wirtschaftsleistung: 0,1 ergibt 2050 rund ein Zehntel weniger, 1 fast das Doppelte. |
+| Kostensockel der KI | `cfl` | 1 % | Setzung | Energie und Chips haben einen Preis. Keine empirische Grundlage für die Höhe. |
+| Kostensockel der Roboter | `rfl` | 10 % | Setzung | Material und Wartung haben einen Preis. Keine empirische Grundlage für die Höhe. |
+| Akzeptanz steigt mit dem Preis | `hpr` | 0,5 | Setzung | Keine empirische Grundlage. |
+| Wirkung der Flaute auf das Ersetzen | `phic` | 0 | Setzung | Die Richtung ist in der Forschung umstritten: Krisen bremsen Investitionen, erhöhen aber den Kostendruck. Daher 0. |
+| Neuerungen ohne eigene Umstellung | `iabs` | 30 % | Setzung | Keine empirische Grundlage. |
+
+## Eigentum und Gewinnverlagerung
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Auslandsbesitz an heimischen Betrieben | `fown` | 30 % | Aus dem Gedächtnis, nicht geprüft | Ausländische Direktinvestitionen sind in Österreich hoch. Der Wert ist nicht recherchiert. |
+| Gewinnverlagerung | `pshift` | 1 | Aus dem Gedächtnis, nicht geprüft | Schätzungen der Halbelastizität der Gewinnsteuerbasis liegen um 1. Nicht geprüft. |
+
+## Staat als Akteur
+
+| Regler | Kennung | Ausgangswert | Status | Begründung |
+|---|---|---|---|---|
+| Steuern auf den Konsum | `tc` | 20 % | Überschlag | Umsatzsteuer und Verbrauchsteuern rund 11 % des BIP bei einem Konsum von gut der Hälfte des BIP. Aus dem Gedächtnis. |
+| Ausgaben folgen der Wirtschaft | `gy` | 50 % | Setzung | Keine empirische Grundlage. |
+| Alterung pro Jahr | `age` | 0,1 % | Aus dem Gedächtnis, nicht geprüft | Langfristprojektionen nennen für Österreich einige Prozentpunkte des BIP bis 2050 bis 2070. Nicht geprüft. |
+| Sparpaket: Anteil Steuern | `ctax` | 50 % | Setzung | Politische Entscheidung. |
+| Überschuss für öffentliche Leistungen | `gpub` | 30 % | Setzung | Politische Entscheidung. |
+| Öffentliche Stellen für Arbeitslose | `pjob` | 0 % | Setzung | Politische Entscheidung. Ausgangswert 0: Das Instrument ist ausgeschaltet. |
+| Kurzarbeit | `kua` | 30 % | Setzung | Angelehnt an die Kurzarbeit der Jahre 2009 und 2020. Nicht recherchiert. |
+| Abgang im öffentlichen Dienst pro Jahr | `attr` | 4 % | Überschlag | Bei rund 35 Dienstjahren scheiden pro Jahr etwa 3 % aus, dazu Wechsel. |
+| Zinsaufschlag bei höherer Schuld | `rprem` | 0,2 % | Aus dem Gedächtnis, nicht geprüft | Schätzungen liegen bei einigen Hundertstel Prozentpunkten je Prozentpunkt Schuldenquote. Nicht geprüft. |
+
 ## Feste Annahmen im Modell
 
 | Annahme | Wert | Status | Begründung |
@@ -262,3 +326,12 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Tempo der Arbeitszeitverkürzung | 2 Prozentpunkte pro Jahr | Setzung | Keine empirische Grundlage. |
 | Verzögerung der neuen Arbeit aus Wachstum | 2 Jahre | Setzung | Keine empirische Grundlage. |
 | Unbesetzte Stellen höchstens | 10 % der Erwerbstätigen | Setzung | Technische Untergrenze. |
+| Variante C: Anteil des Kapitals an der Produktion | 0,3 | Aus dem Gedächtnis, nicht geprüft | Üblicher Wert in Wachstumsmodellen. |
+| Variante C: Abschreibung des Kapitals | 7 % pro Jahr | Setzung | Keine empirische Grundlage. |
+| Variante C: Investitionen und Käufe des Staates im Ausgangsjahr | 22 % und 20 % des BIP | Aus dem Gedächtnis, nicht geprüft | Größenordnung der Volkswirtschaftlichen Gesamtrechnung. Konsum und Importe ergeben sich als Rest. |
+| Variante C: Vermögen der Haushalte und Auslandsvermögen | 4 und 0,2 Jahres-BIP | Aus dem Gedächtnis, nicht geprüft | Nicht geprüft. |
+| Variante C: übliche Gewinnsteuer im Ausland | 25 % | Setzung | Keine empirische Grundlage. |
+| Variante C: Anteil der Forschung an der Denkarbeit | 5 % | Setzung | Keine empirische Grundlage. |
+| Variante C: Konsumanteil bei Transfers | 95 % | Setzung | Keine empirische Grundlage. |
+| Variante C: neue Arbeitskräfte pro Jahr | 2,5 % | Überschlag | Bei rund 40 Berufsjahren. |
+| Variante C: Armutsgefährdung im Ausgangsjahr | 14 % | Aus dem Gedächtnis, nicht geprüft | Nicht geprüft. Der weitere Verlauf ist eine Näherung aus den Einkommen der Gruppen. |

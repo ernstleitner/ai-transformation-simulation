@@ -30,7 +30,14 @@ const CTL=[
  ['demo',[['demog',0,1.5,.1,.2,'%'],['vac',0,8,.5,3,'%']]],
  ['fund',[['fin',0,5,.25,1,'%'],['fyears',1,23,1,10,'J'],['fbase',0,8,.5,4,'%'],['fextra',0,3,.1,1,''],['fpay',0,10,.5,4,'%']]],
  ['exp',[['fspeed',30,300,5,70,'%'],['fbrake',0,100,10,0,'%'],['eadv',0,50,1,20,'%'],['elast',0,4,.25,1.5,''],['eshare',0,70,1,38,'%'],['egive',.5,10,.5,3,'%']]],
- ['xdem',[['xabs',0,150,5,100,'%']]]
+ ['xdem',[['xabs',0,150,5,100,'%']]],
+ // Variant C only
+ ['mkt',[['pflex',0,2,.1,.5,''],['wsp',5,100,5,35,'%'],['wu',0,2,.1,.5,'']]],
+ ['wealth',[['omega',0,10,.5,3,'%'],['prec',0,3,.25,1,''],['pay',0,100,5,60,'%']]],
+ ['lab',[['retr',0,5,.5,2,'J'],['immob',0,100,5,50,'%'],['mprod',50,100,5,80,'%'],['early',0,20,1,5,'%'],['mig',0,1,.1,.3,'%'],['hinc',0,1,.05,.25,'']]],
+ ['tec',[['over',0,30,2.5,10,'%'],['imi',0,100,10,50,'%'],['conv',0,200,10,50,'%'],['aug',0,100,5,20,'%'],['newt',0,100,5,30,'%'],['sigi',.1,2,.1,.2,''],['cfl',0,10,.5,1,'%'],['rfl',0,50,2.5,10,'%'],['hpr',0,2,.1,.5,''],['phic',-2,5,.5,0,''],['iabs',0,100,5,30,'%']]],
+ ['ext',[['fown',0,80,5,30,'%'],['pshift',0,3,.25,1,'']]],
+ ['gov',[['tc',0,35,1,20,'%'],['gy',0,100,10,50,'%'],['age',0,.5,.05,.1,'%'],['ctax',0,100,10,50,'%'],['gpub',0,100,10,30,'%'],['pjob',0,15,1,0,'%'],['kua',0,100,10,30,'%'],['attr',1,20,1,4,'%'],['rprem',0,1,.05,.2,'%']]]
 ];
 // Capability scenarios, in slider units.
 const PRESETS=[['asym',{F0:40,F1:60,Fm:80,F2:90,half:1}],['p95',{F0:40,F1:60,Fm:77.5,F2:95,half:0}],['p100',{F0:40,F1:60,Fm:80,F2:100,half:0}],['p80',{F0:40,F1:60,Fm:70,F2:80,half:0}]];
@@ -38,8 +45,14 @@ const PRESETS=[['asym',{F0:40,F1:60,Fm:80,F2:90,half:1}],['p95',{F0:40,F1:60,Fm:
 const POLICY=[['maxni',{law:0,hmax:37.5,hthr:2,hcomp:100,theta:10,pol:0.5,q:100,tax:90,lrate:35,lexp:0,defmax:1,qmin:40,pmin:65,kdomT:60,idc:2,fin:5,fyears:23,fpay:4,gsp:100}],
  ['minun',{law:5,hmax:32.5,hthr:2,hcomp:0,theta:6,pol:0.5,q:55,tax:90,lrate:60,lexp:0,defmax:1,qmin:40,pmin:65,kdomT:60,idc:0,fin:5,fyears:4,fpay:10,gsp:100}]];
 // Mechanisms that can be switched off: group -> values the model receives while the switch is off.
-const SWITCH={comp:{C0:1},newwork:{eta:0},hours:{hmax:0},cons:{mult:0,phi:0},sat:{cmax:0},wage:{prem:0},pol:{pol:0},levy:{lrate:0},limit:{defmax:1e9},pens:{pmin:1},div:{gsp:0},innov:{ix:0,iacc:0},nat:{kfall:0,khalf:1e9},rob:{Cr0:0},inv:{kc0:0,kr0:0},capx:{ivon:0},ppl:{hsh:0},demo:{demog:0,vac:0},fund:{fin:0},exp:{elast:0},xdem:{xabs:1e9}};
-// Groups that belong to one way of calculating only: 0 = variant A (replacement of work), 1 = variant B (supply and demand).
-const ONLY={labour:0,newwork:0,hours:0,wage:0,innov:0,prod:1};
+// Flags that are no controls: ivon (investment), dmon (demand decides what is sold, variant C).
+const FLAGS=['ivon','dmon'];
+const SWITCH={comp:{C0:1},newwork:{eta:0},hours:{hmax:0},cons:{mult:0,phi:0,dmon:0},sat:{cmax:0},wage:{prem:0},pol:{pol:0},levy:{lrate:0},limit:{defmax:1e9},pens:{pmin:1},div:{gsp:0},innov:{ix:0,iacc:0},nat:{kfall:0,khalf:1e9},rob:{Cr0:0},inv:{kc0:0,kr0:0},capx:{ivon:0},ppl:{hsh:0},demo:{demog:0,vac:0},fund:{fin:0},exp:{elast:0},xdem:{xabs:1e9},
+ mkt:{pflex:0,wu:0},wealth:{omega:0,prec:0},lab:{retr:0,immob:0,mprod:1,early:0,mig:0,hinc:0},tec:{over:0,imi:0,conv:0,aug:0,newt:0,cfl:0,rfl:0,hpr:0,phic:0},ext:{fown:0,pshift:0},gov:{gy:0,age:0,ctax:0,gpub:0,pjob:0,kua:0,attr:1e9,rprem:0}};
+// Groups that do not belong to every way of calculating: 0 = variant A (replacement of work), 1 = variant B (supply and demand),
+// 2 = variant C (closed circular flow).
+const ONLY={labour:[0],newwork:[0],wage:[0],hours:[0,2],innov:[0,2],prod:[1,2],mkt:[2],wealth:[2],lab:[2],tec:[2],ext:[2],gov:[2]};
+// Controls of a shared group that a way of calculating does not use; they are hidden there. test/variants.test.js keeps this list honest.
+const UNUSED={0:[],1:['beta','vac'],2:['mult','phi','sfree','pass','dom','gsave','beta','iexp','ihum','ic0','icm','vac','egive']};
 function defaultParams(){const p={U0:.03};for(const [,items] of CTL)for(const [id,,,,def,unit] of items)p[id]=unit==='%'?def/100:def;return p;}
-if(typeof module!=='undefined')module.exports={CTL,PRESETS,POLICY,SWITCH,ONLY,defaultParams};
+if(typeof module!=='undefined')module.exports={CTL,PRESETS,POLICY,SWITCH,FLAGS,ONLY,UNUSED,defaultParams};

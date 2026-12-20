@@ -31,9 +31,10 @@ function setGroup(g,on,open){
   g.state.textContent=isOn?'':T.off;
 }
 const GROUPS=[];
-let VB=0;const VUI={btn:[]};// way of calculating: 0 = variant A, 1 = variant B
-function setVariant(v){VB=v;GROUPS.forEach(g=>g.box.hidden=ONLY[g.key]!=null&&ONLY[g.key]!==VB);VUI.pol.hidden=VB===1;
-  VUI.btn.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===VB)));VUI.hint.textContent=T.variants[VB?'b':'a'][1];}
+let VB=0;const VUI={btn:[]},VKEY=['a','b','c'],CTLBOX={};// way of calculating: 0 = variant A, 1 = variant B, 2 = variant C
+function setVariant(v){const ch=VB!==v;VB=v;if(ch)TXT.forEach(f=>f());GROUPS.forEach(g=>g.box.hidden=ONLY[g.key]!=null&&!ONLY[g.key].includes(VB));VUI.pol.hidden=VB!==0;
+  for(const id in CTLBOX)CTLBOX[id].hidden=UNUSED[VB].includes(id);
+  VUI.btn.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===VB)));VUI.hint.textContent=T.variants[VKEY[VB]][1];}
 const TXT=[];// functions that (re)write language-dependent texts of the controls
 function buildControls(){
   const form=$('controls'),pre=$('presets');
@@ -48,9 +49,9 @@ function buildControls(){
     TXT.push(()=>{b.textContent=T.policy[key][0];b.title=T.policy[key][1];});
     b.addEventListener('click',()=>{for(const k in vals){$(k).value=vals[k];}GROUPS.forEach(g=>setGroup(g,true));update();});pol.append(b);});
   pre.after(pol);
-  // the two ways of calculating
+  // the three ways of calculating
   const vr=el('div',{class:'presets',id:'variants'}),vl=el('span',{class:'plabel'}),vh=el('p',{class:'vhint',id:'vhint'});TXT.push(()=>vl.textContent=T.variantLabel);vr.append(vl);
-  ['a','b'].forEach((key,i)=>{const b=el('button',{type:'button',id:'variant'+i,'aria-pressed':'false'});TXT.push(()=>b.textContent=T.variants[key][0]);
+  VKEY.forEach((key,i)=>{const b=el('button',{type:'button',id:'variant'+i,'aria-pressed':'false'});TXT.push(()=>b.textContent=T.variants[key][0]);
     b.addEventListener('click',()=>{setVariant(i);update();});vr.append(b);VUI.btn.push(b);});
   pre.before(vr,vh);VUI.pol=pol;VUI.hint=vh;
   CTL.forEach(([key,items],gi)=>{
@@ -68,15 +69,15 @@ function buildControls(){
     head.append(g.btn,ib);
     if(sw){g.sw=el('input',{type:'checkbox',role:'switch',class:'sw',id:'sw_'+key});g.sw.checked=true;ON[key]=true;
       g.sw.addEventListener('change',()=>{ON[key]=g.sw.checked;setGroup(g,null,g.sw.checked?true:g.open);update();});head.append(g.sw);}
-    TXT.push(()=>{const [n,what,why]=T.groups[key];name.textContent=n;ib.setAttribute('aria-label',T.infoBtn(n));ib.title=T.infoBtn(n);
+    TXT.push(()=>{const [n,what,why]=(VB===2&&T.groupsC[key])||T.groups[key];name.textContent=n;ib.setAttribute('aria-label',T.infoBtn(n));ib.title=T.infoBtn(n);
       b1.textContent=T.what;t1.textContent=what;b2.textContent=T.why;t2.textContent=why;if(g.sw)g.sw.setAttribute('aria-label',T.switchOn(n));setGroup(g);});
     g.body=el('div',{class:'grp-b',id:'grpb'+gi,role:'group','aria-labelledby':'grp'+gi});
     for(const [id,min,max,step,def,unit] of items){
       DEFS[id]=def;
       const d=el('div',{class:'ctl'}),lab=el('label',{for:id}),hint=el('small');
       d.append(lab,el('output',{id:id+'_o',for:id}),el('input',{type:'range',id,min,max,step,value:def,'data-unit':unit}),hint);
-      TXT.push(()=>{lab.textContent=T.ctl[id][0];hint.textContent=T.ctl[id][1];hint.hidden=!T.ctl[id][1];});
-      g.body.append(d);
+      TXT.push(()=>{const c=(VB===2&&T.ctlC[id])||T.ctl[id];lab.textContent=c[0];hint.textContent=c[1];hint.hidden=!c[1];});
+      g.body.append(d);CTLBOX[id]=d;
     }
     g.btn.addEventListener('click',()=>setGroup(g,null,!g.open));
     g.box.append(head,ip,g.body);form.append(g.box);GROUPS.push(g);
@@ -158,12 +159,12 @@ function legend(id,series,ref){
 }
 function tile(label,value,sub){const d=el('div',{class:'tile'});d.append(el('div',{class:'l'},label),el('div',{class:'v'},value),el('div',{class:'s'},sub||''));return d;}
 function update(){
-  const p=readParams(),o=simulate(p),n=o.t.length,L=T.tiles,S=T.series,N=T.notes;
+  const p=readParams(),o=VB===2?simulateC(p):simulate(p),n=o.t.length,L=T.tiles,S=T.series,N=T.notes;
   const Fe=o.F[n-1];const when=f=>{const i=o.U.findIndex(u=>u>=f*Fe-1e-9);return i<0?null:i;};
   const i50=when(.5),i90=when(.9);
   const yr=i=>i==null?T.after2050:String(Math.floor(o.t[i]+1e-9));
   const xm=Math.max(...o.X),ix=o.X.indexOf(xm),xn=Math.min(...o.X),in_=o.X.indexOf(xn),gain=-xn>xm,gp=o.Uf.map((u,i)=>u-o.Us[0][i]);const am=Math.max(...o.A),ia=o.A.indexOf(am),bm=Math.max(...o.B),qm=Math.min(...o.qe),njm=Math.max(...o.NJ),pom=Math.max(...o.Po),idv=o.Div.findIndex(v=>v>1e-4),pmn=Math.min(...o.pen),gmx=Math.max(...o.G);
-  const B=VB===1,gr=o.Y.map((y,i)=>i<10?0:y/o.Y[i-10]-1),grm=Math.max(...gr),ucm=Math.max(...o.uc),upm=Math.max(...o.up);
+  const B=VB>=1,CV=VB===2,gr=o.Y.map((y,i)=>i<10?0:y/o.Y[i-10]-1),grm=Math.max(...gr),ucm=Math.max(...o.uc),upm=Math.max(...o.up);
   const lim=i90==null?n:Math.max(i90,1),cnt={};
   for(let i=0;i<lim;i++)cnt[o.brake[i]]=(cnt[o.brake[i]]||0)+1;
   const top=Object.entries(cnt).filter(e=>e[0]!=='none').sort((a,b)=>b[1]-a[1])[0]||['none',0];
@@ -193,13 +194,18 @@ function update(){
     ON.sat?tile(L.sat,L.satVal(nf(2).format(o.cg[n-1])),L.satSub(nf(2).format(o.cw[n-1]),pct(o.lz[n-1]),pct(o.xu[n-1],1))):tile(L.sat,T.off,L.satOff(pct(o.xu[n-1],1))),
     tile(L.gdp,L.gdpVal(pct(o.Y[n-1]-1)),L.gdpSub(pct(o.Yt[n-1]-1))),
     tile(L.ni,L.gdpVal(pct(o.NI[n-1]-1)),L.niSub(pct(pom,1),Math.floor(o.t[o.Po.indexOf(pom)]+1e-9))));
+  if(CV){const pvm=Math.max(...o.pov),fm=Math.max(...o.fte);$('tiles').append(
+    tile(L.ca,L.ofGdp(spct(o.CA[n-1],1)),L.caSub(mpct(o.NFA[n-1]),mpct(o.NFA[0]))),
+    tile(L.price,spct(o.pr[n-1]-1),L.priceSub(mpct(o.rr[n-1],1),pct(o.Wh[n-1]))),
+    tile(L.pov,pct(pvm),L.povSub(Math.floor(o.t[o.pov.indexOf(pvm)]+1e-9),pct(o.pov[0]),pct(o.pov[n-1]))),
+    tile(L.fte,pct(fm),L.fteSub(Math.floor(o.t[o.fte.indexOf(fm)]+1e-9),pct(o.h[n-1]),pct(o.rt[n-1],1))));}
   // show or hide sections first: a chart takes its width from the visible page
-  $('c10').closest('section').hidden=!B;$('cR').closest('section').hidden=!ON.rob;$('c7').closest('section').hidden=!ON.exp;$('c9').closest('section').hidden=!ON.cons;
+  $('c10').closest('section').hidden=!B;$('c11').closest('section').hidden=!CV;$('c12').closest('section').hidden=!CV;$('cR').closest('section').hidden=!ON.rob;$('c7').closest('section').hidden=!ON.exp;$('c9').closest('section').hidden=!ON.cons;
   const s1=[{name:S.F,color:'var(--s2)',v:o.F},{name:S.C,color:'var(--s3)',v:o.C},{name:S.U,color:'var(--s1)',v:o.U,area:true,end:true}];
   const s2=[{name:S.priv,color:'var(--s5)',v:o.Us[0]},{name:S.reg,color:'var(--s6)',v:o.Us[1]},{name:S.pub,color:'var(--s7)',v:o.Us[2]},{name:S.abroad,color:'var(--ink2)',v:o.Uf,dash:true}];if(ON.ppl)s2.splice(3,0,{name:S.hum,color:'var(--s8)',v:o.Uh});
   const sR=[{name:S.Fr,color:'var(--s2)',v:o.Fr},{name:S.Cr,color:'var(--s3)',v:o.Cr},{name:S.U,color:'var(--s1)',v:o.Ur,area:true,end:true}];
   const xc=o.X.map(x=>-x),s7=[{name:S.X,color:'var(--s3)',v:xc,area:true,end:true}];
-  const xs=[.02,.04,.05,.1,.2,.25].find(s=>(Math.max(.04,xm)+Math.max(0,-xn))*1.1/s<=5),x7lo=-Math.max(1,Math.ceil(xm*1.1/xs))*xs,x7hi=Math.max(xn<-1e-4?1:0,Math.ceil(-xn*1.1/xs))*xs;
+  const xs=[.02,.04,.05,.1,.2,.25,.5,1,2,5,10,25].find(s=>(Math.max(.04,xm)+Math.max(0,-xn))*1.1/s<=5),x7lo=-Math.max(1,Math.ceil(xm*1.1/xs))*xs,x7hi=Math.max(xn<-1e-4?1:0,Math.ceil(-xn*1.1/xs))*xs;
   const s3=[{name:S.A,color:'var(--s4)',v:o.A,area:true,end:true}];
   const ref=ON.pol?{name:S.polRef,value:p.theta}:undefined;
   const s4=[{name:S.B,color:'var(--s8)',v:o.B,area:true,end:true}],ref4=ON.limit?{name:S.limRef,value:p.defmax}:undefined;
@@ -223,6 +229,14 @@ function update(){
   const s10=[{name:S.wc,color:'var(--s1)',v:o.wc,end:true},{name:S.wp,color:'var(--s4)',v:o.wp,end:true}];if(ON.ppl)s10.push({name:S.wh,color:'var(--s8)',v:o.wh,end:true});
   const wm=Math.max(...s10.flatMap(s=>s.v)),u10=wm<=2?.5:wm<=4?1:wm<=10?2:wm<=20?5:Math.ceil(wm/40)*10;
   legend('lg10',s10);chart($('c10'),{t:o.t,series:s10,ymax:Math.ceil(wm*1.05/u10)*u10,fmt:idx,tick:idx,note:i=>[N.ls(pct(o.ls[i])),N.ucog(pct(o.uc[i],1)),N.uphys(pct(o.up[i],1))].concat(ON.ppl?[N.uhum(pct(o.uh[i],1))]:[])});
+  if(CV){
+    const s11=[{name:S.Cq,color:'var(--s1)',v:o.Cq,end:true},{name:S.Iq,color:'var(--s3)',v:o.Iq,end:true},{name:S.Gq,color:'var(--s8)',v:o.Gq,end:true},{name:S.NX,color:'var(--s4)',v:o.Xq.map((x,i)=>x-o.Mq[i]),end:true}];
+    const lo=Math.min(0,Math.floor(Math.min(...s11[3].v)*10)/10),hi=Math.max(.6,Math.ceil(Math.max(...s11.flatMap(s=>s.v))*10)/10);
+    legend('lg11',s11);chart($('c11'),{t:o.t,series:s11,ymin:lo,ymax:hi,nticks:Math.round((hi-lo)*10),fmt:v=>mpct(v,1),tick:v=>mpct(v),note:i=>[N.xq(pct(o.Xq[i])),N.mq(pct(o.Mq[i])),N.caN(spct(o.CA[i],1)),N.nfa(mpct(o.NFA[i])),N.prN(spct(o.pr[i]-1,1)),N.whN(pct(o.Wh[i])),N.rrN(mpct(o.rr[i],1))]});
+    const s12=[{name:S.iw,color:'var(--s1)',v:o.iw,end:true},{name:S.id,color:'var(--s4)',v:o.id,end:true},{name:S.ip,color:'var(--s8)',v:o.ip,end:true}];
+    const im=Math.max(...s12.flatMap(s=>s.v)),u12=im<=2?.5:im<=4?1:im<=10?2:5;
+    legend('lg12',s12);chart($('c12'),{t:o.t,series:s12,ymax:Math.ceil(im*1.05/u12)*u12,fmt:idx,tick:idx,note:i=>[N.io(nf(0).format(o.io[i]*100)),N.povN(pct(o.pov[i])),N.fteN(pct(o.fte[i])),N.rtN(pct(o.rt[i],1)),N.tsN(pct(o.ts[i],1))]});
+  }
   const tb=$('tbl');tb.replaceChildren();
   const hr=el('tr');T.cols.forEach(h=>hr.append(el('th',{scope:'col'},h)));tb.append(hr);
   YEARS.forEach((y,k)=>{const i=k*10,tr=el('tr');

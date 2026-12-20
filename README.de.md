@@ -16,14 +16,16 @@ Zwei Schaltflächen unter „Optimierte Politik“ stellen die Hebel, über die 
 
 Über GitHub Pages lässt sich die Seite öffentlich bereitstellen: in den Einstellungen des Repositorys unter „Pages“ den Hauptzweig als Quelle wählen.
 
-### Zwei Rechenwege
+### Drei Rechenwege
 
-Die Schaltflächen oben bei den Reglern wählen zwischen zwei Varianten. Beide teilen den Verlauf der Umsetzung, den Staatshaushalt, die Nachfrage, den Export und den Gewinnabfluss.
+Die Schaltflächen oben bei den Reglern wählen zwischen drei Varianten. A und B teilen den Verlauf der Umsetzung, den Staatshaushalt, die Nachfrage, den Export und den Gewinnabfluss.
 
 - **A: Ersatz von Arbeit.** KI ersetzt Arbeit Schritt für Schritt. Arbeitslosigkeit, neue Arbeit, Arbeitszeit, Löhne und der Zuwachs der Wirtschaftsleistung folgen aus eigenen Annahmen je Baustein.
 - **B: Angebot und Nachfrage.** KI und Roboter kommen zur menschlichen Arbeit dazu. Die Wirtschaftsleistung entsteht aus Aufgaben, die Menschen oder Maschinen erledigen (eine Produktionsfunktion mit konstanter Substitutionselastizität, wie in den meisten Modellen der Forschung). Maschinen können fast beliebig viel leisten, deshalb begrenzen die Aufgaben, die noch Menschen brauchen, die Wirtschaftsleistung. Löhne und Stellen ergeben sich aus der Knappheit, mit einer Lohnuntergrenze; die Nachfrage begrenzt den Absatz. Neue Arbeit, Arbeitszeit, Überzahlung und Innovation brauchen hier keine eigenen Annahmen.
 
-Mit den Ausgangswerten liegt das Wachstum von Variante B am oberen Rand dessen, was die Forschung für möglich hält. Die optimierte Politik gibt es nur in Variante A.
+- **C: Geschlossener Kreislauf.** Die Antwort auf eine [Prüfung des Modells](docs/PRUEFUNG.md), die 109 Schwächen in A und B gefunden hat. Das BIP ist, was gekauft wird: Konsum, Investitionen, Staatskäufe und Exporte minus Importe. Preise, Zins, Investitionen und Vermögen reagieren, sodass Angebot und Nachfrage zueinanderfinden. Die Haushalte sind vier Gruppen, Löhne sind vereinbart und träge, das Arbeitskräfteangebot reagiert, der Staat handelt, und die Rechnung mit dem Ausland wird geführt. Variante C hat 34 eigene Regler in sechs zusätzlichen Mechanismen.
+
+Mit den Ausgangswerten liegt das Wachstum der Varianten B und C am oder über dem oberen Rand dessen, was die Forschung für möglich hält; die Werte der Variante C sind noch nicht recherchiert. Die optimierte Politik gibt es nur in Variante A. Die Varianten A und B bleiben unverändert, damit frühere Ergebnisse nachvollziehbar sind; ihre bekannten Schwächen stehen in der Prüfung.
 
 ## Was das Modell abbildet
 
@@ -56,9 +58,11 @@ Das Modell rechnet in Schritten von einem Zehnteljahr von Anfang 2027 bis 2050.
 | Exportwettbewerb | Rückstand gegenüber einem schneller umstellenden Ausland kostet Exporte, BIP und Stellen. |
 | Politische Reaktion | Über einer Schwelle der Arbeitslosigkeit bremst die Politik, unter Exportdruck gibt sie nach. |
 
-Die Formeln stehen auf der Seite unter „So rechnet das Modell“ und in `js/model.js`.
+Die Formeln stehen auf der Seite unter „So rechnet das Modell“ und in `js/model.js` (A und B) und `js/modelc.js` (C).
 
 ## Was das Modell nicht kann
+
+Die ersten beiden Punkte und der vierte gelten für die Varianten A und B. Für Variante C siehe „Grenzen der Variante C“ in der [Prüfung](docs/PRUEFUNG.md).
 
 - **Preise und Löhne entstehen nicht aus Angebot und Nachfrage.** Sie folgen festen Regeln mit einstellbaren Reglern.
 - **Das Wachstum ist eine Setzung.** Der Regler „BIP-Zuwachs je Prozentpunkt Umsetzung“ entscheidet über die Finanzierbarkeit und ist deutlich vorsichtiger gesetzt als in Modellen wie [GATE](https://epoch.ai/gate) von Epoch AI.
@@ -71,12 +75,14 @@ Die Formeln stehen auf der Seite unter „So rechnet das Modell“ und in `js/mo
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Die Seite |
-| `js/model.js` | Das Rechenmodell als reine Funktion `simulate(p)` |
+| `js/model.js` | Die Varianten A und B als reine Funktion `simulate(p)` |
+| `js/modelc.js` | Variante C als reine Funktion `simulateC(p)` |
 | `js/config.js` | Alle Regler mit Bereich und Ausgangswert, die Szenarien und die Schalter der Mechanismen |
-| `js/i18n.js` | Alle Texte auf Deutsch und Englisch, auch die Erklärung jedes Mechanismus |
+| `js/i18n.js`, `js/i18nc.js` | Alle Texte auf Deutsch und Englisch, auch die Erklärung jedes Mechanismus; die zweite Datei enthält die Texte der Variante C |
 | `js/app.js` | Sprache, Regler, Kennzahlen, Diagramme, Tabelle |
 | `css/style.css` | Gestaltung für helles und dunkles Farbschema |
 | `docs/ANNAHMEN.md`, `docs/ASSUMPTIONS.md` | Jeder Ausgangswert mit Status und Begründung, erzeugt |
+| `docs/PRUEFUNG.md`, `docs/REVIEW.md` | Die Prüfung des Modells: alle Ergebnisse und wie Variante C auf jedes antwortet |
 | `tools/assumptions.js` | Erzeugt die Listen der Annahmen |
 | `tools/optimize.js` | Findet die zwei Politik-Szenarien: höchstes Nationaleinkommen und geringste Arbeitslosigkeit |
 | `test/` | Unit-Tests; `test/e2e/` Browser-Tests |
@@ -96,6 +102,8 @@ npm run assumptions      # Listen der Annahmen neu erzeugen, nach Änderungen an
 Was die Tests abdecken:
 
 - **Modell** (`test/model.test.js`): Invarianten (die Umsetzung übersteigt nie Fähigkeit oder Kapazität, Anteile bleiben zwischen 0 und 100 %), Rechenidentitäten (Haushaltslücke, Schuld, Zinsen, Fondsvermögen), die Wirkungsrichtung jedes Mechanismus, jeder Schalter und ein Vergleich mit den festgehaltenen Ergebnissen des Standardszenarios. Die Abdeckung von `js/model.js`, `js/config.js` und `js/i18n.js` beträgt bei Zeilen, Verzweigungen und Funktionen 100 %.
+- **Variante C** (`test/modelc.test.js`): Die Rechnung geht in jedem Schritt auf (BIP nach Verwendung, Salden der Sektoren, Bestände), der Lauf ohne KI folgt dem Trend, je ein Test pro Gruppe von Prüfergebnissen, Robustheit an den Enden aller Regler und ein Regressionstest.
+- **Varianten** (`test/variants.test.js`): In jeder Variante ändert jeder gezeigte Regler und Schalter ein Ergebnis, und jeder verborgene nicht.
 - **Konfiguration und Texte** (`test/config.test.js`, `test/i18n.test.js`): gültige Bereiche, erreichbare Ausgangswerte und gleiche Schlüssel in beiden Sprachen, damit kein Text in einer Sprache fehlen kann.
 - **Dokumentation** (`test/docs.test.js`): Die erzeugten Listen sind aktuell, und die Seite verweist nur auf Texte und Elemente, die es gibt.
 - **Seite** (`test/e2e/ui.test.js`): Darstellung in beiden Sprachen, Sprachwechsel, Regler, Szenarien, Schalter, Erklärungen, Tastaturbedienung der Diagramme, Handybreite und dunkles Farbschema.

@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { I18N } = require('../js/i18n.js');
-const { CTL, PRESETS, POLICY } = require('../js/config.js');
+const { CTL, PRESETS, POLICY, ONLY, UNUSED } = require('../js/config.js');
 
 const shape = (v) => {
   if (typeof v === 'function') return 'fn' + v.length;
@@ -44,7 +44,8 @@ for (const lang of ['de', 'en']) {
     }
     assert.equal(Object.keys(T.ctl).length, ids.length);
     for (const [key] of PRESETS) assert.ok(T.presets[key], key);
-    for (const key of ['a', 'b']) assert.ok(T.variants[key][0] && T.variants[key][1].length > 80, key);
+    for (const key of ['a', 'b', 'c']) assert.ok(T.variants[key][0] && T.variants[key][1].length > 80, key);
+    assert.equal(Object.keys(T.variants).length, 3);
     for (const [key] of POLICY) assert.ok(T.policy[key][0] && T.policy[key][1], key);
     assert.equal(Object.keys(T.policy).length, POLICY.length);
     assert.equal(new Set(Object.values(T.ctl).map((c) => c[0])).size >= ids.length - 2, true, 'labels are distinct');
@@ -53,7 +54,8 @@ for (const lang of ['de', 'en']) {
   test(`${lang}: brakes, table columns and chart sections are complete`, () => {
     for (const b of ['cost', 'levy', 'compute', 'politics', 'demand', 'immature', 'sectors', 'none']) assert.ok(T.brakes[b], b);
     assert.equal(T.cols.length, 39);
-    for (const id of ['c1', 'c2', 'cR', 'c7', 'c3', 'c10', 'c9', 'c4', 'c6', 'c5']) assert.equal(T.sections[id].length, 3, id);
+    for (const id of ['c1', 'c2', 'cR', 'c7', 'c3', 'c10', 'c11', 'c12', 'c9', 'c4', 'c6', 'c5']) assert.equal(T.sections[id].length, 3, id);
+    assert.equal(Object.keys(T.sections).length, 12);
   });
 
   test(`${lang}: no text is empty and every text function returns a string`, () => {
@@ -83,11 +85,27 @@ for (const lang of ['de', 'en']) {
       }
       assert.ok(!/<script|on\w+=/i.test(html));
     }
-    assert.equal((T.model.match(/<li>/g) || []).length, 28);
+    assert.equal((T.model.match(/<li>/g) || []).length, 38);
+  });
+
+  test(`${lang}: variant C explains in its own words every shared mechanism and control it calculates differently`, () => {
+    const ids = CTL.flatMap(([, list]) => list.map((c) => c[0]));
+    for (const [key, g] of Object.entries(T.groupsC)) {
+      assert.ok(CTL.some(([k]) => k === key) && (!ONLY[key] || ONLY[key].includes(2)) && ONLY[key]?.join() !== '2', key);
+      assert.equal(g.length, 3, key);
+      assert.ok(g[0].length > 2 && g[1].length > 80 && g[2].length > 80, key);
+      assert.notEqual(g[1], T.groups[key][1], key);
+    }
+    for (const [id, c] of Object.entries(T.ctlC)) {
+      assert.ok(ids.includes(id) && !UNUSED[2].includes(id), id);
+      assert.ok(c.length === 2 && c[0] && c[1], id);
+    }
+    // the mechanisms the review found wanting are all re-explained
+    for (const key of ['prod', 'hours', 'cons', 'sat', 'pol', 'levy', 'limit', 'div', 'innov', 'nat', 'capx', 'exp', 'xdem']) assert.ok(T.groupsC[key], key);
   });
 }
 
 test('number style matches the language', () => {
   assert.ok(/0,5/.test(I18N.de.ctl.beta[1]) && /0\.5/.test(I18N.en.ctl.beta[1]));
-  assert.ok(!/\d %/.test(JSON.stringify(I18N.en.ctl)), 'English writes 40%, not 40 %');
+  assert.ok(!/\d %/.test(JSON.stringify([I18N.en.ctl, I18N.en.ctlC, I18N.en.groupsC, I18N.en.groups])), 'English writes 40%, not 40 %');
 });
