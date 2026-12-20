@@ -292,6 +292,7 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Akzeptanz steigt mit dem Preis | `hpr` | 0,5 | Setzung | Keine empirische Grundlage. |
 | Wirkung der Flaute auf das Ersetzen | `phic` | 0 | Setzung | Die Richtung ist in der Forschung umstritten: Krisen bremsen Investitionen, erhöhen aber den Kostendruck. Daher 0. |
 | Neuerungen ohne eigene Umstellung | `iabs` | 30 % | Setzung | Keine empirische Grundlage. |
+| Dauerhaft schnellerer Fortschritt durch KI | `gai` | 1 % | Setzung | Keine empirische Grundlage; die Spanne in der Literatur reicht von keinem dauerhaften Effekt bis zu stark beschleunigtem Wachstum. Gesetzt ist 1 Prozentpunkt, das ergibt mit dem Trend rund 2 % pro Jahr. |
 
 ## Eigentum und Gewinnverlagerung
 

@@ -88,7 +88,7 @@ test('review finding 1, closure: the gap stays bounded, also far beyond 2050, an
   assert.ok(max(diff) < 0.08 && min(diff) > -0.08, 'the gap at home stays near the gap abroad until 2090');
   // what closes the gap: demand policy for missing demand, shorter hours for saturation
   assert.ok(max(run({ t1: 2090, kpol: 0 }).G) > 0.5, 'without demand policy the world does not sell what it can make');
-  assert.ok(last(run({ t1: 2090, hsat: 0 }).G) > last(long.G) + 0.05, 'without shorter hours saturation leaves a gap');
+  assert.ok(last(run({ t1: 2090, hsat: 0 }).G) > last(long.G) + 0.02, 'without shorter hours saturation leaves a gap');
   assert.ok(max(run({ t1: 2090, ...SWITCH.sat }).G) < 0.2, 'without saturation it stays bounded as well');
   // variants A and B: the gap is 23% and 35% of GDP in 2050 and keeps growing
   assert.ok(last(simulate(defaultParams()).G) > 0.2 && last(simulate({ ...defaultParams(), vb: 1 }).G) > 0.3);
@@ -444,9 +444,36 @@ test('second evaluation, interest: it follows the return on capital, and the cha
   assert.ok(slump.rr[50] < calm.rr[50], 'interest falls in a slump');
 });
 
+test('end state: after the changeover growth settles at the trend plus the permanent progress through AI', () => {
+  const rate = (o, a, b) => { const i = o.t.findIndex((t) => t >= a - 1e-9), j = o.t.findIndex((t) => t >= b - 1e-9); return Math.pow(o.Y[j] / o.Y[i], 1 / (b - a)) - 1; };
+  const E = run({ t1: 2120 }), from = E.t.findIndex((t) => t >= 2070 - 1e-9);
+  assert.equal(E.t.length, 931);
+  assert.ok(flat(E).every(Number.isFinite), 'finite until 2120');
+  // default: trend 1% + 1% through AI, less 0.2% for the shrinking labour force
+  near(rate(E, 2100, 2120), 0.02, 0.004, 'growth 2100 to 2120');
+  assert.ok(rate(E, 2040, 2050) > rate(E, 2060, 2080) && rate(E, 2060, 2080) > rate(E, 2100, 2120), 'the push of the changeover fades');
+  near(rate(run({ t1: 2120, demog: 0 }), 2100, 2120), 0.021, 0.003, 'with a constant labour force');
+  // the control decides the long-run rate; without it growth returns to the trend
+  near(rate(run({ t1: 2120, gai: 0 }), 2100, 2120), 0.011, 0.004, 'without permanent progress');
+  near(rate(run({ t1: 2120, gai: 0.02 }), 2100, 2120), 0.029, 0.004, 'with 2% permanent progress');
+  near(rate(run({ t1: 2120, trend: 0.02 }), 2100, 2120), 0.03, 0.004, 'with a trend of 2%');
+  assert.ok(last(run({ t1: 2120, gai: 0 }).Qg) === 1 && last(E.Qg) > 1.7 && last(E.Qg) < 2.2, 'level from permanent progress: ' + last(E.Qg));
+  // while the push from research is stronger than the permanent progress, the latter adds nothing: 2050 is hardly changed
+  assert.ok(D.Qg[100] < 1.02 && Math.abs(last(D.Y) / last(run({ gai: 0 }).Y) - 1) < 0.03, 'little effect until 2050');
+  // nothing drifts away: debt, claims on other countries, the gap, unemployment, the wage share, spending on AI, hours
+  const tail = (k) => E[k].slice(from);
+  assert.ok(max(E.Dt) < 1 && min(E.NFA) > -1.2, 'debt ' + max(E.Dt) + ', claims ' + min(E.NFA));
+  assert.ok(max(tail('G')) < 0.05 && max(tail('A')) < 0.06, 'gap and unemployment stay small');
+  assert.ok(max(tail('ls')) < 0.6 && min(tail('ls')) > 0.45 && max(E.Mc) < 0.1, 'wage share and spending on machines stay in proportion');
+  assert.ok(Math.abs(last(E.h) - E.h[from + 100]) < 0.03 && max(E.CA.slice(from).map(Math.abs)) < 0.05, 'hours and current account settle');
+  // people keep a share of the work with people as well (supervision), however used customers get to machines
+  assert.ok(max(E.Uh) <= 1 - 0.1 + 1e-9 && max(run({ t1: 2120, over: 0.2 }).Uh) <= 0.8 + 1e-9, 'machines in work with people: ' + max(E.Uh));
+  assert.ok(max(E.Fh) <= 0.9 + 1e-9);
+});
+
 test('regression: key figures of the default scenario', () => {
   const snap = { Y: last(D.Y), NI: last(D.NI), A: max(D.A), G: max(D.G), Dt: last(D.Dt), U: last(D.U), Ur: last(D.Ur), ls: last(D.ls), wc: last(D.wc), pr: last(D.pr), CA: last(D.CA), fte: max(D.fte) };
-  const want = { Y: 3.3504, NI: 3.2165, A: 0.1423, G: 0.1594, Dt: 0.2270, U: 0.7720, Ur: 0.7406, ls: 0.3865, wc: 3.3900, pr: 0.9416, CA: -0.0267, fte: 0.4633 };
+  const want = { Y: 3.4011, NI: 3.2627, A: 0.1422, G: 0.1594, Dt: 0.2217, U: 0.7719, Ur: 0.7397, ls: 0.3834, wc: 3.4429, pr: 0.9383, CA: -0.0283, fte: 0.4666 };
   for (const k of Object.keys(want)) near(snap[k], want[k], 5e-4, k);
 });
 

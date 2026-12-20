@@ -97,6 +97,22 @@ A country that is like the world now keeps its price (0.87 to 1.00) and its curr
 
 There is no empirical basis for `kpol` and `hsat`, and both act strongly: without `kpol` unemployment reaches about 39% in 2050; without `hsat` it is 10.3% in 2050 instead of 6.4%, and working hours fall by 27% only.
 
+## What the end state changed
+
+Run beyond 2050, the model had no end state: growth stayed at 3 to 4% a year until 2080, and after 2090 the home country broke down in a spiral of debt. The cause was one formula: in work with people, customers got used to machines until machines did all of it, and the use of machines per remaining task then grew without bound (spending on AI above 60% of GDP). Two changes followed:
+
+- People keep a share of the work with people as well (`over`, as in the other kinds of work). Until 2050 this changes nothing.
+- Permanently faster progress through AI (`gai`, 1% a year): once the tasks are with machines, the push of the changeover ends; what stays is that AI keeps researching and improving. It raises what can be made and what people want to buy, to the extent that the world has changed over, and only as far as the push from research adds less.
+
+| Growth of GDP per year | 2030s | 2040s | 2050s | 2060s | 2070s | 2080s | 2090s | 2100s | 2110s |
+|---|---|---|---|---|---|---|---|---|---|
+| Default (`gai` 1%) | 5.3% | 6.9% | 4.3% | 2.7% | 3.6% | 2.4% | 2.1% | 2.0% | 1.9% |
+| Without permanent progress (`gai` 0) | 5.3% | 6.8% | 3.7% | 1.8% | 2.9% | 1.6% | 1.2% | 1.1% | 1.0% |
+
+In the long run growth is the trend plus `gai`, less 0.2 points for the shrinking labour force (world economy: 2.1%). With `gai` 2% it is 2.9%, with a trend of 2% it is 3.0%. Until 2120 the debt ratio stays below 90% of GDP, net foreign debt below 90% of GDP, the wage share at 55%, unemployment near its starting level. GDP in 2050 rises from 3.35 to 3.40, because permanent progress adds a little before 2050 already; the figures in the sections above were calculated before this change and shift by about that much.
+
+There is no empirical basis for `gai`. The end state also has a price in the model: people in work have about 80% shorter hours, because goods are saturated and demand grows only as fast as new things arrive. Without a ceiling (`over` 0), without work with people (`hsh` 0) or without demand policy (`kpol` 0) there is no stable end state; these runs drift apart after 2060.
+
 ## What remains open
 
 - **The price elasticity of foreign trade (`elast`) decides the result, and its range is wide.** The value of 1.5 is the middle of what was found; at 1.0, the long-run estimate for Austria alone, GDP in 2050 is 3.28 and unemployment peaks at 15.7%; at 2.0 it is 3.32 and 13.5%. Since prices only react to the gap against other countries, the result depends far less on this value than before. Below 1 a lower price no longer earns more abroad, and the model has no other way to close the gap. The original papers were not read in full.

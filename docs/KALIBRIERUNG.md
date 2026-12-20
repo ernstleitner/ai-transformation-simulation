@@ -97,6 +97,22 @@ Ein Land, das der Welt gleicht, behält jetzt seinen Preis (0,87 bis 1,00) und s
 
 Für `kpol` und `hsat` gibt es keine empirische Grundlage, und beide wirken stark: ohne `kpol` erreicht die Arbeitslosigkeit 2050 rund 39 %; ohne `hsat` liegt sie 2050 bei 10,3 % statt 6,4 %, und die Arbeitszeit sinkt nur um 27 %.
 
+## Was der Endzustand geändert hat
+
+Über 2050 hinaus gerechnet hatte das Modell keinen Endzustand: Das Wachstum blieb bis 2080 bei 3 bis 4 % pro Jahr, und nach 2090 brach das Inland in einer Schuldenspirale zusammen. Die Ursache war eine Formel: Bei der Arbeit mit Menschen gewöhnten sich Kunden an Maschinen, bis Maschinen alles erledigten, und der Maschineneinsatz je verbleibender Aufgabe wuchs dann ohne Grenze (KI-Ausgaben über 60 % des BIP). Zwei Änderungen folgten:
+
+- Auch bei der Arbeit mit Menschen bleibt ein Teil bei Menschen (`over`, wie bei den anderen Arbeitsarten). Bis 2050 ändert das nichts.
+- Dauerhaft schnellerer Fortschritt durch KI (`gai`, 1 % pro Jahr): Sind die Aufgaben bei Maschinen, endet der Schub der Umstellung; was bleibt, ist, dass KI weiter forscht und verbessert. Das hebt, was erzeugt werden kann und was Menschen kaufen wollen, in dem Maß, in dem die Welt umgestellt hat, und nur so weit der Schub aus der Forschung weniger bringt.
+
+| BIP-Wachstum pro Jahr | 2030er | 2040er | 2050er | 2060er | 2070er | 2080er | 2090er | 2100er | 2110er |
+|---|---|---|---|---|---|---|---|---|---|
+| Startwerte (`gai` 1 %) | 5,3 % | 6,9 % | 4,3 % | 2,7 % | 3,6 % | 2,4 % | 2,1 % | 2,0 % | 1,9 % |
+| Ohne dauerhaften Fortschritt (`gai` 0) | 5,3 % | 6,8 % | 3,7 % | 1,8 % | 2,9 % | 1,6 % | 1,2 % | 1,1 % | 1,0 % |
+
+Auf Dauer ist das Wachstum der Trend plus `gai`, abzüglich 0,2 Punkte für die schrumpfende Erwerbsbevölkerung (Weltwirtschaft: 2,1 %). Mit `gai` 2 % sind es 2,9 %, mit einem Trend von 2 % sind es 3,0 %. Bis 2120 bleibt die Schuldenquote unter 90 % des BIP, die Nettoauslandsschuld unter 90 % des BIP, die Lohnquote bei 55 %, die Arbeitslosigkeit nahe dem Ausgangswert. Das BIP 2050 steigt von 3,35 auf 3,40, weil der dauerhafte Fortschritt schon vor 2050 ein wenig beiträgt; die Zahlen in den Abschnitten oben wurden vor dieser Änderung gerechnet und verschieben sich etwa um so viel.
+
+Für `gai` gibt es keine empirische Grundlage. Der Endzustand hat im Modell auch einen Preis: Beschäftigte arbeiten rund 80 % kürzer, weil Güter gesättigt sind und die Nachfrage nur so schnell wächst, wie Neues dazukommt. Ohne Obergrenze (`over` 0), ohne Arbeit mit Menschen (`hsh` 0) oder ohne Konjunkturpolitik (`kpol` 0) gibt es keinen stabilen Endzustand; diese Läufe laufen nach 2060 auseinander.
+
 ## Was offen bleibt
 
 - **Die Preiselastizität des Außenhandels (`elast`) entscheidet das Ergebnis, und ihre Spanne ist breit.** Der Wert 1,5 ist die Mitte des Gefundenen; mit 1,0, der langfristigen Schätzung für Österreich allein, liegt das BIP 2050 bei 3,28 und die Arbeitslosigkeit erreicht 15,7 %; mit 2,0 sind es 3,32 und 13,5 %. Seit die Preise nur noch auf die Lücke gegenüber dem Ausland reagieren, hängt das Ergebnis weit weniger an diesem Wert als zuvor. Unter 1 bringt ein niedrigerer Preis im Ausland nicht mehr ein, und das Modell hat keinen anderen Weg, die Lücke zu schließen. Die Originalarbeiten wurden nicht im Volltext gelesen.

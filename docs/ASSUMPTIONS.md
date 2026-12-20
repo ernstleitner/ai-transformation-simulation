@@ -292,6 +292,7 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Acceptance rises with the price | `hpr` | 0.5 | Judgement call | No empirical basis. |
 | Effect of a slump on replacement | `phic` | 0 | Judgement call | The direction is disputed in research: crises slow investment but raise cost pressure. Hence 0. |
 | Innovation without own changeover | `iabs` | 30% | Judgement call | No empirical basis. |
+| Permanently faster progress through AI | `gai` | 1% | Judgement call | No empirical basis; the range in the literature runs from no permanent effect to strongly accelerated growth. The value is set to 1 percentage point, which gives about 2% per year together with the trend. |
 
 ## Ownership and profit shifting
 
