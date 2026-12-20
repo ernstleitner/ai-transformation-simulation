@@ -25,7 +25,7 @@ Die Schaltflächen oben bei den Reglern wählen zwischen drei Varianten. A und B
 
 - **C: Geschlossener Kreislauf.** Die Antwort auf eine [Prüfung des Modells](docs/PRUEFUNG.md), die 109 Schwächen in A und B gefunden hat. Das BIP ist, was gekauft wird: Konsum, Investitionen, Staatskäufe und Exporte minus Importe. Preise, Zins, Investitionen und Vermögen reagieren, sodass Angebot und Nachfrage zueinanderfinden. Die Haushalte sind vier Gruppen, Löhne sind vereinbart und träge, das Arbeitskräfteangebot reagiert, der Staat handelt, und die Rechnung mit dem Ausland wird geführt. Variante C hat 34 eigene Regler in sechs zusätzlichen Mechanismen.
 
-Mit den Ausgangswerten liegt das Wachstum der Varianten B und C am oder über dem oberen Rand dessen, was die Forschung für möglich hält; die Werte der Variante C sind noch nicht recherchiert. Die optimierte Politik gibt es nur in Variante A. Die Varianten A und B bleiben unverändert, damit frühere Ergebnisse nachvollziehbar sind; ihre bekannten Schwächen stehen in der Prüfung.
+Mit den Ausgangswerten liegt das Wachstum der Varianten B und C am oder über dem oberen Rand dessen, was die Forschung für möglich hält; dreizehn Werte der Variante C sind recherchiert oder kalibriert ([Kalibrierung](docs/KALIBRIERUNG.md)), der Rest sind Setzungen. Mit den Annahmen veröffentlichter Studien liefert Variante C deren Größenordnung. Die optimierte Politik gibt es nur in Variante A. Die Varianten A und B bleiben unverändert, damit frühere Ergebnisse nachvollziehbar sind; ihre bekannten Schwächen stehen in der Prüfung.
 
 ## Was das Modell abbildet
 
@@ -83,6 +83,7 @@ Die ersten beiden Punkte und der vierte gelten für die Varianten A und B. Für 
 | `css/style.css` | Gestaltung für helles und dunkles Farbschema |
 | `docs/ANNAHMEN.md`, `docs/ASSUMPTIONS.md` | Jeder Ausgangswert mit Status und Begründung, erzeugt |
 | `docs/PRUEFUNG.md`, `docs/REVIEW.md` | Die Prüfung des Modells: alle Ergebnisse und wie Variante C auf jedes antwortet |
+| `docs/KALIBRIERUNG.md`, `docs/CALIBRATION.md` | Welche Werte der Variante C recherchiert sind, was das Modell trifft, was offen bleibt |
 | `tools/assumptions.js` | Erzeugt die Listen der Annahmen |
 | `tools/optimize.js` | Findet die zwei Politik-Szenarien: höchstes Nationaleinkommen und geringste Arbeitslosigkeit |
 | `test/` | Unit-Tests; `test/e2e/` Browser-Tests |

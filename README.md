@@ -25,7 +25,7 @@ The buttons at the top of the controls choose between three variants. A and B sh
 
 - **C: Closed circular flow.** The answer to a [review of the model](docs/REVIEW.md) that found 109 weaknesses in A and B. GDP is what is bought: consumption, investment, public purchases and exports minus imports. Prices, interest, investment and wealth react, so that supply and demand find each other. Households are four groups, wages are agreed and sticky, the labour force reacts, the state is an actor, and the accounts with other countries are kept. Variant C has 34 controls of its own in six additional mechanisms.
 
-With the default values the growth of variants B and C is at or above the upper end of what research considers possible; the values of variant C are not researched yet. The optimised policy exists only in variant A. Variants A and B are kept unchanged so that earlier results stay reproducible; their known weaknesses are listed in the review.
+With the default values the growth of variants B and C is at or above the upper end of what research considers possible; thirteen values of variant C are researched or calibrated ([calibration](docs/CALIBRATION.md)), the rest are judgement calls. Given the assumptions of published studies, variant C returns their order of magnitude. The optimised policy exists only in variant A. Variants A and B are kept unchanged so that earlier results stay reproducible; their known weaknesses are listed in the review.
 
 ## What the model covers
 
@@ -83,6 +83,7 @@ The first two points and the fourth apply to variants A and B. For variant C see
 | `css/style.css` | Styling for light and dark colour schemes |
 | `docs/ASSUMPTIONS.md`, `docs/ANNAHMEN.md` | Every starting value with status and rationale, generated |
 | `docs/REVIEW.md`, `docs/PRUEFUNG.md` | The review of the model: all findings and how variant C answers each |
+| `docs/CALIBRATION.md`, `docs/KALIBRIERUNG.md` | Which values of variant C are researched, what the model reproduces, what remains open |
 | `tools/assumptions.js` | Generates the lists of assumptions |
 | `tools/optimize.js` | Finds the two policy scenarios: highest national income and lowest peak unemployment |
 | `test/` | Unit tests; `test/e2e/` browser tests |

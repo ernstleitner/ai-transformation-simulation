@@ -24,7 +24,7 @@ Die Varianten A und B sind unverändert, damit frühere Ergebnisse nachvollziehb
 
 Einkommen, das nicht ausgegeben wird, geht nirgends hin, und nichts reagiert, wenn Produktion keinen Käufer findet: nicht die Preise, nicht der Zins, nicht die Investitionen, nicht das Vermögen. Eine geschlossene Wirtschaft kann einen Produktivitätsgewinn daher gar nicht verkaufen. Ohne Export liegt das BIP 2050 beim 0,98-Fachen (A) und 0,96-Fachen (B) des Trends ohne KI, obwohl die mögliche Produktion fast das Doppelte beträgt. Die Nachfragelücke stabilisiert sich nie: 23 % des BIP 2050 und 92 % 2090 in A, 35 % und 146 % in B. Der Regler `mult` verstärkt eine Lücke, die den Multiplikator schon enthält; von 0 auf 2 gestellt ändert er das BIP in A von 2,52 auf 0,85.
 
-**Variante C:** Das BIP ist die Summe aus Konsum, Investitionen, Staatskäufen und Exporten minus Importe. Die Nachfrage entsteht aus den Einkommen des Schritts davor, der Multiplikator ergibt sich also von selbst, `mult` entfällt. Nicht ausgegebenes Einkommen wird Vermögen der Haushalte, und aus Vermögen wird ein Teil ausgegeben. Die Preise geben nach, solange Kapazität frei ist, der Zins sinkt in der Flaute, die Investitionen folgen dem erwarteten Absatz. Nachfrage über der Kapazität wird importiert. Die Salden der Sektoren gehen in jedem Schritt bis auf Rundungsfehler auf. Eine geschlossene Wirtschaft erreicht jetzt etwa das 1,9-Fache des Trends.
+**Variante C:** Das BIP ist die Summe aus Konsum, Investitionen, Staatskäufen und Exporten minus Importe. Die Nachfrage entsteht aus den Einkommen des Schritts davor, der Multiplikator ergibt sich also von selbst, `mult` entfällt. Nicht ausgegebenes Einkommen wird Vermögen der Haushalte, und aus Vermögen wird ein Teil ausgegeben. Die Preise geben nach, solange Kapazität frei ist, der Zins sinkt in der Flaute, die Investitionen folgen dem erwarteten Absatz. Nachfrage über der Kapazität wird importiert. Die Salden der Sektoren gehen in jedem Schritt bis auf Rundungsfehler auf. Eine geschlossene Wirtschaft erreicht jetzt etwa das Doppelte des Trends.
 
 ### 2. Das Ausland schließt das Modell stillschweigend
 
@@ -75,11 +75,11 @@ Das sind Fehler, keine Modellentscheidungen. Sie bleiben in A und B, damit früh
 
 ## Grenzen der Variante C
 
-- **Die Werte sind nicht recherchiert.** Die Startwerte ergeben ein BIP 2050 vom 3,4-Fachen des heutigen, getrieben von Werten ohne empirische Grundlage (`sigi`, `over`, die Kostenuntergrenzen). Das Niveau ist als offen zu betrachten.
+- **Nur ein Teil der Werte ist recherchiert.** Dreizehn Werte der Variante C wurden nach der Prüfung recherchiert oder kalibriert ([KALIBRIERUNG.md](KALIBRIERUNG.md)). Die Startwerte ergeben ein BIP 2050 vom 3,9-Fachen des heutigen. Mit den Annahmen veröffentlichter Studien liefert das Modell deren Größenordnung, das Niveau folgt also aus dem Szenario; es hängt aber weiter stark an Werten ohne Grundlage (Preiselastizität des Handels, `over`, die Kostenuntergrenzen).
 - **Ein relativer Preis, kein Preisniveau.** Es gibt einen Preis österreichischer Güter gegenüber der Welt, aber keine Inflation. Staatsrechnung und Löhne sind in Einheiten inländischer Produktion gerechnet (Ergebnisse zu Preisen im Budget und zu preisbereinigten Löhnen: offen oder teilweise).
 - **Die Welt ist eine verkürzte Form.** Die Nachfrage im Ausland folgt der Umstellung dort; die Welt hat keine eigene Buchhaltung.
-- **Begrenzungen bleiben.** Der relative Preis wird zwischen 0,3 und 3 gehalten; nach etwa 2080 wird die untere Grenze erreicht. Die Reihe `lim` zählt die Schritte, in denen das geschieht.
-- **Ohne Fiskalpolitik behält eine geschlossene Wirtschaft eine Lücke** von etwa 13 % im Jahr 2050; Preise und Zins allein schließen sie nicht ganz.
+- **Begrenzungen bleiben.** Der relative Preis wird zwischen 0,3 und 3 gehalten; nach etwa 2070 wird die untere Grenze erreicht. Die Reihe `lim` zählt die Schritte, in denen das geschieht.
+- **Ohne Fiskalpolitik behält eine geschlossene Wirtschaft eine Lücke** von etwa 16 % im Jahr 2050; Preise und Zins allein schließen sie nicht ganz.
 - **Das Armutsrisiko ist ein grober Indikator**, abgeleitet aus den Einkommen der Gruppen, nicht aus einer Verteilung.
 - **Die politische Bremse** sieht jede Arbeitsart, nicht exponierte und geschützte Branchen; eine Reaktion über Umverteilung gibt es nur als Steueranteil des Pakets.
 - **Energie und Boden** sind kein Einsatz in der Produktion; der Ertrag des Fonds trägt kein Risiko; die Marge der Anbieter fällt weiter mit dem Kalender.

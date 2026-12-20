@@ -42,7 +42,7 @@ function simulateC(p){
   let N=[1,1,1],L=[1-p.U0,1-p.U0,1-p.U0],wc=[1,1,1],eff=[1,1,1],RT=[0,0,0],moved=[0,0,0],ER=0; // people, wages, retraining
   let hs=0,hf=[0,0,0],zavg=1,dist=[0,0,0];                // hours: by law, by choice; usual utilisation; hardship that politics sees
   let K=K0,Ye=1,Cs=Cs0,YDs=YD0,Wh=WH0,NFA=NFA0,D=p.debt0,Dn=p.debt0,S=0,Kp=0,use=0,reff=p.zins,rT=p.zins;
-  let prs=1,zp=1,wantP=1,Xv=X0,yw=1,ywP=1,WfP=null,rates=[0,0,0],gapS=0,Yprev=1,lim=0;
+  let prs=1,zp=p.zp0||1,wantP=1,Xv=X0,yw=1,ywP=1,WfP=null,rates=[0,0,0],gapS=0,Yprev=1,lim=0;
   let YDw=WAGE*(1-p.abg),YDd=T0,YDp=p.psh+oth,YDo=Yo0,A=p.U0,mai0=0,gs=1,m0=0,mpl0=null,nrm=null,omS=0;
   const names='t F C U A G T B D R L E Z Y Yt qe brake om Hs Yl S P ret Fr Cr Ur V Uf X Dt Dn Bn Div Pd sold M In Nx IJ fo Ks Po Fi NI Ic Ir Kw Kb Mc Mi cc cr h Hj NJ Gs Lv Pc pen Uh Fh wc wp wh uc up uh ls cw cg un xu lz '+
     'Cq Iq Gq Xq Mq CA NFA Wh pr rr Kq yw Yp iw id ip io pov part fte rt lim ts res sv'.split(' ').join(' ');
@@ -117,7 +117,7 @@ function simulateC(p){
     // State: purchases follow partly the trend, partly the economy; ageing adds to them; what the public sector saves with AI lowers them.
     const posP=cog*w[2]*Math.max(0,Ui[2]-p.U0),Gs=PW*Yt*posP*Math.max(0,1-cc)*Math.min(1,wc[0]);
     const Cpj=Lpub*PW*Yt*p.wfl,Gage=p.age*x*Yt/2,Gpub=p.gpub*use;
-    const Gb=G0*Yt*(1-p.gy+p.gy*Yprev/Yt)+Gage-Gs+Cpj+Gpub;
+    const Gb=G0*Yt*(1-p.gy+p.gy*Yprev/Yt)+Gage-Gs+Cpj+Gpub+(p.gx&&x>=p.gxt?p.gx*Yt:0);
     // consolidation package (Kp): taxes take the share ctax, the rest is cut: wage replacement down to qmin, then pensions down to pmin, then purchases
     const Un=Math.max(0,dot(sh,N.map((v,i)=>v-L[i]))-Lpub),Tfull=p.q*(1-p.abg)*PW*Yt*dot(sh,N.map((v,i)=>(v-L[i])*Math.max(p.wfl,wc[i])))*(Un/Math.max(1e-9,Un+Lpub));
     const wav=dot(sh,L.map((v,i)=>v*wc[i]))/dot(sh,L),Pfull=p.psh*Yt*(1+0.5*(wav-1))+Gage+ER*p.pmin*PW*Yt*(1-p.abg);
@@ -195,7 +195,7 @@ function simulateC(p){
       const mv=Math.min(Math.abs(mm)*N[a]*sh[a],Math.max(0,(1-p.immob)*sh[a]-moved[a]));
       N[a]-=mv/sh[a];moved[a]+=mv;if(p.retr>0)RT[b]+=mv;else N[b]+=mv/sh[b];}
     RT=RT.map((v,i)=>{if(v<=0)return 0;const arr=Math.min(v,v/p.retr*dt),nn=N[i]+arr/sh[i];eff[i]=(eff[i]*N[i]+p.mprod*arr/sh[i])/nn;N[i]=nn;return v-arr;});
-    eff=eff.map(v=>v+(1-v)/5*dt);
+    eff=eff.map(v=>v+(1-v)/10*dt);
     // Each year new people enter working life and choose the kind of work with good prospects; the labour force shrinks with demography,
     // grows by immigration when work is scarce and well paid, and loses people who give up and retire early.
     const TURN=0.025,wg=sh.map((v,i)=>v*N[i]*v_[i]*v_[i]),wgs=wg[0]+wg[1]+wg[2],ent=TURN*dot(sh,N)*dt;

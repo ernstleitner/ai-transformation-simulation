@@ -9,6 +9,8 @@ This list is generated from `js/config.js` and `js/i18n.js` with `npm run assump
 - **Rough estimate:** Roughly derived, with large uncertainty.
 - **From memory, not verified:** A known order of magnitude that still has to be checked against the original source.
 - **Calculated from search results:** Calculated from figures in search results, not checked against the original table.
+- **Researched, source in docs/CALIBRATION.md:** Taken from a published estimate or statistic; the source was found through a web search and not checked in full text.
+- **Calibrated on the model, see docs/CALIBRATION.md:** Set so that the model reproduces a published figure.
 
 No starting value is a verified official figure. Anyone who can substantiate or improve a value is invited to contribute.
 
@@ -248,15 +250,15 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 
 | Control | Id | Starting value | Status | Rationale |
 |---|---|---|---|---|
-| Flexibility of prices | `pflex` | 0.5 | Judgement call | No empirical basis for the model. As part of the euro area, prices in Austria react only through costs and wages, hence sluggishly. |
+| Flexibility of prices | `pflex` | 0.7 | Calibrated on the model, see docs/CALIBRATION.md | Set so that a price deviation against the world is halved in about four years in the model; research names three to five years. |
 | Pace of wage adjustment upwards | `wsp` | 35% | Judgement call | Based on the wage formula of the social partners (inflation plus part of productivity). Not researched. |
-| Wage pressure from unemployment | `wu` | 0.5 | From memory, not verified | Order of magnitude of wage curves in the literature (about 0.1 per doubling of unemployment), set higher here. Not verified. |
+| Wage pressure from unemployment | `wu` | 1.5 | Researched, source in docs/CALIBRATION.md | Wage curve: 10% more unemployment lowers wages by about 1% (elasticity −0.1, Blanchflower and Oswald, also for Austria). The curve is bent and the model uses a straight line: 1.5 matches it at 9 to 12% unemployment and understates the effect of small rises. |
 
 ## Wealth and caution
 
 | Control | Id | Starting value | Status | Rationale |
 |---|---|---|---|---|
-| Spending out of wealth per year | `omega` | 3% | From memory, not verified | Usual estimates of consumption out of wealth are 2 to 5% per year. Not verified. |
+| Spending out of wealth per year | `omega` | 3% | Researched, source in docs/CALIBRATION.md | ECB papers estimate about 3 cents of consumption per euro of wealth for the euro area (median households 3.1 cents, the richest group 0.4 cents). |
 | Precautionary saving | `prec` | 1 | Judgement call | No empirical basis. |
 | Minimum payout of profits | `pay` | 60% | Judgement call | No empirical basis. Firms pay out more when they invest less. |
 
@@ -266,21 +268,21 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 |---|---|---|---|---|
 | Duration of retraining | `retr` | 2 years | Judgement call | An apprenticeship or vocational course takes two to three years. |
 | Share that cannot move | `immob` | 50% | Judgement call | No empirical basis. Age, health and place of residence limit moves. |
-| Performance after the move | `mprod` | 80% | Judgement call | No empirical basis. |
+| Performance after the move | `mprod` | 80% | Researched, source in docs/CALIBRATION.md | Austrian administrative data: ten years after a job loss wages are still about 8% lower, in the most affected quarter almost 30%. The model starts at −20% and catches up with a time constant of ten years; this gives −7% after ten years. |
 | Early withdrawal per year | `early` | 5% | Judgement call | No empirical basis. Austria has a long tradition of early retirement. |
 | Immigration when work is scarce | `mig` | 0.3% | Judgement call | No empirical basis. |
-| Shorter hours with higher income | `hinc` | 0.25 | From memory, not verified | Working hours have roughly halved in a hundred years while incomes multiplied; that corresponds to roughly 0.2 to 0.3. Not verified. |
+| Shorter hours with higher income | `hinc` | 0.1 | Researched, source in docs/CALIBRATION.md | Boppart, Krusell and Wallenius: the income effect outweighs only slightly; the elasticity of labour supply to the wage is −0.10. |
 
 ## Limits and costs of the changeover
 
 | Control | Id | Starting value | Status | Rationale |
 |---|---|---|---|---|
 | Tasks that stay with people | `over` | 10% | Scenario | Purely a scenario assumption: supervision, liability and responsibility stay with people. |
-| Share of imitators | `imi` | 50% | Judgement call | Based on diffusion curves of earlier technologies. Not estimated. |
+| Share of imitators | `imi` | 80% | Researched, source in docs/CALIBRATION.md | Bass diffusion models: imitation (0.38 on average) weighs far more than own initiative (0.03). The averages come from an overview whose original source was not checked. |
 | Cost of the changeover | `conv` | 50% | Judgement call | No empirical basis. |
-| Tool effect | `aug` | 20% | From memory, not verified | Individual studies of AI tools report 10 to 40% higher output in certain activities. Not verified, and not transferable to all work. |
+| Tool effect | `aug` | 20% | Researched, source in docs/CALIBRATION.md | Field experiments: 14% more cases resolved in customer support (Brynjolfsson, Li, Raymond), 26% more tasks completed with a coding assistant. 20% lies in between; it holds for tasks in which AI is used. |
 | New tasks for people | `newt` | 30% | From memory, not verified | Historically new tasks have offset a large part of displacement (Acemoglu and Restrepo). The value is a judgement call. |
-| Substitutability of people and machines | `sigi` | 0.2 | Judgement call | No empirical basis. It strongly decides output: 0.1 gives about a tenth less in 2050, 1 almost twice as much. |
+| Substitutability of people and machines | `sigi` | 0.3 | Researched, source in docs/CALIBRATION.md | The substitutability of labour and capital is 0.3 after correcting for biases (meta-analysis by Gechert and others of 121 studies; uncorrected 0.9). For tasks of people and AI there is no measurement yet; the value is carried over. |
 | Cost floor of AI | `cfl` | 1% | Judgement call | Energy and chips have a price. No empirical basis for the level. |
 | Cost floor of robots | `rfl` | 10% | Judgement call | Materials and maintenance have a price. No empirical basis for the level. |
 | Acceptance rises with the price | `hpr` | 0.5 | Judgement call | No empirical basis. |
@@ -291,8 +293,8 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 
 | Control | Id | Starting value | Status | Rationale |
 |---|---|---|---|---|
-| Foreign ownership of domestic firms | `fown` | 30% | From memory, not verified | Foreign direct investment in Austria is high. The value has not been researched. |
-| Profit shifting | `pshift` | 1 | From memory, not verified | Estimates of the semi-elasticity of the profit tax base are around 1. Not verified. |
+| Foreign ownership of domestic firms | `fown` | 25% | Researched, source in docs/CALIBRATION.md | Statistics Austria: foreign-controlled enterprises generate 25% of gross value added. |
+| Profit shifting | `pshift` | 1 | Researched, source in docs/CALIBRATION.md | Meta-analyses: semi-elasticity of reported profits to the tax difference 0.8 (Heckemeyer and Overesch) to 1.0 (Beer, de Mooij and Liu; 1.5 for the most recent years). |
 
 ## The state as an actor
 
@@ -300,13 +302,13 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 |---|---|---|---|---|
 | Taxes on consumption | `tc` | 20% | Rough estimate | VAT and excise duties are about 11% of GDP with consumption of a good half of GDP. From memory. |
 | Spending follows the economy | `gy` | 50% | Judgement call | No empirical basis. |
-| Ageing per year | `age` | 0.1% | From memory, not verified | Long-term projections for Austria name a few percentage points of GDP by 2050 to 2070. Not verified. |
+| Ageing per year | `age` | 0.06% | Researched, source in docs/CALIBRATION.md | European Commission, 2024 Ageing Report: Austria’s age-related spending rises from 27.7% of GDP (2022) to 29.5% (2050), about 0.06 percentage points a year. |
 | Package: share of taxes | `ctax` | 50% | Judgement call | A political decision. |
 | Surplus for public services | `gpub` | 30% | Judgement call | A political decision. |
 | Public jobs for the unemployed | `pjob` | 0% | Judgement call | A political decision. Starting value 0: the instrument is off. |
 | Short-time work | `kua` | 30% | Judgement call | Based on short-time work in 2009 and 2020. Not researched. |
-| Attrition in the public service per year | `attr` | 4% | Rough estimate | With about 35 years of service about 3% leave each year, plus job changes. |
-| Interest premium with higher debt | `rprem` | 0.2% | From memory, not verified | Estimates are a few hundredths of a percentage point per percentage point of debt ratio. Not verified. |
+| Attrition in the public service per year | `attr` | 3.5% | Researched, source in docs/CALIBRATION.md | Federal Chancellery 2025: 44% of federal employees retire within the next 13 years, about 3.4% a year. |
+| Interest premium with higher debt | `rprem` | 0.3% | Researched, source in docs/CALIBRATION.md | European Commission (Pamies, Carnot, Patarau 2021): one percentage point more debt raises the spread by about 3 basis points, that is 0.3 points per 10 points of the debt ratio; up to twice that at high debt. |
 
 ## Assumptions fixed in the model
 

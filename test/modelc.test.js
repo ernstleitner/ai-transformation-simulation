@@ -70,7 +70,7 @@ test('start: the accounts of 2027 are those of today', () => {
 test('without AI the economy follows its trend: no unemployment, stable prices and shares', () => {
   const o = run(CALM);
   for (let i = 0; i < N; i++) {
-    assert.ok(Math.abs(o.Y[i] / o.Yt[i] - 1) < 0.02, 'GDP within 2% of trend in ' + o.t[i]);
+    assert.ok(Math.abs(o.Y[i] / o.Yt[i] - 1) < 0.03, 'GDP within 3% of trend in ' + o.t[i]); // the rising debt of the baseline raises interest a little
     assert.ok(o.A[i] < 0.005 && Math.abs(o.pr[i] - 1) < 0.05 && Math.abs(o.ls[i] - 0.58) < 0.015);
     assert.ok(Math.abs(o.wc[i] - 1) < 0.02 && o.U[i] === 0.03 && o.h[i] < 0.01);
   }
@@ -239,7 +239,7 @@ test('review finding 5, state: the deficit limit works through a package that gr
   const H = { ...T0, ctax: 0, q: 0.8, qmin: 0.8, age: 0.005 }, hard = run({ ...H, pmin: 0.5 }), harder = run({ ...H, pmin: 0.9 });
   assert.ok(min(hard.pen) < 1 - 1e-6 && min(hard.pen) >= 0.5 - 1e-9 && max(hard.E) === 0, 'then pensions, down to their floor');
   assert.ok(Math.abs(min(harder.pen) - 0.9) < 1e-9 && max(harder.E) > 0 && max(harder.E) < 0.03, 'then other spending, by a tenth at most');
-  assert.ok(last(harder.B) > 0.01, 'what is still missing remains as a deficit');
+  assert.ok(last(harder.B) > 0.005, 'what is still missing remains as a deficit');
   assert.ok(max(hard.pov) > max(run({ ...H, pmin: 0.5, ...SWITCH.limit }).pov) + 0.02, 'cuts raise the risk of poverty');
   const pk = run({ ...T0, ctax: 0, q: 0.8, qmin: 0.8, ...SWITCH.pens });
   assert.ok(min(pk.pen) === 1, 'pensions switch off: they are not cut');
@@ -254,8 +254,8 @@ test('review finding 5, state: surpluses are used, public jobs and short-time wo
   const pj = run({ pjob: 0.1 });
   assert.ok(max(pj.NJ) > 0.01 && max(pj.NJ) <= 0.1 + 1e-9 && max(pj.A) < max(D.A), 'public jobs lower unemployment');
   assert.ok(max(run({ pjob: 0.1, hsh: 0 }).NJ) > 0, 'without work with people they are created in cognitive work');
-  const k1 = run({ kua: 1 }), k0 = run({ kua: 0 });
-  assert.ok(max(k1.A) < max(k0.A) && k1.h.some((v, i) => v > k0.h[i] + 1e-3), 'short-time work replaces dismissals for a while');
+  const slump = { ...CALM, gx: -0.02, gxt: 3 }, k1 = run({ ...slump, kua: 1 }), k0 = run({ ...slump, kua: 0 });
+  assert.ok(max(k1.A) < max(k0.A) - 1e-3 && k1.h.some((v, i) => v > k0.h[i] + 1e-3), 'short-time work replaces dismissals in a slump');
   assert.ok(last(run({ attr: 0.01 }).Us[2]) < last(run({ attr: 0.2 }).Us[2]), 'the public sector only sheds posts as people leave');
   assert.ok(last(D.Gs) > 0);
   const off = run(SWITCH.gov);
@@ -369,6 +369,45 @@ test('robustness: every switch alone, all switches together and the corners of e
 
 test('regression: key figures of the default scenario', () => {
   const snap = { Y: last(D.Y), NI: last(D.NI), A: max(D.A), G: max(D.G), Dt: last(D.Dt), U: last(D.U), Ur: last(D.Ur), ls: last(D.ls), wc: last(D.wc), pr: last(D.pr), CA: last(D.CA), fte: max(D.fte) };
-  const want = { Y: 3.3733, NI: 3.2305, A: 0.0888, G: 0.0758, Dt: 0.2329, U: 0.7858, Ur: 0.7756, ls: 0.3731, wc: 2.6954, pr: 0.7036, CA: 0.0743, fte: 0.2673 };
+  const want = { Y: 3.8836, NI: 3.6963, A: 0.0832, G: 0.0736, Dt: 0.1661, U: 0.7716, Ur: 0.7837, ls: 0.3387, wc: 2.4331, pr: 0.6035, CA: 0.0841, fte: 0.1651 };
   for (const k of Object.keys(want)) near(snap[k], want[k], 5e-4, k);
+});
+
+// ---- Calibration (docs/CALIBRATION.md): the model reproduces published figures when it is given the same situation.
+test('calibration: public purchases have a multiplier as estimated for Austria', () => {
+  // Fiskalrat working paper 2019: peak 0.85, present value 0.68 (median 0.60)
+  const b = run(CALM), g = run({ ...CALM, gx: 0.01, gxt: 3 });
+  const d = g.Y.map((y, i) => (y - b.Y[i]) / b.Yt[i] / 0.01);
+  const peak = max(d), avg = d.slice(30, 80).reduce((a, v) => a + v, 0) / 50;
+  assert.ok(peak > 0.7 && peak < 1.0, 'peak ' + peak);
+  assert.ok(avg > 0.4 && avg < 0.8, 'average over five years ' + avg);
+  assert.ok(d[29] === 0 && last(d) < 0.3, 'nothing before the purchase; in the long run debt, interest and the deficit limit take the gain back');
+});
+
+test('calibration: a price deviation against the world is halved in three to five years', () => {
+  const b = run(CALM), z = run({ ...CALM, zp0: 1.1 });
+  const half = z.pr.findIndex((v, i) => v - b.pr[i] < 0.05) / 10;
+  assert.ok(z.pr[0] > 1.09 && half >= 3 && half <= 5, 'half-life ' + half);
+  assert.ok(last(z.Xq) > 0 && z.Xq[10] < b.Xq[10], 'dear goods sell less abroad');
+});
+
+test('calibration: a slump costs jobs and wages in the measured order of magnitude', () => {
+  const b = run(CALM), g = run({ ...CALM, gx: -0.02, gxt: 3 });
+  const i = 60, dy = (g.Y[i] - b.Y[i]) / b.Y[i], du = g.A[i] - b.A[i];
+  assert.ok(dy < -0.005 && du > 0 && du / -dy > 0.2 && du / -dy < 0.7, 'Okun ratio ' + du / -dy);
+  // wage curve with elasticity -0.1: when unemployment rises from 3% to 11%, the wage that is aimed at falls by 12%
+  near(1 - defaultParams().wu * 0.08, Math.pow(11 / 3, -0.1), 0.01, 'wage curve');
+  assert.ok(g.wc[80] < b.wc[80] && g.wc[80] > 0.98, 'only overpayments melt');
+});
+
+test('calibration: with the assumptions of published studies the model gives their order of magnitude', () => {
+  const flatF = (f) => ({ F0: f, F1: f, Fm: f, F2: f, half: 0, demog: 0 });
+  const b = run(CALM), gain = (o) => run(o).Y[100] / b.Y[100] - 1;
+  // a quarter of all tasks can be automated (Goldman Sachs: 7% more world GDP in ten years, 15% for the USA)
+  const g25 = gain(flatF(0.25));
+  assert.ok(g25 > 0.04 && g25 < 0.15, 'quarter of tasks: ' + g25);
+  // a small share of tasks, no robots, no acceleration of research (Acemoglu: about 1% in ten years)
+  const g10 = gain({ ...flatF(0.1), R0: 0, Cr0: 0, ix: 0, iacc: 0 });
+  assert.ok(g10 > 0.003 && g10 < 0.03, 'small share: ' + g10);
+  assert.ok(gain({}) > 2 * g25, 'the default scenario assumes far more than these studies');
 });

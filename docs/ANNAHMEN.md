@@ -9,6 +9,8 @@ Diese Liste wird mit `npm run assumptions` aus `js/config.js` und `js/i18n.js` e
 - **Überschlag:** Grob hergeleitet, mit großer Unsicherheit.
 - **Aus dem Gedächtnis, nicht geprüft:** Bekannte Größenordnung, die noch gegen die Originalquelle zu prüfen ist.
 - **Aus Suchergebnissen berechnet:** Aus Zahlen in Suchergebnissen gerechnet, nicht gegen die Originaltabelle geprüft.
+- **Recherchiert, Quelle in docs/KALIBRIERUNG.md:** Aus einer veröffentlichten Schätzung oder Statistik übernommen; die Quelle wurde über eine Websuche gefunden, nicht im Volltext geprüft.
+- **Am Modell kalibriert, siehe docs/KALIBRIERUNG.md:** So eingestellt, dass das Modell eine veröffentlichte Kennzahl trifft.
 
 Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder verbessern kann, ist eingeladen, das beizutragen.
 
@@ -248,15 +250,15 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
 |---|---|---|---|---|
-| Beweglichkeit der Preise | `pflex` | 0,5 | Setzung | Keine empirische Grundlage für das Modell. Preise reagieren in Österreich als Teil des Euroraums nur über Kosten und Löhne, daher träge. |
+| Beweglichkeit der Preise | `pflex` | 0,7 | Am Modell kalibriert, siehe docs/KALIBRIERUNG.md | Eingestellt, bis eine Preisabweichung gegenüber der Welt im Modell in rund vier Jahren zur Hälfte abgebaut ist; die Forschung nennt drei bis fünf Jahre. |
 | Tempo der Lohnanpassung nach oben | `wsp` | 35 % | Setzung | Angelehnt an die Lohnformel der Sozialpartner (Inflation plus Teil der Produktivität). Nicht recherchiert. |
-| Lohndruck durch Arbeitslosigkeit | `wu` | 0,5 | Aus dem Gedächtnis, nicht geprüft | Größenordnung von Lohnkurven aus der Literatur (rund 0,1 je Verdopplung der Arbeitslosigkeit), hier höher angesetzt. Nicht geprüft. |
+| Lohndruck durch Arbeitslosigkeit | `wu` | 1,5 | Recherchiert, Quelle in docs/KALIBRIERUNG.md | Lohnkurve: 10 % mehr Arbeitslosigkeit senken den Lohn um rund 1 % (Elastizität −0,1, Blanchflower und Oswald, auch für Österreich). Die Kurve ist gekrümmt, das Modell rechnet gerade: 1,5 trifft sie bei 9 bis 12 % Arbeitslosigkeit und unterschätzt die Wirkung kleiner Anstiege. |
 
 ## Vermögen und Vorsicht
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
 |---|---|---|---|---|
-| Ausgaben aus Vermögen pro Jahr | `omega` | 3 % | Aus dem Gedächtnis, nicht geprüft | Übliche Schätzungen für den Konsum aus Vermögen liegen bei 2 bis 5 % pro Jahr. Nicht geprüft. |
+| Ausgaben aus Vermögen pro Jahr | `omega` | 3 % | Recherchiert, Quelle in docs/KALIBRIERUNG.md | EZB-Arbeiten schätzen für den Euroraum rund 3 Cent Konsum je Euro Vermögen (Median der Haushalte 3,1 Cent, reichste Gruppe 0,4 Cent). |
 | Vorsichtssparen | `prec` | 1 | Setzung | Keine empirische Grundlage. |
 | Mindestausschüttung der Gewinne | `pay` | 60 % | Setzung | Keine empirische Grundlage. Betriebe schütten mehr aus, wenn sie weniger investieren. |
 
@@ -266,21 +268,21 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 |---|---|---|---|---|
 | Dauer der Umschulung | `retr` | 2 Jahre | Setzung | Eine Lehre oder Fachausbildung dauert zwei bis drei Jahre. |
 | Anteil, der nicht wechseln kann | `immob` | 50 % | Setzung | Keine empirische Grundlage. Alter, Gesundheit und Wohnort begrenzen den Wechsel. |
-| Leistung nach dem Wechsel | `mprod` | 80 % | Setzung | Keine empirische Grundlage. |
+| Leistung nach dem Wechsel | `mprod` | 80 % | Recherchiert, Quelle in docs/KALIBRIERUNG.md | Österreichische Verwaltungsdaten: zehn Jahre nach einem Jobverlust liegen die Löhne noch rund 8 % tiefer, im am stärksten betroffenen Viertel fast 30 %. Das Modell startet bei −20 % und holt mit einer Zeitkonstante von zehn Jahren auf; das ergibt nach zehn Jahren −7 %. |
 | Vorzeitiger Rückzug pro Jahr | `early` | 5 % | Setzung | Keine empirische Grundlage. Österreich hat eine lange Tradition vorzeitiger Pensionen. |
 | Zuwanderung bei knapper Arbeit | `mig` | 0,3 % | Setzung | Keine empirische Grundlage. |
-| Kürzer arbeiten bei höherem Einkommen | `hinc` | 0,25 | Aus dem Gedächtnis, nicht geprüft | Die Arbeitszeit ist in hundert Jahren bei vielfach höherem Einkommen etwa um die Hälfte gesunken; das entspricht grob 0,2 bis 0,3. Nicht geprüft. |
+| Kürzer arbeiten bei höherem Einkommen | `hinc` | 0,1 | Recherchiert, Quelle in docs/KALIBRIERUNG.md | Boppart, Krusell und Wallenius: Der Einkommenseffekt überwiegt nur wenig, die Elastizität des Arbeitsangebots zum Lohn liegt bei −0,10. |
 
 ## Grenzen und Kosten der Umstellung
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
 |---|---|---|---|---|
 | Aufgaben, die bei Menschen bleiben | `over` | 10 % | Szenario | Reine Szenario-Annahme: Aufsicht, Haftung und Verantwortung bleiben bei Menschen. |
-| Anteil der Nachahmer | `imi` | 50 % | Setzung | Angelehnt an Verbreitungskurven früherer Technologien. Nicht geschätzt. |
+| Anteil der Nachahmer | `imi` | 80 % | Recherchiert, Quelle in docs/KALIBRIERUNG.md | Verbreitungsmodelle nach Bass: Nachahmung (im Mittel 0,38) wiegt weit mehr als eigener Antrieb (0,03). Die Mittelwerte stammen aus einer Übersicht ohne geprüfte Originalquelle. |
 | Kosten der Umstellung | `conv` | 50 % | Setzung | Keine empirische Grundlage. |
-| Werkzeugeffekt | `aug` | 20 % | Aus dem Gedächtnis, nicht geprüft | Einzelne Studien zu KI-Werkzeugen berichten 10 bis 40 % mehr Leistung bei bestimmten Tätigkeiten. Nicht geprüft und nicht auf alle Arbeit übertragbar. |
+| Werkzeugeffekt | `aug` | 20 % | Recherchiert, Quelle in docs/KALIBRIERUNG.md | Feldversuche: 14 % mehr gelöste Fälle im Kundendienst (Brynjolfsson, Li, Raymond), 26 % mehr erledigte Aufgaben mit Programmierhilfe. 20 % liegt dazwischen; gilt für Aufgaben, in denen KI genutzt wird. |
 | Neue Aufgaben für Menschen | `newt` | 30 % | Aus dem Gedächtnis, nicht geprüft | Historisch haben neue Aufgaben einen großen Teil der Verdrängung ausgeglichen (Acemoglu und Restrepo). Der Wert ist gesetzt. |
-| Ersetzbarkeit von Mensch und Maschine | `sigi` | 0,2 | Setzung | Keine empirische Grundlage. Entscheidet stark über die Wirtschaftsleistung: 0,1 ergibt 2050 rund ein Zehntel weniger, 1 fast das Doppelte. |
+| Ersetzbarkeit von Mensch und Maschine | `sigi` | 0,3 | Recherchiert, Quelle in docs/KALIBRIERUNG.md | Die Ersetzbarkeit von Arbeit und Kapital liegt nach Bereinigung um Verzerrungen bei 0,3 (Metaanalyse von Gechert und anderen über 121 Studien; unbereinigt 0,9). Für Aufgaben von Mensch und KI gibt es noch keine Messung; der Wert ist eine Übertragung. |
 | Kostensockel der KI | `cfl` | 1 % | Setzung | Energie und Chips haben einen Preis. Keine empirische Grundlage für die Höhe. |
 | Kostensockel der Roboter | `rfl` | 10 % | Setzung | Material und Wartung haben einen Preis. Keine empirische Grundlage für die Höhe. |
 | Akzeptanz steigt mit dem Preis | `hpr` | 0,5 | Setzung | Keine empirische Grundlage. |
@@ -291,8 +293,8 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
 |---|---|---|---|---|
-| Auslandsbesitz an heimischen Betrieben | `fown` | 30 % | Aus dem Gedächtnis, nicht geprüft | Ausländische Direktinvestitionen sind in Österreich hoch. Der Wert ist nicht recherchiert. |
-| Gewinnverlagerung | `pshift` | 1 | Aus dem Gedächtnis, nicht geprüft | Schätzungen der Halbelastizität der Gewinnsteuerbasis liegen um 1. Nicht geprüft. |
+| Auslandsbesitz an heimischen Betrieben | `fown` | 25 % | Recherchiert, Quelle in docs/KALIBRIERUNG.md | Statistik Austria: auslandskontrollierte Unternehmen erwirtschaften 25 % der Bruttowertschöpfung. |
+| Gewinnverlagerung | `pshift` | 1 | Recherchiert, Quelle in docs/KALIBRIERUNG.md | Metaanalysen: Halbelastizität der ausgewiesenen Gewinne zum Steuerunterschied 0,8 (Heckemeyer und Overesch) bis 1,0 (Beer, de Mooij und Liu; für jüngste Jahre 1,5). |
 
 ## Staat als Akteur
 
@@ -300,13 +302,13 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 |---|---|---|---|---|
 | Steuern auf den Konsum | `tc` | 20 % | Überschlag | Umsatzsteuer und Verbrauchsteuern rund 11 % des BIP bei einem Konsum von gut der Hälfte des BIP. Aus dem Gedächtnis. |
 | Ausgaben folgen der Wirtschaft | `gy` | 50 % | Setzung | Keine empirische Grundlage. |
-| Alterung pro Jahr | `age` | 0,1 % | Aus dem Gedächtnis, nicht geprüft | Langfristprojektionen nennen für Österreich einige Prozentpunkte des BIP bis 2050 bis 2070. Nicht geprüft. |
+| Alterung pro Jahr | `age` | 0,06 % | Recherchiert, Quelle in docs/KALIBRIERUNG.md | EU-Kommission, Ageing Report 2024: die alterungsbedingten Ausgaben Österreichs steigen von 27,7 % des BIP (2022) auf 29,5 % (2050), also um rund 0,06 Prozentpunkte pro Jahr. |
 | Sparpaket: Anteil Steuern | `ctax` | 50 % | Setzung | Politische Entscheidung. |
 | Überschuss für öffentliche Leistungen | `gpub` | 30 % | Setzung | Politische Entscheidung. |
 | Öffentliche Stellen für Arbeitslose | `pjob` | 0 % | Setzung | Politische Entscheidung. Ausgangswert 0: Das Instrument ist ausgeschaltet. |
 | Kurzarbeit | `kua` | 30 % | Setzung | Angelehnt an die Kurzarbeit der Jahre 2009 und 2020. Nicht recherchiert. |
-| Abgang im öffentlichen Dienst pro Jahr | `attr` | 4 % | Überschlag | Bei rund 35 Dienstjahren scheiden pro Jahr etwa 3 % aus, dazu Wechsel. |
-| Zinsaufschlag bei höherer Schuld | `rprem` | 0,2 % | Aus dem Gedächtnis, nicht geprüft | Schätzungen liegen bei einigen Hundertstel Prozentpunkten je Prozentpunkt Schuldenquote. Nicht geprüft. |
+| Abgang im öffentlichen Dienst pro Jahr | `attr` | 3,5 % | Recherchiert, Quelle in docs/KALIBRIERUNG.md | Bundeskanzleramt 2025: 44 % der Bundesbediensteten gehen in den nächsten 13 Jahren in Pension, das sind rund 3,4 % pro Jahr. |
+| Zinsaufschlag bei höherer Schuld | `rprem` | 0,3 % | Recherchiert, Quelle in docs/KALIBRIERUNG.md | EU-Kommission (Pamies, Carnot, Patarau 2021): ein Prozentpunkt mehr Schulden erhöht den Zinsaufschlag um rund 3 Basispunkte, also 0,3 Punkte je 10 Punkte Schuldenquote; bei hohen Schulden bis zum Doppelten. |
 
 ## Feste Annahmen im Modell
 

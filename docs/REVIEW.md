@@ -24,7 +24,7 @@ Variants A and B are unchanged, so that earlier results stay reproducible. Their
 
 Income that is not spent goes nowhere, and nothing reacts when output finds no buyer: not prices, not interest, not investment, not wealth. A closed economy can therefore not sell a productivity gain at all. Without exports, GDP in 2050 is 0.98 (A) and 0.96 (B) times the trend without AI, although potential output is almost twice the trend. The demand gap never stabilises: 23% of GDP in 2050 and 92% in 2090 in A, 35% and 146% in B. The slider `mult` is a loop gain on top of a gap that already contains the multiplier; moving it from 0 to 2 changes GDP in A from 2.52 to 0.85.
 
-**Variant C:** GDP is the sum of consumption, investment, public purchases and exports minus imports. Demand comes from the incomes of the step before, so the multiplier arises by itself and `mult` is gone. Unspent income becomes household wealth, and part of wealth is spent. Prices give way while capacity is idle, interest falls in a slump, investment follows expected sales. Demand above capacity is imported. The sector balances close to rounding error in every step. A closed economy now reaches about 1.9 times the trend.
+**Variant C:** GDP is the sum of consumption, investment, public purchases and exports minus imports. Demand comes from the incomes of the step before, so the multiplier arises by itself and `mult` is gone. Unspent income becomes household wealth, and part of wealth is spent. Prices give way while capacity is idle, interest falls in a slump, investment follows expected sales. Demand above capacity is imported. The sector balances close to rounding error in every step. A closed economy now reaches about twice the trend.
 
 ### 2. The rest of the world closes the model silently
 
@@ -75,11 +75,11 @@ These are errors, not modelling choices. They are left in A and B so that earlie
 
 ## Limits of variant C
 
-- **The values are not researched.** The default gives GDP in 2050 at 3.4 times today's level, driven by values without an empirical basis (`sigi`, `over`, the cost floors). Treat the level as open.
+- **Only part of the values is researched.** Thirteen values of variant C were researched or calibrated after the review ([CALIBRATION.md](CALIBRATION.md)). The default gives GDP in 2050 at 3.9 times today's level. Given the assumptions of published studies the model returns their order of magnitude, so the level follows from the scenario; it still depends strongly on values without a basis (the price elasticity of trade, `over`, the cost floors).
 - **One relative price, no price level.** There is a price of Austrian goods against the world, but no inflation. Public accounts and wages are in units of domestic output (findings on prices in the budget and on deflated wages: open or partly).
 - **The world is a reduced form.** Demand abroad follows the changeover abroad; the world has no accounts of its own.
-- **Limits remain.** The relative price is held between 0.3 and 3; beyond about 2080 the lower limit is reached. The series `lim` counts the steps in which this happens.
-- **Without fiscal policy a closed economy keeps a gap** of about 13% in 2050; prices and interest alone do not close it fully.
+- **Limits remain.** The relative price is held between 0.3 and 3; beyond about 2070 the lower limit is reached. The series `lim` counts the steps in which this happens.
+- **Without fiscal policy a closed economy keeps a gap** of about 16% in 2050; prices and interest alone do not close it fully.
 - **Poverty risk is a rough indicator**, derived from the incomes of the groups, not from a distribution.
 - **The political brake** looks at each kind of work, not at exposed and sheltered industries; a reaction through redistribution exists only as the tax share of the package.
 - **Energy and land** are not inputs; the fund's return carries no risk; the provider margin still falls with the calendar.
