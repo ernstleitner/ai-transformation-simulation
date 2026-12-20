@@ -31,6 +31,7 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Wenig regulierte Privatwirtschaft | `tauP` | 3 Jahre | Setzung | Angelehnt an frühere Technologien (Cloud rund 6 Jahre), verkürzt, weil KI den Umbau teils selbst leistet. Für Österreich wegen vieler kleiner Betriebe etwas länger. |
 | Regulierte Branchen | `tauR` | 6 Jahre | Setzung | Haftung und Zulassung in Medizin, Recht und Finanzen. |
 | Öffentlicher Sektor | `tauO` | 9 Jahre | Setzung | Dienstrecht und politische Abläufe. |
+| Öffentlicher Sektor, in Variante C | `tauO` | 6 Jahre | Setzung | Gesetzt wie die regulierten Branchen: Der öffentliche Sektor stellt etwa so schnell um wie diese; der Unterschied liegt in den Gehältern, die dem Markt nicht folgen. |
 | Aufschlag durch Arbeitsrecht | `law` | 1 Jahr | Setzung | Kündigungsschutz in Österreich schwächer als in Deutschland, stärker als in den USA. |
 | Abhängigkeit des Tempos von der Fähigkeit | `sigma` | 60 % | Setzung | Keine empirische Grundlage. |
 
@@ -312,7 +313,7 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Überschuss für öffentliche Leistungen | `gpub` | 30 % | Setzung | Politische Entscheidung. |
 | Öffentliche Stellen für Arbeitslose | `pjob` | 0 % | Setzung | Politische Entscheidung. Ausgangswert 0: Das Instrument ist ausgeschaltet. |
 | Kurzarbeit | `kua` | 30 % | Setzung | Angelehnt an die Kurzarbeit der Jahre 2009 und 2020. Nicht recherchiert. |
-| Abgang im öffentlichen Dienst pro Jahr | `attr` | 3,5 % | Recherchiert, Quelle in docs/KALIBRIERUNG.md | Bundeskanzleramt 2025: 44 % der Bundesbediensteten gehen in den nächsten 13 Jahren in Pension, das sind rund 3,4 % pro Jahr. |
+| Abgang im öffentlichen Dienst pro Jahr | `attr` | 10 % | Setzung | Gesetzt, damit der öffentliche Sektor etwa so schnell umstellt wie die regulierten Branchen. Pensionierungen allein wären rund 3,4 % pro Jahr (Bundeskanzleramt 2025: 44 % der Bundesbediensteten gehen in den nächsten 13 Jahren in Pension); dazu kommen Wechsel und nicht nachbesetzte Stellen. |
 | Zinsaufschlag bei höherer Schuld | `rprem` | 0,3 % | Recherchiert, Quelle in docs/KALIBRIERUNG.md | EU-Kommission (Pamies, Carnot, Patarau 2021): ein Prozentpunkt mehr Schulden erhöht den Zinsaufschlag um rund 3 Basispunkte, also 0,3 Punkte je 10 Punkte Schuldenquote; bei hohen Schulden bis zum Doppelten. |
 
 ## Feste Annahmen im Modell

@@ -31,7 +31,7 @@ function setGroup(g,on,open){
   g.state.textContent=isOn?'':T.off;
 }
 const GROUPS=[];
-let VB=0;const VUI={btn:[]},VKEY=['a','b','c'],CTLBOX={};// way of calculating: 0 = variant A, 1 = variant B, 2 = variant C
+let VB=2;const VUI={btn:[]},VKEY=['a','b','c'],CTLBOX={};// way of calculating: 0 = variant A, 1 = variant B, 2 = variant C (shown at the start)
 const defOf=(id,v)=>v===2&&id in DEFC?DEFC[id]:DEFS[id];
 function setVariant(v){const ch=VB!==v;
   // a control with its own starting value in variant C follows the variant, unless the user has moved it
@@ -79,7 +79,7 @@ function buildControls(){
     for(const [id,min,max,step,def,unit] of items){
       DEFS[id]=def;
       const d=el('div',{class:'ctl'}),lab=el('label',{for:id}),hint=el('small');
-      d.append(lab,el('output',{id:id+'_o',for:id}),el('input',{type:'range',id,min,max,step,value:def,'data-unit':unit}),hint);
+      d.append(lab,el('output',{id:id+'_o',for:id}),el('input',{type:'range',id,min,max,step,value:defOf(id,VB),'data-unit':unit}),hint);
       TXT.push(()=>{const c=(VB===2&&T.ctlC[id])||T.ctl[id];lab.textContent=c[0];hint.textContent=c[1];hint.hidden=!c[1];});
       g.body.append(d);CTLBOX[id]=d;
     }

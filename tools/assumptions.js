@@ -155,12 +155,13 @@ const SRC = {
   gpub: ['choice', { de: 'Politische Entscheidung.', en: 'A political decision.' }],
   pjob: ['choice', { de: 'Politische Entscheidung. Ausgangswert 0: Das Instrument ist ausgeschaltet.', en: 'A political decision. Starting value 0: the instrument is off.' }],
   kua: ['choice', { de: 'Angelehnt an die Kurzarbeit der Jahre 2009 und 2020. Nicht recherchiert.', en: 'Based on short-time work in 2009 and 2020. Not researched.' }],
-  attr: ['source', { de: 'Bundeskanzleramt 2025: 44 % der Bundesbediensteten gehen in den nächsten 13 Jahren in Pension, das sind rund 3,4 % pro Jahr.', en: 'Federal Chancellery 2025: 44% of federal employees retire within the next 13 years, about 3.4% a year.' }],
+  attr: ['choice', { de: 'Gesetzt, damit der öffentliche Sektor etwa so schnell umstellt wie die regulierten Branchen. Pensionierungen allein wären rund 3,4 % pro Jahr (Bundeskanzleramt 2025: 44 % der Bundesbediensteten gehen in den nächsten 13 Jahren in Pension); dazu kommen Wechsel und nicht nachbesetzte Stellen.', en: 'Set so that the public sector changes over about as fast as the regulated industries. Retirements alone would be about 3.4% a year (Federal Chancellery 2025: 44% of federal employees retire within the next 13 years); job changes and posts that are not filled again come on top.' }],
   rprem: ['source', { de: 'EU-Kommission (Pamies, Carnot, Patarau 2021): ein Prozentpunkt mehr Schulden erhöht den Zinsaufschlag um rund 3 Basispunkte, also 0,3 Punkte je 10 Punkte Schuldenquote; bei hohen Schulden bis zum Doppelten.', en: 'European Commission (Pamies, Carnot, Patarau 2021): one percentage point more debt raises the spread by about 3 basis points, that is 0.3 points per 10 points of the debt ratio; up to twice that at high debt.' }],
 };
 // Assumptions fixed in js/model.js: [assumption, value, status, rationale], each text in both languages.
 // Rationale of the starting values that differ in variant C (DEFC in js/config.js)
 const SRCC = {
+  tauO: { st: 'choice', de: 'Gesetzt wie die regulierten Branchen: Der öffentliche Sektor stellt etwa so schnell um wie diese; der Unterschied liegt in den Gehältern, die dem Markt nicht folgen.', en: 'Set like the regulated industries: the public sector changes over about as fast as they do; the difference lies in pay, which does not follow the market.' },
   elast: { de: 'Für Österreich: kurzfristig 0,3 bis 0,6 (OeNB 2017), langfristig rund 1,0 (WIFO); allgemein nach sieben bis zehn Jahren 1,75 bis 2,25 (Boehm, Levchenko, Pandalai-Nayar 2023). 1,5 liegt in der Mitte dieser Spanne. Quellen in docs/KALIBRIERUNG.md.', en: 'For Austria: 0.3 to 0.6 in the short run (OeNB 2017), about 1.0 in the long run (WIFO); in general 1.75 to 2.25 after seven to ten years (Boehm, Levchenko, Pandalai-Nayar 2023). 1.5 lies in the middle of this range. Sources in docs/CALIBRATION.md.' },
   kcf: { de: 'Der Preis für eine gegebene KI-Leistung fällt um das 9- bis 900-Fache pro Jahr, zwei Jahre nach Erscheinen noch um das 4,7-Fache (Epoch AI); die besten Modelle werden dagegen teurer. Eine Halbierung pro Jahr ist dagegen vorsichtig. Quellen in docs/KALIBRIERUNG.md.', en: 'The price of a given AI performance falls 9 to 900 times a year, two years after release still 4.7 times (Epoch AI); the best models, however, get dearer. Halving every year is cautious by comparison. Sources in docs/CALIBRATION.md.' },
 };
@@ -221,7 +222,7 @@ function render(lang) {
       const src = SRC[id];
       if (!src) throw new Error('No origin for ' + id);
       out.push(`| ${T.ctl[id][0]} | \`${id}\` | ${t.num(def)}${t.unit(def, u)} | ${STATUS[src[0]][lang]} | ${src[1][lang]} |`);
-      if (id in DEFC) out.push(`| ${T.ctl[id][0]}${t.inC} | \`${id}\` | ${t.num(DEFC[id])}${t.unit(DEFC[id], u)} | ${STATUS.source[lang]} | ${SRCC[id][lang]} |`);
+      if (id in DEFC) out.push(`| ${T.ctl[id][0]}${t.inC} | \`${id}\` | ${t.num(DEFC[id])}${t.unit(DEFC[id], u)} | ${STATUS[SRCC[id].st || 'source'][lang]} | ${SRCC[id][lang]} |`);
     }
     out.push('');
   }

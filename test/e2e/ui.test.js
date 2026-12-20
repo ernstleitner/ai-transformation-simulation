@@ -16,13 +16,15 @@ let browser;
 test.before(async () => { if (chromium) browser = await chromium.launch(); });
 test.after(async () => { if (browser) await browser.close(); });
 
-async function open(hash = 'en', context = {}) {
+// The page starts in variant C. Most tests below were written for variant A and choose it first (variant = 0).
+async function open(hash = 'en', context = {}, variant = 0) {
   const ctx = await browser.newContext({ viewport: { width: 1300, height: 900 }, ...context });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   await page.goto(URL + (hash ? '#' + hash : ''));
+  if (variant !== 2) await page.click('#variant' + variant);
   return { page, errors, close: () => ctx.close() };
 }
 const tiles = (page) => page.$$eval('.tile', (els) => els.map((e) => e.innerText.replace(/\n+/g, ' | ')));
@@ -37,7 +39,7 @@ for (const lang of ['de', 'en']) {
     assert.equal(await page.innerText('h1'), 'AI Transformation Simulation');
     assert.equal(await page.innerText('header .tag'), T.tagline);
     assert.equal((await tiles(page)).length, 25);
-    assert.equal(await page.locator('.plot svg').count(), 10);
+    assert.equal(await page.locator('.plot svg:visible').count(), 9);
     assert.equal(await page.locator('#tbl tr').count(), 25);
     assert.equal(await page.locator('#tbl th').count(), T.cols.length);
     assert.equal(await page.locator('.model li').count(), 38);
@@ -337,6 +339,21 @@ for (const lang of ['de', 'en']) {
   });
 }
 
+test('variants: the page starts in variant C, with its starting values and results', opts, async () => {
+  const { page, errors, close } = await open('en', {}, 2);
+  assert.equal(await page.getAttribute('#variant2', 'aria-pressed'), 'true');
+  assert.equal(await page.getAttribute('#variant0', 'aria-pressed'), 'false');
+  assert.equal(await page.innerText('#vhint'), I18N.en.variants.c[1]);
+  for (const id in DEFC) assert.equal(+(await page.inputValue('#' + id)), DEFC[id], id);
+  for (const id of UNUSED[2]) assert.equal(await page.locator('#' + id).evaluate((e) => e.closest('.ctl').hidden), true, id);
+  const start = await tiles(page);
+  await page.click('#variant0'); await page.click('#variant2');
+  assert.deepEqual(await tiles(page), start, 'coming back from variant A gives the same result');
+  assert.ok(!/undefined|NaN/.test(await page.innerText('body')));
+  assert.deepEqual(errors, []);
+  await close();
+});
+
 test('variants: controls with their own starting value in variant C follow the variant unless moved by hand', opts, async () => {
   const { page, errors, close } = await open('en');
   const def = Object.fromEntries(CTL.flatMap(([, list]) => list.map((c) => [c[0], c[4]])));
@@ -394,7 +411,7 @@ test('layout: works on a phone and in dark mode without horizontal scrolling', o
     const { page, errors, close } = await open('de', context);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     assert.ok(wide <= 1, 'page is wider than the screen by ' + wide);
-    assert.equal(await page.locator('.plot svg').count(), 10);
+    assert.equal(await page.locator('.plot svg:visible').count(), 9);
     assert.deepEqual(errors, []);
     await close();
   }

@@ -220,7 +220,7 @@ test('wealth: unspent income accumulates and is spent later; fear for the job ra
   const off = run(SWITCH.wealth);
   assert.ok(last(off.Y) !== last(D.Y));
   assert.ok(run({ sav: 8 }).Cq[40] !== D.Cq[40], 'drawing on savings delays the fall of consumption');
-  const cons = (o) => o.Cq[80] * o.Y[80];
+  const cons = (o) => o.Cq[150] * o.Y[150];
   assert.ok(cons(run({ resp: 1, cprof: 1 })) > cons(run({ resp: 0.5, cprof: 0.2 })));
 });
 
@@ -471,9 +471,22 @@ test('end state: after the changeover growth settles at the trend plus the perma
   assert.ok(max(E.Fh) <= 0.9 + 1e-9);
 });
 
+test('public sector: with the starting values it changes over about as fast as the regulated industries; its pay does not follow the market down', () => {
+  for (const i of [30, 80, 130, 230]) near(D.Us[2][i], D.Us[1][i], 0.03, 'public against regulated at step ' + i);
+  assert.ok(last(run({ attr: 0.035, tauO: 9 }).Us[2]) < last(D.Us[2]) - 0.2, 'slow attrition and long delays hold it back');
+  // with wages below the agreed level in the market, the saving of the state from AI is still counted at full pay
+  const low = run({ wsp: 0.05, wu: 2 }), k = low.wc.findIndex((v) => v < 0.99);
+  assert.ok(k > 0 && low.Gs[k] > 0, 'saving while market wages are lower');
+});
+
+test('thinking power of research never falls: research keeps the capacity it has', () => {
+  for (const o of [D, run({ fspeed: 2 }), run({ g: 0.1 }), run({ t1: 2090 })]) assert.ok(o.M.every((v, i) => i === 0 || v >= o.M[i - 1] - 1e-12));
+  assert.ok(D.M[30] > D.M[0] && last(D.M) > 50);
+});
+
 test('regression: key figures of the default scenario', () => {
   const snap = { Y: last(D.Y), NI: last(D.NI), A: max(D.A), G: max(D.G), Dt: last(D.Dt), U: last(D.U), Ur: last(D.Ur), ls: last(D.ls), wc: last(D.wc), pr: last(D.pr), CA: last(D.CA), fte: max(D.fte) };
-  const want = { Y: 3.4011, NI: 3.2627, A: 0.1422, G: 0.1594, Dt: 0.2217, U: 0.7719, Ur: 0.7397, ls: 0.3834, wc: 3.4429, pr: 0.9383, CA: -0.0283, fte: 0.4666 };
+  const want = { Y: 3.5278, NI: 3.3774, A: 0.1529, G: 0.1667, Dt: 0.2021, U: 0.8386, Ur: 0.7148, ls: 0.3659, wc: 3.3183, pr: 0.9553, CA: -0.0354, fte: 0.4985 };
   for (const k of Object.keys(want)) near(snap[k], want[k], 5e-4, k);
 });
 

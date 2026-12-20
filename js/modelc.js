@@ -43,7 +43,7 @@ function simulateC(p){
 
   // ---- State
   let Ui=[p.U0,p.U0,p.U0],Ur=[0,0,0],Uh=0,Fr=robOn?p.R0:0,Kb=p.Cr0,Ipr=0,Kd=-1;
-  let Ue=[p.U0,0,0],NT=0,hab=0,Q=1,Qw=1,Qg=1;                  // adoption that already works, new tasks, habit, level from new products
+  let Ue=[p.U0,0,0],NT=0,hab=0,Q=1,Qw=1,Qg=1,free=0;                  // adoption that already works, new tasks, habit, level from new products
   let N=[1,1,1],L=[1-p.U0,1-p.U0,1-p.U0],wc=[1,1,1],eff=[1,1,1],RT=[0,0,0],moved=[0,0,0],ER=0; // people, wages, retraining
   let hs=0,hf=[0,0,0],hfi=[0,0,0],hz=0,satA=0,stim=0,zavg=1,dist=[0,0,0];                // hours: by law, by choice; usual utilisation; hardship that politics sees
   let K=K0,Ye=1,Cs=Cs0,YDs=YD0,Wh=WH0,NFA=NFA0,D=p.debt0,Dn=p.debt0,S=0,Kp=0,use=0,reff=p.zins,rT=p.zins;
@@ -63,7 +63,8 @@ function simulateC(p){
     const U=dot(w,Ui),UrT=dot(wr,Ur),Ufs=isW?U:W.U[s],UrfT=isW?UrT:W.Ur[s];   // adoption in the world
     // Thinking power for research: only what is bought counts. A research budget buys 1/cc times as much work from machines as from people,
     // limited by the capacity the world has left. Its doublings (dbl) lift the level of what the world can produce (Qw) and speed up the changeover.
-    const M=1+F*Math.max(0,Math.min(Math.max(0,Cw-Ufs)/RSH,cc>0?1/cc-1:1e6)),dbl=Math.log2(M),mS=1+p.iacc*dbl;
+    free=Math.max(free,Cw-Ufs);   // research does not hand back capacity it already has
+    const M=1+F*Math.max(0,Math.min(free/RSH,cc>0?1/cc-1:1e6)),dbl=Math.log2(M),mS=1+p.iacc*dbl;
     const QwP=Qw;if(isW)Qw+=(Math.pow(1+p.ix,dbl*(1-p.iphys*(1-UrfT)))-Qw)/2*dt;else Qw=W.Qw[s];
     out.Qw.push(Qw);
     // End state: once the tasks are with machines, the push from research levels off, but progress does not stop. AI keeps adding gai per year
@@ -132,7 +133,7 @@ function simulateC(p){
     const Ksh=ivc?Math.min(1,Kd/Math.max(1e-9,use0)):ksT;
     const Icv=p.conv*WAGE*Yt*dot(sh,rates),Inv=Ik+Ir+Idc+Icv,Mr=p.krimp*Ir,Mdc=p.kleak*Idc;
     // State: purchases follow partly the trend, partly the economy; ageing adds to them; what the public sector saves with AI lowers them.
-    const posP=cog*w[2]*Math.max(0,Ui[2]-p.U0),Gs=PW*Yt*posP*Math.max(0,1-cc)*Math.min(1,wc[0]);
+    const posP=cog*w[2]*Math.max(0,Ui[2]-p.U0),Gs=PW*Yt*posP*Math.max(0,1-cc);   // pay in the public service does not follow the market down
     const Cpj=Lpub*PW*Yt*p.wfl,Gage=p.age*x*Yt/2,Gpub=p.gpub*use;
     const Gb=G0*Yt*(1-p.gy+p.gy*Yprev/Yt)+Gage-Gs+Cpj+Gpub+(p.gx&&x>=p.gxt?p.gx*Yt:0);
     // consolidation package (Kp): taxes take the share ctax, the rest is cut: wage replacement down to qmin, then pensions down to pmin, then purchases
@@ -232,7 +233,7 @@ function simulateC(p){
     const mP=dist.map(v=>1/(1+p.pol*Math.max(0,v-p.theta)/p.theta)),mF=1-p.sigma*(1-F),mD=clamp(1-p.phic*G,0.2,1.5),mL=1-p.lbrake*p.lrate;
     const im=(a,top)=>1-p.imi+p.imi*Math.min(2,2*a/Math.max(1e-6,top)),ok=wcost.map((v,i)=>Math.min(1.5,v)*gk[i]);
     for(let i=0;i<3;i++){const top=F*(1-over[i]);d[i]=Math.max(0,top-Ui[i])/pace/(tau[i]+p.law)*mF*mD*mP[0]*mL*mS*ok[0]*im(Ui[i],top)*dt;}
-    d[2]=Math.min(d[2],p.attr*(1-Ui[2])*dt);           // the public sector only sheds posts as people leave
+    d[2]=Math.min(d[2],p.attr*(1-Ui[2])*dt);           // the public sector sheds posts as people leave, change jobs or are not replaced
     let dU=dot(w,d),sC=1;if(dU>0&&U+dU>C)sC=Math.max(0,C-U)/dU;
     Object.assign(m,{compute:sC,politics:mP[0],demand:mD,immature:mF,levy:mL,cost:gk[0]});
     let mn=0.85;for(const k in m)if(m[k]<mn){mn=m[k];br=k;}

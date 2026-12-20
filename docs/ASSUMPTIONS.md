@@ -31,6 +31,7 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Lightly regulated private sector | `tauP` | 3 years | Judgement call | Based on earlier technologies (cloud about 6 years), shortened because AI does part of the conversion itself. Somewhat longer for Austria because of its many small firms. |
 | Regulated industries | `tauR` | 6 years | Judgement call | Liability and licensing in medicine, law and finance. |
 | Public sector | `tauO` | 9 years | Judgement call | Civil service law and political processes. |
+| Public sector, in variant C | `tauO` | 6 years | Judgement call | Set like the regulated industries: the public sector changes over about as fast as they do; the difference lies in pay, which does not follow the market. |
 | Extra delay from labour law | `law` | 1 year | Judgement call | Dismissal protection in Austria is weaker than in Germany and stronger than in the USA. |
 | How much the pace depends on capability | `sigma` | 60% | Judgement call | No empirical basis. |
 
@@ -312,7 +313,7 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Surplus for public services | `gpub` | 30% | Judgement call | A political decision. |
 | Public jobs for the unemployed | `pjob` | 0% | Judgement call | A political decision. Starting value 0: the instrument is off. |
 | Short-time work | `kua` | 30% | Judgement call | Based on short-time work in 2009 and 2020. Not researched. |
-| Attrition in the public service per year | `attr` | 3.5% | Researched, source in docs/CALIBRATION.md | Federal Chancellery 2025: 44% of federal employees retire within the next 13 years, about 3.4% a year. |
+| Attrition in the public service per year | `attr` | 10% | Judgement call | Set so that the public sector changes over about as fast as the regulated industries. Retirements alone would be about 3.4% a year (Federal Chancellery 2025: 44% of federal employees retire within the next 13 years); job changes and posts that are not filled again come on top. |
 | Interest premium with higher debt | `rprem` | 0.3% | Researched, source in docs/CALIBRATION.md | European Commission (Pamies, Carnot, Patarau 2021): one percentage point more debt raises the spread by about 3 basis points, that is 0.3 points per 10 points of the debt ratio; up to twice that at high debt. |
 
 ## Assumptions fixed in the model

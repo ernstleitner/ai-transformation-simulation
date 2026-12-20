@@ -37,7 +37,7 @@ const CTL=[
  ['lab',[['retr',0,5,.5,2,'J'],['immob',0,100,5,50,'%'],['mprod',50,100,5,80,'%'],['early',0,20,1,5,'%'],['mig',0,1,.1,.3,'%'],['hinc',0,1,.05,.1,''],['hsat',0,100,5,30,'%']]],
  ['tec',[['over',0,30,2.5,10,'%'],['imi',0,100,10,80,'%'],['conv',0,200,10,50,'%'],['aug',0,100,5,20,'%'],['newt',0,100,5,30,'%'],['sigi',.1,2,.1,.3,''],['cfl',0,10,.5,1,'%'],['rfl',0,50,2.5,10,'%'],['hpr',0,2,.1,.5,''],['phic',-2,5,.5,0,''],['iabs',0,100,5,30,'%'],['gai',0,3,.25,1,'%']]],
  ['ext',[['fown',0,80,5,25,'%'],['pshift',0,3,.25,1,'']]],
- ['gov',[['tc',0,35,1,20,'%'],['gy',0,100,10,50,'%'],['age',0,.5,.01,.06,'%'],['ctax',0,100,10,50,'%'],['gpub',0,100,10,30,'%'],['pjob',0,15,1,0,'%'],['kua',0,100,10,30,'%'],['attr',1,20,.5,3.5,'%'],['rprem',0,1,.05,.3,'%']]]
+ ['gov',[['tc',0,35,1,20,'%'],['gy',0,100,10,50,'%'],['age',0,.5,.01,.06,'%'],['ctax',0,100,10,50,'%'],['gpub',0,100,10,30,'%'],['pjob',0,15,1,0,'%'],['kua',0,100,10,30,'%'],['attr',1,20,.5,10,'%'],['rprem',0,1,.05,.3,'%']]]
 ];
 // Capability scenarios, in slider units.
 const PRESETS=[['asym',{F0:40,F1:60,Fm:80,F2:90,half:1}],['p95',{F0:40,F1:60,Fm:77.5,F2:95,half:0}],['p100',{F0:40,F1:60,Fm:80,F2:100,half:0}],['p80',{F0:40,F1:60,Fm:70,F2:80,half:0}]];
@@ -55,7 +55,7 @@ const ONLY={labour:[0],newwork:[0],wage:[0],hours:[0,2],innov:[0,2],prod:[1,2],m
 // Controls of a shared group that a way of calculating does not use; they are hidden there. test/variants.test.js keeps this list honest.
 const UNUSED={0:[],1:['beta','vac'],2:['mult','phi','sfree','pass','dom','gsave','beta','iexp','ihum','ic0','icm','vac','egive','irm','fbrake']};
 // Starting values that differ in variant C (see docs/CALIBRATION.md), in the units of the controls.
-const DEFC={elast:1.5,kcf:50};
+const DEFC={elast:1.5,kcf:50,tauO:6};
 // Starting values of all controls as the model reads them; v = 2 gives those of variant C.
 function defaultParams(v){const p={U0:.03};for(const [,items] of CTL)for(const [id,,,,def,unit] of items){const d=v===2&&id in DEFC?DEFC[id]:def;p[id]=unit==='%'?d/100:d;}return p;}
 if(typeof module!=='undefined')module.exports={CTL,PRESETS,POLICY,SWITCH,FLAGS,ONLY,UNUSED,DEFC,defaultParams};
