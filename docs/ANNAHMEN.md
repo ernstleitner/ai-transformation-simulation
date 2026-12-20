@@ -252,7 +252,7 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 
 | Regler | Kennung | Ausgangswert | Status | Begründung |
 |---|---|---|---|---|
-| Beweglichkeit der Preise | `pflex` | 0,7 | Am Modell kalibriert, siehe docs/KALIBRIERUNG.md | Eingestellt, bis eine Preisabweichung gegenüber der Welt im Modell in rund vier Jahren zur Hälfte abgebaut ist; die Forschung nennt drei bis fünf Jahre. |
+| Beweglichkeit der Preise | `pflex` | 1 | Am Modell kalibriert, siehe docs/KALIBRIERUNG.md | Eingestellt, bis eine Preisabweichung gegenüber der Welt im Modell in rund vier Jahren zur Hälfte abgebaut ist; die Forschung nennt drei bis fünf Jahre. |
 | Tempo der Lohnanpassung nach oben | `wsp` | 35 % | Setzung | Angelehnt an die Lohnformel der Sozialpartner (Inflation plus Teil der Produktivität). Nicht recherchiert. |
 | Lohndruck durch Arbeitslosigkeit | `wu` | 1,5 | Recherchiert, Quelle in docs/KALIBRIERUNG.md | Lohnkurve: 10 % mehr Arbeitslosigkeit senken den Lohn um rund 1 % (Elastizität −0,1, Blanchflower und Oswald, auch für Österreich). Die Kurve ist gekrümmt, das Modell rechnet gerade: 1,5 trifft sie bei 9 bis 12 % Arbeitslosigkeit und unterschätzt die Wirkung kleiner Anstiege. |
 

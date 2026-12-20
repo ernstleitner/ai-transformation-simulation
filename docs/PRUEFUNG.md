@@ -73,13 +73,33 @@ Das sind Fehler, keine Modellentscheidungen. Sie bleiben in A und B, damit früh
 - Der Innovationseffekt beträgt 24 %, wo die Dokumentation 14 % nennt.
 - Nationaleinkommen und Gewinnbasis bewegen sich bei Exportänderungen in die falsche Richtung.
 
+## Zweite Prüfung der Mechanismen von C
+
+Nach der Kalibrierung prüfte ein unabhängiger Durchgang, ob die Mechanismen der Variante C realistisch sind. Er fand zwölf Punkte. Die vier mit der größten Wirkung sind korrigiert; die übrigen sind unten als Grenzen genannt.
+
+| Punkt | Befund | Stand |
+|---|---|---|
+| E1 | Das Inland wertete gegen eine Welt ab, in der selbst mehr unverkauft blieb | korrigiert: die Preise reagieren auf die Lücke im Inland gegenüber der Lücke im Ausland |
+| E2 | Die Lücke ist der Rückstand einer Preisregel; Nachfragepolitik kann sie nicht schließen | offen |
+| E3 | Sättigung ist die einzige Quelle der Lücke | offen; seit E1 sichtbar statt durch Abwertung verdeckt |
+| E4 | Keine Arbeitslosigkeit aus der Technik selbst: die Lohngleichung bindet kaum, und bei hoher Ersetzbarkeit (`sigi` 2) kippt das Ergebnis | offen |
+| E5 | Der Pfad der Roboter war die feste Obergrenze der Investitionen | korrigiert: gekauft wird, was sich lohnt und was die Welt liefern kann |
+| E6 | Die Zinsregel löste zu Beginn eine Rezession aus (BIP 2029 um 4,1 % unter dem Trend) | korrigiert: der Zins folgt dem Ertrag des Kapitals; der Schuldenaufschlag trifft nur den Staat |
+| E7 | Neue Aufgaben senkten Löhne und BIP | korrigiert: sie kommen zur Arbeit der Menschen dazu |
+| E8 | Der Höchststand der Arbeitslosigkeit um 2050 ist Reibung und Konjunktur, nicht Struktur | offen |
+| E9 | Arbeit mit Menschen hat keine Obergrenze der Akzeptanz (Gewöhnung wächst unbegrenzt) | offen |
+| E10 | Niedrigere Preise erhöhen das Vermögen der Haushalte | offen |
+| E11 | Welt und Inland erzeugten mit verschiedener Technik | korrigiert: dieselbe Produktionsfunktion |
+| E12 | Die Forschung ist durch den Kostensockel der KI gedeckelt | offen |
+
 ## Grenzen der Variante C
 
-- **Nur ein Teil der Werte ist recherchiert.** Fünfzehn Werte der Variante C wurden nach der Prüfung recherchiert oder kalibriert ([KALIBRIERUNG.md](KALIBRIERUNG.md)). Die Startwerte ergeben ein BIP 2050 vom 3,9-Fachen des heutigen. Mit den Annahmen veröffentlichter Studien liefert das Modell deren Größenordnung, das Niveau folgt also aus dem Szenario; es hängt aber weiter stark an Werten ohne Grundlage (Preiselastizität des Handels, `over`, die Kostenuntergrenzen).
+- **Nur ein Teil der Werte ist recherchiert.** Fünfzehn Werte der Variante C wurden nach der Prüfung recherchiert oder kalibriert ([KALIBRIERUNG.md](KALIBRIERUNG.md)). Die Startwerte ergeben ein BIP 2050 vom 4,6-Fachen des heutigen. Mit den Annahmen veröffentlichter Studien liefert das Modell deren Größenordnung, das Niveau folgt also aus dem Szenario; es hängt aber weiter stark an Werten ohne Grundlage (Preiselastizität des Handels, `over`, die Kostenuntergrenzen).
 - **Ein relativer Preis, kein Preisniveau.** Es gibt einen Preis österreichischer Güter gegenüber der Welt, aber keine Inflation. Staatsrechnung und Löhne sind in Einheiten inländischer Produktion gerechnet (Ergebnisse zu Preisen im Budget und zu preisbereinigten Löhnen: offen oder teilweise).
-- **Die Welt ist eine verkürzte Form.** Die Nachfrage im Ausland folgt der Umstellung dort; die Welt hat keine eigene Buchhaltung.
-- **Begrenzungen bleiben.** Der relative Preis wird zwischen 0,3 und 3 gehalten; nach etwa 2070 wird die untere Grenze erreicht. Die Reihe `lim` zählt die Schritte, in denen das geschieht.
-- **Ohne Fiskalpolitik behält eine geschlossene Wirtschaft eine Lücke** von etwa 16 % im Jahr 2050; Preise und Zins allein schließen sie nicht ganz.
+- **Die Welt ist eine verkürzte Form.** Sie erzeugt mit derselben Technik wie das Inland, und ihr Konsum sättigt ebenso; sie hat aber keine eigene Buchhaltung, keine eigenen Preise und keine eigene Politik.
+- **Sättigung lässt eine Lücke, die Preise nicht schließen.** Die Preise bewegen sich, bis im Inland so viel unverkauft bleibt wie im Ausland. Die Lücke im Inland folgt daher der im Ausland: rund 9 % der möglichen Produktion im Jahr 2050, danach wachsend (rund 18 % im Jahr 2060, über 40 % im Jahr 2090), weil der Konsum überall sättigt, während die mögliche Produktion weiter steigt. Zusätzliche Staatskäufe schließen sie nicht. In Wirklichkeit würden Menschen eher weniger arbeiten; das Modell macht aus Sättigung noch keine gewählte Freizeit, sondern Arbeitslosigkeit. Bei enger Sättigung ohne Ausweichen auf Dienste von Menschen (`cmax` 1,5 und `sppl` 0) fällt das BIP auf das heutige Trendniveau zurück.
+- **Begrenzungen bleiben.** Der relative Preis wird zwischen 0,3 und 3 gehalten; mit den Startwerten wird die Grenze bis 2090 nicht mehr erreicht. Die Reihe `lim` zählt die Schritte, in denen das geschieht.
+- **Ohne Fiskalpolitik behält eine geschlossene Wirtschaft eine Lücke** von etwa 24 % im Jahr 2050; Preise und Zins allein schließen sie nicht ganz.
 - **Das Armutsrisiko ist ein grober Indikator**, abgeleitet aus den Einkommen der Gruppen, nicht aus einer Verteilung.
 - **Die politische Bremse** sieht jede Arbeitsart, nicht exponierte und geschützte Branchen; eine Reaktion über Umverteilung gibt es nur als Steueranteil des Pakets.
 - **Energie und Boden** sind kein Einsatz in der Produktion; der Ertrag des Fonds trägt kein Risiko; die Marge der Anbieter fällt weiter mit dem Kalender.

@@ -22,7 +22,7 @@ Die Varianten A und B rechnen unverändert. Zwei Regler, die alle Varianten teil
 | `age` | 0,1 | 0,06 | Alterungsbedingte Ausgaben in Österreich: 27,7 % des BIP (2022) auf 29,5 % (2050). | [European Commission, 2024 Ageing Report](https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en), [BMF](https://www.bmf.gv.at/en/topics/budget-economic-policy/economic-policy-austria/ageing-report-2024.html) |
 | `attr` | 4 % | 3,5 % | 44 % der Bundesbediensteten gehen in 13 Jahren in Pension. | [Bundeskanzleramt, December 2025](https://www.bundeskanzleramt.gv.at/bundeskanzleramt/nachrichten-der-bundesregierung/2025/12/effizienzsteigerung-durch-digitalisierung-bundesregierung-setzt-auf-modernisierung-im-bundesdienst.html) |
 | `rprem` | 0,2 | 0,3 | Rund 3 Basispunkte je Prozentpunkt Schulden (Zinsaufschläge im Euroraum; USA 2 bis 3, eine Schätzung 5,8). | [Pamies, Carnot and Patarau, European Commission DP 141](https://economy-finance.ec.europa.eu/system/files/2021-06/dp141_en.pdf), [IMF WP 2025/142](https://www.imf.org/-/media/files/publications/wp/2025/english/wpiea2025142-source-pdf.pdf.md) |
-| `pflex` | 0,5 | 0,7 | Kalibriert: eine Preisabweichung gegenüber der Welt ist im Modell nach 4,1 Jahren halbiert. Forschung: drei bis fünf Jahre. | [Rogoff, The Purchasing Power Parity Puzzle](https://web.williams.edu/Economics/macro/rogoff.pdf), [Cashin and McDermott, IMF Staff Papers](https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf) |
+| `pflex` | 0,5 | 1 | Kalibriert: eine Preisabweichung gegenüber der Welt ist im Modell nach 4,3 Jahren halbiert. Forschung: drei bis fünf Jahre. | [Rogoff, The Purchasing Power Parity Puzzle](https://web.williams.edu/Economics/macro/rogoff.pdf), [Cashin and McDermott, IMF Staff Papers](https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf) |
 | `elast` | 1,5 | 1,5 | Österreich: kurzfristig 0,3 bis 0,6 (OeNB), langfristig rund 1,0 (WIFO, laut Suchergebnis); unter 1 in einer älteren Arbeit der Kommission; in einer neueren Studie unter den höchsten im Euroraum. Allgemein 0,76 im ersten Jahr und 1,75 bis 2,25 nach sieben bis zehn Jahren. 1,5 ist die Mitte der Spanne von 1,0 bis 2,0 für einen Zeitraum von 23 Jahren. Bestätigt, mit breiter Spanne. | [OeNB, Monetary Policy & the Economy Q2/17](https://www.oenb.at/dam/jcr:d60886aa-b5bb-4122-8acf-2ad6d3b75470/mop_2017_q2_analyses_koehler_url_glauninger.pdf), [Boehm, Levchenko and Pandalai-Nayar, AER 2023](https://www.aeaweb.org/doi/10.1257/aer.20210225), [Keil 2023](https://onlinelibrary.wiley.com/doi/10.1111/twec.13333), [European Commission, Trade Elasticities (2010)](https://ec.europa.eu/economy_finance/publications/economic_paper/2010/pdf/ecp432_en.pdf) |
 | `kcf` | 30 % | 50 % | Der Preis für eine gegebene KI-Leistung fällt um das 9- bis 900-Fache pro Jahr, zwei Jahre nach Erscheinen noch um das 4,7-Fache; die Kosten der besten Modelle steigen. Eine Halbierung pro Jahr ist dagegen vorsichtig. Nur in Variante C. | [Epoch AI, LLM inference price trends](https://epoch.ai/blog/llm-inference-price-trends), [Epoch AI, The plunging price of thought](https://epoch.ai/publications/the-plunging-price-of-thought), [The Price of Progress (arXiv 2511.23455)](https://arxiv.org/abs/2511.23455) |
 
@@ -32,14 +32,14 @@ Diese Kennzahlen sind nicht eingegeben, sondern Ergebnisse des Modells. Tests in
 
 | Kennzahl | Modell | Veröffentlicht | Quelle |
 |---|---|---|---|
-| Wirkung von 1 % des BIP zusätzlicher Staatskäufe auf das BIP, Spitze | 0,82 | 0,85 | [Čapek, Crespo Cuaresma, Holler and Schuster, Fiskalrat 2019](https://www.fiskalrat.at/publikationen/studien-des-bueros/working-papers-uebersicht/201910_2.html) |
+| Wirkung von 1 % des BIP zusätzlicher Staatskäufe auf das BIP, Spitze | 0,74 | 0,85 | [Čapek, Crespo Cuaresma, Holler and Schuster, Fiskalrat 2019](https://www.fiskalrat.at/publikationen/studien-des-bueros/working-papers-uebersicht/201910_2.html) |
 | dieselbe Wirkung, Mittel über fünf Jahre | 0,49 | 0,68 (Median 0,60) | [Čapek, Crespo Cuaresma, Holler and Schuster, Fiskalrat 2019](https://www.fiskalrat.at/publikationen/studien-des-bueros/working-papers-uebersicht/201910_2.html) |
-| Halbwertszeit einer Preisabweichung gegenüber der Welt | 4,1 Jahre | 3 bis 5 Jahre | [Rogoff, The Purchasing Power Parity Puzzle](https://web.williams.edu/Economics/macro/rogoff.pdf), [Cashin and McDermott, IMF Staff Papers](https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf) |
-| Zusätzliche Arbeitslosigkeit je Prozent BIP-Verlust nach drei Jahren | rund 0,5 Punkte | nicht recherchiert | |
-| BIP-Gewinn in zehn Jahren, wenn ein Viertel der Aufgaben automatisierbar ist | 6,6 % | 7 % (Welt) bis 15 % (USA) | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
-| BIP-Gewinn in zehn Jahren bei kleinem Anteil (6 % umgesetzt), ohne Roboter und Forschungseffekt | 1,1 % | 0,9 bis 1,2 % | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
+| Halbwertszeit einer Preisabweichung gegenüber der Welt | 4,3 Jahre | 3 bis 5 Jahre | [Rogoff, The Purchasing Power Parity Puzzle](https://web.williams.edu/Economics/macro/rogoff.pdf), [Cashin and McDermott, IMF Staff Papers](https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf) |
+| Zusätzliche Arbeitslosigkeit je Prozent BIP-Verlust nach drei Jahren, in einem Einbruch von rund 2 % des BIP (kleinere Dellen kosten kaum Stellen) | rund 0,4 Punkte | nicht recherchiert | |
+| BIP-Gewinn in zehn Jahren, wenn ein Viertel der Aufgaben automatisierbar ist | 11,7 % | 7 % (Welt) bis 15 % (USA) | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
+| BIP-Gewinn in zehn Jahren bei kleinem Anteil (6 % umgesetzt), ohne Roboter und Forschungseffekt | 1,8 % | 0,9 bis 1,2 % | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
 
-Die beiden letzten Zeilen sind die wichtigste Prüfung: Mit den Annahmen der veröffentlichten Studien liefert das Modell deren Größenordnung. Das hohe Ergebnis der Ausgangswerte (BIP 2050 das 3,9-Fache von heute, 29 % über dem Pfad ohne KI schon nach zehn Jahren) folgt also aus dem Szenario, dass KI Ende 2029 technisch 90 % der Denkarbeit leisten kann, und nicht aus einer Eigenheit der Rechnung. Diese Studien nehmen 5 bis 25 % an.
+Die beiden letzten Zeilen sind die wichtigste Prüfung: Mit den Annahmen der veröffentlichten Studien liefert das Modell deren Größenordnung; beim kleinen Anteil liegt es seit den vier Korrekturen (unten) etwas über der veröffentlichten Spanne, weil neue Aufgaben die Arbeit der Menschen jetzt mehr wert machen. Das hohe Ergebnis der Ausgangswerte (BIP 2050 das 4,6-Fache von heute, 44 % über dem Pfad ohne KI schon nach zehn Jahren) folgt also aus dem Szenario, dass KI Ende 2029 technisch 90 % der Denkarbeit leisten kann, und nicht aus einer Eigenheit der Rechnung. Diese Studien nehmen 5 bis 25 % an.
 
 ## Was sich durch die Kalibrierung geändert hat
 
@@ -55,13 +55,31 @@ Die beiden letzten Zeilen sind die wichtigste Prüfung: Mit den Annahmen der ver
 
 Das BIP ist gestiegen, weil die Menschen bei höherem Lohn weniger Arbeitszeit aufgeben als zuvor angenommen (`hinc`), weil Maschinen und Menschen etwas besser füreinander einspringen (`sigi`) und weil die Preise schneller nachgeben (`pflex`).
 
+## Was die vier Korrekturen nach der zweiten Prüfung geändert haben
+
+Nach der Kalibrierung wurden die Mechanismen ein zweites Mal geprüft ([PRUEFUNG.md](PRUEFUNG.md)). Vier Korrekturen folgten: Die Preise reagieren auf die Lücke im Inland gegenüber der Lücke im Ausland; neue Aufgaben kommen zur Arbeit der Menschen dazu; der Zins folgt dem Ertrag des Kapitals; Roboter werden gekauft, so weit sie sich lohnen und die Welt sie liefern kann. `pflex` wurde danach neu eingestellt (0,7 auf 1), damit die Halbwertszeit wieder bei rund vier Jahren liegt.
+
+| Ergebnis 2050 | Vorher | Jetzt |
+|---|---|---|
+| BIP (2027 = 1) | 3,89 | 4,60 |
+| Höchste zusätzliche Arbeitslosigkeit | 8,3 % | 9,5 % |
+| Unverkaufte mögliche Produktion, Höchststand | 7,4 % | 9,9 % |
+| Staatsschuld | 16 % des BIP | 11 % des BIP |
+| Lohnquote | 34 % | 38 % |
+| Lohn für Denkarbeit gegenüber dem Trend | +145 % | +252 % |
+| Preis gegenüber der Welt | 0,60 | 0,70 |
+| Investitionen in Roboter, Höchststand | rund 2 % des BIP (feste Obergrenze) | 5,6 % des BIP |
+| BIP 2029 gegenüber dem Trend | −4,1 % | +0,5 % |
+
+Die Löhne steigen stärker, weil neue Aufgaben jetzt zusätzliche Nachfrage nach Arbeit sind. Der Preis fällt weniger, weil auch im Ausland ein Teil unverkauft bleibt. Nach 2050 wächst die Lücke im Modell weiter (rund 18 % im Jahr 2060), weil der Konsum im In- und Ausland sättigt; das ist eine Grenze des Modells und in [PRUEFUNG.md](PRUEFUNG.md) beschrieben.
+
 ## Was offen bleibt
 
-- **Die Preiselastizität des Außenhandels (`elast`) entscheidet das Ergebnis, und ihre Spanne ist breit.** Der Wert 1,5 ist die Mitte des Gefundenen; mit 1,0, der langfristigen Schätzung für Österreich allein, liegt das BIP 2050 bei 3,21 und die Arbeitslosigkeit erreicht 14,8 %; mit 2,0 sind es 4,10 und 6,9 %. Unter 1 bringt ein niedrigerer Preis im Ausland nicht mehr ein, und das Modell hat keinen anderen Weg, die Lücke zu schließen. Die Originalarbeiten wurden nicht im Volltext gelesen.
+- **Die Preiselastizität des Außenhandels (`elast`) entscheidet das Ergebnis, und ihre Spanne ist breit.** Der Wert 1,5 ist die Mitte des Gefundenen; mit 1,0, der langfristigen Schätzung für Österreich allein, liegt das BIP 2050 bei 4,43 und die Arbeitslosigkeit erreicht 10,6 %; mit 2,0 sind es 4,54 und 9,2 %. Seit die Preise nur noch auf die Lücke gegenüber dem Ausland reagieren, hängt das Ergebnis weit weniger an diesem Wert als zuvor (3,21 bis 4,10). Unter 1 bringt ein niedrigerer Preis im Ausland nicht mehr ein, und das Modell hat keinen anderen Weg, die Lücke zu schließen. Die Originalarbeiten wurden nicht im Volltext gelesen.
 - **Die Kosten der KI** (`kcf`) spielen in Variante C kaum eine Rolle: die Kosten liegen bald an ihrer Untergrenze (`cfl`), für die es keine Grundlage gibt.
-- **Obergrenze und Kostenuntergrenze** (`over`, `cfl`, `rfl`) sind Szenario-Annahmen ohne Messung, wirken aber stark: `over` 0 % ergibt 4,54, 30 % ergibt 2,88.
+- **Obergrenze und Kostenuntergrenze** (`over`, `cfl`, `rfl`) sind Szenario-Annahmen ohne Messung, wirken aber stark: `over` 0 % ergibt 5,71, 30 % ergibt 3,05.
 - **Neue Aufgaben** (`newt`): Die Mehrheit der heutigen Beschäftigung liegt in Berufen, die erst nach 1940 entstanden sind ([Autor, Chin, Salomons and Seegmiller, New Frontiers](https://nber.org/papers/w30389)); eine Rate für das Modell lässt sich daraus nicht direkt ableiten.
 - **Konsum bei Arbeitslosigkeit**: Die Ausgaben fallen beim Jobverlust um 6 % und beim Auslaufen der Leistung um 12 %; von einem Dollar Arbeitslosengeld werden 38 Cent sofort für Verbrauchsgüter ausgegeben ([Ganong and Noel, Consumer Spending during Unemployment](https://www.nber.org/papers/w25417.pdf)). Das Modell rechnet mit festen 95 % über das Jahr; das passt in der Richtung, ist aber nicht daran angepasst.
 - **Ohne Grundlage** bleiben: Vorsichtssparen (`prec`), Ausschüttung (`pay`), Umschulungsdauer und Beweglichkeit (`retr`, `immob`), Frühpension (`early`), Zuwanderung (`mig`), Umstellungskosten (`conv`), Akzeptanz nach Preis (`hpr`), Nachfragewirkung (`phic`), Aufnahme des Weltwissens (`iabs`), Staatskäufe nach BIP (`gy`) und Kurzarbeit (`kua`).
-- **Ohne KI liegt das BIP 2050 um 5,8 % unter dem Trend**: rund vier Punkte, weil die Erwerbsbevölkerung schrumpft (`demog`), der Rest, weil die Staatsschuld des Ausgangspfads steigt und der Zinsaufschlag Investitionen kostet.
+- **Ohne KI liegt das BIP 2050 um 1,8 % unter dem Trend**: rund vier Punkte kostet die schrumpfende Erwerbsbevölkerung (`demog`); Roboter, die es auch ohne KI gibt, gleichen einen Teil aus. Der Zinsaufschlag des Staates trifft die Investitionen der Betriebe nicht mehr.
 - Österreichs Lohndrift, die Verbrauchssteuerquote und der Zusammenhang zwischen BIP und Arbeitslosigkeit wurden gesucht, aber nicht gefunden.

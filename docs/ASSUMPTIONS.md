@@ -252,7 +252,7 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 
 | Control | Id | Starting value | Status | Rationale |
 |---|---|---|---|---|
-| Flexibility of prices | `pflex` | 0.7 | Calibrated on the model, see docs/CALIBRATION.md | Set so that a price deviation against the world is halved in about four years in the model; research names three to five years. |
+| Flexibility of prices | `pflex` | 1 | Calibrated on the model, see docs/CALIBRATION.md | Set so that a price deviation against the world is halved in about four years in the model; research names three to five years. |
 | Pace of wage adjustment upwards | `wsp` | 35% | Judgement call | Based on the wage formula of the social partners (inflation plus part of productivity). Not researched. |
 | Wage pressure from unemployment | `wu` | 1.5 | Researched, source in docs/CALIBRATION.md | Wage curve: 10% more unemployment lowers wages by about 1% (elasticity −0.1, Blanchflower and Oswald, also for Austria). The curve is bent and the model uses a straight line: 1.5 matches it at 9 to 12% unemployment and understates the effect of small rises. |
 

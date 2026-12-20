@@ -32,7 +32,7 @@ const CTL=[
  ['exp',[['fspeed',30,300,5,70,'%'],['fbrake',0,100,10,0,'%'],['eadv',0,50,1,20,'%'],['elast',0,4,.25,1.5,''],['eshare',0,70,1,38,'%'],['egive',.5,10,.5,3,'%']]],
  ['xdem',[['xabs',0,150,5,100,'%']]],
  // Variant C only
- ['mkt',[['pflex',0,2,.1,.7,''],['wsp',5,100,5,35,'%'],['wu',0,2,.1,1.5,'']]],
+ ['mkt',[['pflex',0,2,.1,1,''],['wsp',5,100,5,35,'%'],['wu',0,2,.1,1.5,'']]],
  ['wealth',[['omega',0,10,.5,3,'%'],['prec',0,3,.25,1,''],['pay',0,100,5,60,'%']]],
  ['lab',[['retr',0,5,.5,2,'J'],['immob',0,100,5,50,'%'],['mprod',50,100,5,80,'%'],['early',0,20,1,5,'%'],['mig',0,1,.1,.3,'%'],['hinc',0,1,.05,.1,'']]],
  ['tec',[['over',0,30,2.5,10,'%'],['imi',0,100,10,80,'%'],['conv',0,200,10,50,'%'],['aug',0,100,5,20,'%'],['newt',0,100,5,30,'%'],['sigi',.1,2,.1,.3,''],['cfl',0,10,.5,1,'%'],['rfl',0,50,2.5,10,'%'],['hpr',0,2,.1,.5,''],['phic',-2,5,.5,0,''],['iabs',0,100,5,30,'%']]],
@@ -53,7 +53,7 @@ const SWITCH={comp:{C0:1},newwork:{eta:0},hours:{hmax:0},cons:{mult:0,phi:0,dmon
 // 2 = variant C (closed circular flow).
 const ONLY={labour:[0],newwork:[0],wage:[0],hours:[0,2],innov:[0,2],prod:[1,2],mkt:[2],wealth:[2],lab:[2],tec:[2],ext:[2],gov:[2]};
 // Controls of a shared group that a way of calculating does not use; they are hidden there. test/variants.test.js keeps this list honest.
-const UNUSED={0:[],1:['beta','vac'],2:['mult','phi','sfree','pass','dom','gsave','beta','iexp','ihum','ic0','icm','vac','egive']};
+const UNUSED={0:[],1:['beta','vac'],2:['mult','phi','sfree','pass','dom','gsave','beta','iexp','ihum','ic0','icm','vac','egive','irm']};
 // Starting values that differ in variant C (see docs/CALIBRATION.md), in the units of the controls.
 const DEFC={elast:1.5,kcf:50};
 // Starting values of all controls as the model reads them; v = 2 gives those of variant C.

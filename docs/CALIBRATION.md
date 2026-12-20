@@ -22,7 +22,7 @@ Variants A and B calculate as before. Two controls that all variants share have 
 | `age` | 0.1 | 0.06 | Age-related spending in Austria: 27.7% of GDP (2022) to 29.5% (2050). | [European Commission, 2024 Ageing Report](https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en), [BMF](https://www.bmf.gv.at/en/topics/budget-economic-policy/economic-policy-austria/ageing-report-2024.html) |
 | `attr` | 4% | 3.5% | 44% of federal employees retire within 13 years. | [Bundeskanzleramt, December 2025](https://www.bundeskanzleramt.gv.at/bundeskanzleramt/nachrichten-der-bundesregierung/2025/12/effizienzsteigerung-durch-digitalisierung-bundesregierung-setzt-auf-modernisierung-im-bundesdienst.html) |
 | `rprem` | 0.2 | 0.3 | About 3 basis points per percentage point of debt (euro area spreads; United States 2 to 3, one estimate 5.8). | [Pamies, Carnot and Patarau, European Commission DP 141](https://economy-finance.ec.europa.eu/system/files/2021-06/dp141_en.pdf), [IMF WP 2025/142](https://www.imf.org/-/media/files/publications/wp/2025/english/wpiea2025142-source-pdf.pdf.md) |
-| `pflex` | 0.5 | 0.7 | Calibrated: a price deviation against the world is halved in 4.1 years in the model. Research: three to five years. | [Rogoff, The Purchasing Power Parity Puzzle](https://web.williams.edu/Economics/macro/rogoff.pdf), [Cashin and McDermott, IMF Staff Papers](https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf) |
+| `pflex` | 0.5 | 1 | Calibrated: a price deviation against the world is halved in 4.3 years in the model. Research: three to five years. | [Rogoff, The Purchasing Power Parity Puzzle](https://web.williams.edu/Economics/macro/rogoff.pdf), [Cashin and McDermott, IMF Staff Papers](https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf) |
 | `elast` | 1.5 | 1.5 | Austria: 0.3 to 0.6 in the short run (OeNB), about 1.0 in the long run (WIFO, as reported in the search); below 1 in an older Commission paper; among the highest in the euro area in a newer study. In general 0.76 in the first year and 1.75 to 2.25 after seven to ten years. 1.5 is the middle of the range from 1.0 to 2.0 for a horizon of 23 years. Confirmed, with a wide range. | [OeNB, Monetary Policy & the Economy Q2/17](https://www.oenb.at/dam/jcr:d60886aa-b5bb-4122-8acf-2ad6d3b75470/mop_2017_q2_analyses_koehler_url_glauninger.pdf), [Boehm, Levchenko and Pandalai-Nayar, AER 2023](https://www.aeaweb.org/doi/10.1257/aer.20210225), [Keil 2023](https://onlinelibrary.wiley.com/doi/10.1111/twec.13333), [European Commission, Trade Elasticities (2010)](https://ec.europa.eu/economy_finance/publications/economic_paper/2010/pdf/ecp432_en.pdf) |
 | `kcf` | 30% | 50% | The price of a given AI performance falls 9 to 900 times a year, two years after release still 4.7 times; the cost of the best models rises. Halving every year is cautious by comparison. Only in variant C. | [Epoch AI, LLM inference price trends](https://epoch.ai/blog/llm-inference-price-trends), [Epoch AI, The plunging price of thought](https://epoch.ai/publications/the-plunging-price-of-thought), [The Price of Progress (arXiv 2511.23455)](https://arxiv.org/abs/2511.23455) |
 
@@ -32,14 +32,14 @@ These figures are not inputs but results of the model. Tests in `test/modelc.tes
 
 | Figure | Model | Published | Source |
 |---|---|---|---|
-| Effect of 1% of GDP of extra public purchases on GDP, peak | 0.82 | 0.85 | [Čapek, Crespo Cuaresma, Holler and Schuster, Fiskalrat 2019](https://www.fiskalrat.at/publikationen/studien-des-bueros/working-papers-uebersicht/201910_2.html) |
+| Effect of 1% of GDP of extra public purchases on GDP, peak | 0.74 | 0.85 | [Čapek, Crespo Cuaresma, Holler and Schuster, Fiskalrat 2019](https://www.fiskalrat.at/publikationen/studien-des-bueros/working-papers-uebersicht/201910_2.html) |
 | the same effect, average over five years | 0.49 | 0.68 (median 0.60) | [Čapek, Crespo Cuaresma, Holler and Schuster, Fiskalrat 2019](https://www.fiskalrat.at/publikationen/studien-des-bueros/working-papers-uebersicht/201910_2.html) |
-| Half-life of a price deviation against the world | 4.1 years | 3 to 5 years | [Rogoff, The Purchasing Power Parity Puzzle](https://web.williams.edu/Economics/macro/rogoff.pdf), [Cashin and McDermott, IMF Staff Papers](https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf) |
-| Additional unemployment per percent of GDP lost, after three years | about 0.5 points | not researched | |
-| GDP gain in ten years when a quarter of all tasks can be automated | 6.6% | 7% (world) to 15% (USA) | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
-| GDP gain in ten years with a small share (6% adopted), without robots and the research effect | 1.1% | 0.9 to 1.2% | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
+| Half-life of a price deviation against the world | 4.3 years | 3 to 5 years | [Rogoff, The Purchasing Power Parity Puzzle](https://web.williams.edu/Economics/macro/rogoff.pdf), [Cashin and McDermott, IMF Staff Papers](https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf) |
+| Additional unemployment per percent of GDP lost, after three years, in a slump of about 2% of GDP (smaller dips cost hardly any jobs) | about 0.4 points | not researched | |
+| GDP gain in ten years when a quarter of all tasks can be automated | 11.7% | 7% (world) to 15% (USA) | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
+| GDP gain in ten years with a small share (6% adopted), without robots and the research effect | 1.8% | 0.9 to 1.2% | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
 
-The last two rows are the most important check: given the assumptions of the published studies, the model returns their order of magnitude. The high result of the default values (GDP in 2050 at 3.9 times today’s level, 29% above the path without AI after only ten years) therefore follows from the scenario that AI can technically do 90% of cognitive work at the end of 2029, and not from a peculiarity of the calculation. Those studies assume 5 to 25%.
+The last two rows are the most important check: given the assumptions of the published studies, the model returns their order of magnitude; for the small share it has been somewhat above the published range since the four corrections (below), because new tasks now make the work of people worth more. The high result of the default values (GDP in 2050 at 4.6 times today’s level, 44% above the path without AI after only ten years) therefore follows from the scenario that AI can technically do 90% of cognitive work at the end of 2029, and not from a peculiarity of the calculation. Those studies assume 5 to 25%.
 
 ## What the calibration changed
 
@@ -55,13 +55,31 @@ The last two rows are the most important check: given the assumptions of the pub
 
 GDP rose because people give up less working time at higher wages than assumed before (`hinc`), because machines and people stand in for each other a little better (`sigi`) and because prices give way faster (`pflex`).
 
+## What the four corrections after the second evaluation changed
+
+After the calibration the mechanisms were evaluated a second time ([REVIEW.md](REVIEW.md)). Four corrections followed: prices react to the gap at home against the gap abroad; new tasks come on top of the work of people; interest follows the return on capital; robots are bought as far as they pay and the world can deliver them. `pflex` was then set anew (0.7 to 1) so that the half-life is again about four years.
+
+| Result 2050 | Before | Now |
+|---|---|---|
+| GDP (2027 = 1) | 3.89 | 4.60 |
+| Peak additional unemployment | 8.3% | 9.5% |
+| Unsold possible output, peak | 7.4% | 9.9% |
+| Public debt | 16% of GDP | 11% of GDP |
+| Wage share | 34% | 38% |
+| Wage for cognitive work against the trend | +145% | +252% |
+| Price against the world | 0.60 | 0.70 |
+| Investment in robots, peak | about 2% of GDP (fixed ceiling) | 5.6% of GDP |
+| GDP in 2029 against the trend | −4.1% | +0.5% |
+
+Wages rise more because new tasks are now additional demand for labour. The price falls less because part of the output stays unsold abroad as well. After 2050 the gap keeps growing in the model (about 18% in 2060) because consumption saturates at home and abroad; this is a limit of the model and described in [REVIEW.md](REVIEW.md).
+
 ## What remains open
 
-- **The price elasticity of foreign trade (`elast`) decides the result, and its range is wide.** The value of 1.5 is the middle of what was found; at 1.0, the long-run estimate for Austria alone, GDP in 2050 is 3.21 and unemployment peaks at 14.8%; at 2.0 it is 4.10 and 6.9%. Below 1 a lower price no longer earns more abroad, and the model has no other way to close the gap. The original papers were not read in full.
+- **The price elasticity of foreign trade (`elast`) decides the result, and its range is wide.** The value of 1.5 is the middle of what was found; at 1.0, the long-run estimate for Austria alone, GDP in 2050 is 4.43 and unemployment peaks at 10.6%; at 2.0 it is 4.54 and 9.2%. Since prices only react to the gap against other countries, the result depends far less on this value than before (3.21 to 4.10). Below 1 a lower price no longer earns more abroad, and the model has no other way to close the gap. The original papers were not read in full.
 - **The cost of AI** (`kcf`) hardly matters in variant C: costs soon reach their floor (`cfl`), which has no basis.
-- **Ceiling and cost floors** (`over`, `cfl`, `rfl`) are scenario assumptions without measurement but act strongly: `over` at 0% gives 4.54, at 30% it gives 2.88.
+- **Ceiling and cost floors** (`over`, `cfl`, `rfl`) are scenario assumptions without measurement but act strongly: `over` at 0% gives 5.71, at 30% it gives 3.05.
 - **New tasks** (`newt`): the majority of today’s employment is in occupations that emerged only after 1940 ([Autor, Chin, Salomons and Seegmiller, New Frontiers](https://nber.org/papers/w30389)); a rate for the model cannot be derived from this directly.
 - **Consumption in unemployment**: spending falls by 6% at job loss and by 12% when benefits run out; of one dollar of unemployment benefit 38 cents are spent on nondurables at once ([Ganong and Noel, Consumer Spending during Unemployment](https://www.nber.org/papers/w25417.pdf)). The model uses a fixed 95% over the year; the direction fits, but it is not fitted to this.
 - **Without a basis** remain: precautionary saving (`prec`), payout (`pay`), retraining time and mobility (`retr`, `immob`), early retirement (`early`), immigration (`mig`), conversion costs (`conv`), acceptance by price (`hpr`), demand effect (`phic`), absorption of world knowledge (`iabs`), public purchases following GDP (`gy`) and short-time work (`kua`).
-- **Without AI, GDP in 2050 is 5.8% below the trend**: about four points because the labour force shrinks (`demog`), the rest because the public debt of the baseline rises and the interest premium costs investment.
+- **Without AI, GDP in 2050 is 1.8% below the trend**: the shrinking labour force (`demog`) costs about four points; robots, which exist without AI too, make up for part of it. The interest premium of the state no longer hits the investment of firms.
 - Austria’s wage drift, the implicit tax rate on consumption and the link between GDP and unemployment were searched for but not found.
