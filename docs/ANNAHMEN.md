@@ -255,6 +255,7 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Beweglichkeit der Preise | `pflex` | 1 | Am Modell kalibriert, siehe docs/KALIBRIERUNG.md | Eingestellt, bis eine Preisabweichung gegenüber der Welt im Modell in rund vier Jahren zur Hälfte abgebaut ist; die Forschung nennt drei bis fünf Jahre. |
 | Tempo der Lohnanpassung nach oben | `wsp` | 35 % | Setzung | Angelehnt an die Lohnformel der Sozialpartner (Inflation plus Teil der Produktivität). Nicht recherchiert. |
 | Lohndruck durch Arbeitslosigkeit | `wu` | 1,5 | Recherchiert, Quelle in docs/KALIBRIERUNG.md | Lohnkurve: 10 % mehr Arbeitslosigkeit senken den Lohn um rund 1 % (Elastizität −0,1, Blanchflower und Oswald, auch für Österreich). Die Kurve ist gekrümmt, das Modell rechnet gerade: 1,5 trifft sie bei 9 bis 12 % Arbeitslosigkeit und unterschätzt die Wirkung kleiner Anstiege. |
+| Geld- und Konjunkturpolitik | `kpol` | 30 % | Setzung | Keine empirische Grundlage für das Tempo. Ohne diese Reaktion bleibt im Modell dauerhaft Nachfrage aus; Notenbanken und Staaten lassen das erfahrungsgemäß nicht über Jahrzehnte zu. |
 
 ## Vermögen und Vorsicht
 
@@ -274,6 +275,7 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Vorzeitiger Rückzug pro Jahr | `early` | 5 % | Setzung | Keine empirische Grundlage. Österreich hat eine lange Tradition vorzeitiger Pensionen. |
 | Zuwanderung bei knapper Arbeit | `mig` | 0,3 % | Setzung | Keine empirische Grundlage. |
 | Kürzer arbeiten bei höherem Einkommen | `hinc` | 0,1 | Recherchiert, Quelle in docs/KALIBRIERUNG.md | Boppart, Krusell und Wallenius: Der Einkommenseffekt überwiegt nur wenig, die Elastizität des Arbeitsangebots zum Lohn liegt bei −0,10. |
+| Sättigung wird Freizeit | `hsat` | 30 % | Setzung | Keine empirische Grundlage. Die Richtung folgt aus der Sättigung selbst: Was niemand kaufen will, wird auf Dauer nicht erzeugt. |
 
 ## Grenzen und Kosten der Umstellung
 

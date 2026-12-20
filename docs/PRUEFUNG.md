@@ -75,13 +75,13 @@ Das sind Fehler, keine Modellentscheidungen. Sie bleiben in A und B, damit früh
 
 ## Zweite Prüfung der Mechanismen von C
 
-Nach der Kalibrierung prüfte ein unabhängiger Durchgang, ob die Mechanismen der Variante C realistisch sind. Er fand zwölf Punkte. Die vier mit der größten Wirkung sind korrigiert; die übrigen sind unten als Grenzen genannt.
+Nach der Kalibrierung prüfte ein unabhängiger Durchgang, ob die Mechanismen der Variante C realistisch sind. Er fand zwölf Punkte. Sieben sind korrigiert, zuletzt zusammen mit der Einordnung gegenüber dem Rest der Welt ([KALIBRIERUNG.md](KALIBRIERUNG.md)); die übrigen sind offen.
 
 | Punkt | Befund | Stand |
 |---|---|---|
-| E1 | Das Inland wertete gegen eine Welt ab, in der selbst mehr unverkauft blieb | korrigiert: die Preise reagieren auf die Lücke im Inland gegenüber der Lücke im Ausland |
-| E2 | Die Lücke ist der Rückstand einer Preisregel; Nachfragepolitik kann sie nicht schließen | offen |
-| E3 | Sättigung ist die einzige Quelle der Lücke | offen; seit E1 sichtbar statt durch Abwertung verdeckt |
+| E1 | Das Inland wertete gegen eine Welt ab, in der selbst mehr unverkauft blieb | korrigiert: die Preise reagieren auf die Lücke im Inland gegenüber der Lücke im Ausland; die Welt wird mit demselben Modell gerechnet |
+| E2 | Die Lücke ist der Rückstand einer Preisregel; Nachfragepolitik kann sie nicht schließen | korrigiert: eine gemeinsame Geld- und Konjunkturpolitik schließt fehlende Nachfrage über die Zeit (`kpol`) |
+| E3 | Sättigung ist die einzige Quelle der Lücke | korrigiert: Sättigung wird Freizeit (`hsat`) |
 | E4 | Keine Arbeitslosigkeit aus der Technik selbst: die Lohngleichung bindet kaum, und bei hoher Ersetzbarkeit (`sigi` 2) kippt das Ergebnis | offen |
 | E5 | Der Pfad der Roboter war die feste Obergrenze der Investitionen | korrigiert: gekauft wird, was sich lohnt und was die Welt liefern kann |
 | E6 | Die Zinsregel löste zu Beginn eine Rezession aus (BIP 2029 um 4,1 % unter dem Trend) | korrigiert: der Zins folgt dem Ertrag des Kapitals; der Schuldenaufschlag trifft nur den Staat |
@@ -94,12 +94,13 @@ Nach der Kalibrierung prüfte ein unabhängiger Durchgang, ob die Mechanismen de
 
 ## Grenzen der Variante C
 
-- **Nur ein Teil der Werte ist recherchiert.** Fünfzehn Werte der Variante C wurden nach der Prüfung recherchiert oder kalibriert ([KALIBRIERUNG.md](KALIBRIERUNG.md)). Die Startwerte ergeben ein BIP 2050 vom 4,6-Fachen des heutigen. Mit den Annahmen veröffentlichter Studien liefert das Modell deren Größenordnung, das Niveau folgt also aus dem Szenario; es hängt aber weiter stark an Werten ohne Grundlage (Preiselastizität des Handels, `over`, die Kostenuntergrenzen).
+- **Nur ein Teil der Werte ist recherchiert.** Fünfzehn Werte der Variante C wurden nach der Prüfung recherchiert oder kalibriert ([KALIBRIERUNG.md](KALIBRIERUNG.md)). Die Startwerte ergeben ein BIP 2050 vom 3,4-Fachen des heutigen. Mit den Annahmen veröffentlichter Studien liefert das Modell deren Größenordnung, das Niveau folgt also aus dem Szenario; es hängt aber weiter stark an Werten ohne Grundlage (Preiselastizität des Handels, `over`, die Kostenuntergrenzen).
 - **Ein relativer Preis, kein Preisniveau.** Es gibt einen Preis österreichischer Güter gegenüber der Welt, aber keine Inflation. Staatsrechnung und Löhne sind in Einheiten inländischer Produktion gerechnet (Ergebnisse zu Preisen im Budget und zu preisbereinigten Löhnen: offen oder teilweise).
-- **Die Welt ist eine verkürzte Form.** Sie erzeugt mit derselben Technik wie das Inland, und ihr Konsum sättigt ebenso; sie hat aber keine eigene Buchhaltung, keine eigenen Preise und keine eigene Politik.
-- **Sättigung lässt eine Lücke, die Preise nicht schließen.** Die Preise bewegen sich, bis im Inland so viel unverkauft bleibt wie im Ausland. Die Lücke im Inland folgt daher der im Ausland: rund 9 % der möglichen Produktion im Jahr 2050, danach wachsend (rund 18 % im Jahr 2060, über 40 % im Jahr 2090), weil der Konsum überall sättigt, während die mögliche Produktion weiter steigt. Zusätzliche Staatskäufe schließen sie nicht. In Wirklichkeit würden Menschen eher weniger arbeiten; das Modell macht aus Sättigung noch keine gewählte Freizeit, sondern Arbeitslosigkeit. Bei enger Sättigung ohne Ausweichen auf Dienste von Menschen (`cmax` 1,5 und `sppl` 0) fällt das BIP auf das heutige Trendniveau zurück.
+- **Die Welt ist dasselbe Modell mit denselben Werten.** Sie wird als geschlossene Wirtschaft mit eigenem Tempo gerechnet. Sie übernimmt alle Werte des Inlands, auch die der Politik: Wer im Inland eine Abgabe einführt, führt sie im Modell auch im Ausland ein. Nur ihre Erwerbsbevölkerung schrumpft nicht. Regionen der Welt mit verschiedenem Tempo gibt es nicht.
+- **Die Geld- und Konjunkturpolitik ist eine Annahme, die das Ergebnis entscheidet.** Ohne sie (`kpol` 0) bleibt in der geschlossenen Weltwirtschaft dauerhaft Nachfrage aus, und die Arbeitslosigkeit erreicht 2050 rund 39 %. Mit ihr bleibt die Lücke bis 2090 unter 16 %. Sie ist eine verkürzte Form: Haushalte geben mehr von ihrem Einkommen aus; Zins, Geldmenge und Staatshaushalt der Welt sind nicht einzeln abgebildet. Für ihr Tempo gibt es keine Grundlage.
+- **Die Arbeitszeit sinkt stark.** Mit den Startwerten arbeiten Beschäftigte 2050 um 43 % kürzer (20 Punkte gesetzlich, der Rest freiwillig), 2060 um rund 70 %. Das folgt aus der Sättigungsgrenze (`cmax`) und dem Tempo `hsat`, für das es keine Grundlage gibt. Die Regel sieht alle Haushalte zusammen, nicht, wer gesättigt ist. Nach 2050 steigen die Löhne im Modell auf ein Vielfaches, weil die wenigen Stunden der Menschen der Engpass bleiben; diese Zahlen sind nicht belastbar.
 - **Begrenzungen bleiben.** Der relative Preis wird zwischen 0,3 und 3 gehalten; mit den Startwerten wird die Grenze bis 2090 nicht mehr erreicht. Die Reihe `lim` zählt die Schritte, in denen das geschieht.
-- **Ohne Fiskalpolitik behält eine geschlossene Wirtschaft eine Lücke** von etwa 24 % im Jahr 2050; Preise und Zins allein schließen sie nicht ganz.
+- **Ohne Fiskalpolitik behält eine geschlossene Wirtschaft eine Lücke** von etwa 10 % im Jahr 2050.
 - **Das Armutsrisiko ist ein grober Indikator**, abgeleitet aus den Einkommen der Gruppen, nicht aus einer Verteilung.
 - **Die politische Bremse** sieht jede Arbeitsart, nicht exponierte und geschützte Branchen; eine Reaktion über Umverteilung gibt es nur als Steueranteil des Pakets.
 - **Energie und Boden** sind kein Einsatz in der Produktion; der Ertrag des Fonds trägt kein Risiko; die Marge der Anbieter fällt weiter mit dem Kalender.

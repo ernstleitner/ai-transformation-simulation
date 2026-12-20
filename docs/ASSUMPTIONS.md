@@ -255,6 +255,7 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Flexibility of prices | `pflex` | 1 | Calibrated on the model, see docs/CALIBRATION.md | Set so that a price deviation against the world is halved in about four years in the model; research names three to five years. |
 | Pace of wage adjustment upwards | `wsp` | 35% | Judgement call | Based on the wage formula of the social partners (inflation plus part of productivity). Not researched. |
 | Wage pressure from unemployment | `wu` | 1.5 | Researched, source in docs/CALIBRATION.md | Wage curve: 10% more unemployment lowers wages by about 1% (elasticity −0.1, Blanchflower and Oswald, also for Austria). The curve is bent and the model uses a straight line: 1.5 matches it at 9 to 12% unemployment and understates the effect of small rises. |
+| Monetary and demand policy | `kpol` | 30% | Judgement call | No empirical basis for the speed. Without this reaction demand stays missing for good in the model; experience says that central banks and governments do not allow that for decades. |
 
 ## Wealth and caution
 
@@ -274,6 +275,7 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Early withdrawal per year | `early` | 5% | Judgement call | No empirical basis. Austria has a long tradition of early retirement. |
 | Immigration when work is scarce | `mig` | 0.3% | Judgement call | No empirical basis. |
 | Shorter hours with higher income | `hinc` | 0.1 | Researched, source in docs/CALIBRATION.md | Boppart, Krusell and Wallenius: the income effect outweighs only slightly; the elasticity of labour supply to the wage is −0.10. |
+| Saturation becomes free time | `hsat` | 30% | Judgement call | No empirical basis. The direction follows from saturation itself: what nobody wants to buy is not produced for long. |
 
 ## Limits and costs of the changeover
 

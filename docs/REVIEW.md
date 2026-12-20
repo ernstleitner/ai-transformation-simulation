@@ -75,13 +75,13 @@ These are errors, not modelling choices. They are left in A and B so that earlie
 
 ## Second evaluation of the mechanisms of C
 
-After the calibration an independent pass checked whether the mechanisms of variant C are realistic. It found twelve points. The four with the largest effect are corrected; the others are named below as limits.
+After the calibration an independent pass checked whether the mechanisms of variant C are realistic. It found twelve points. Seven are corrected, the last ones together with the position against the rest of the world ([CALIBRATION.md](CALIBRATION.md)); the others are open.
 
 | Point | Finding | Status |
 |---|---|---|
-| E1 | The home country devalued against a world in which even more stayed unsold | corrected: prices react to the gap at home against the gap abroad |
-| E2 | The gap is the lag of a price rule; demand policy cannot close it | open |
-| E3 | Saturation is the only source of the gap | open; visible since E1 instead of hidden by devaluation |
+| E1 | The home country devalued against a world in which even more stayed unsold | corrected: prices react to the gap at home against the gap abroad; the world is calculated with the same model |
+| E2 | The gap is the lag of a price rule; demand policy cannot close it | corrected: a common monetary and demand policy closes missing demand over time (`kpol`) |
+| E3 | Saturation is the only source of the gap | corrected: saturation becomes free time (`hsat`) |
 | E4 | No unemployment from technology itself: the wage equation hardly binds, and with high substitutability (`sigi` 2) the result tips over | open |
 | E5 | The path of robots was the fixed ceiling on investment | corrected: what pays and what the world can deliver is bought |
 | E6 | The interest rule caused a recession at the start (GDP in 2029 4.1% below trend) | corrected: interest follows the return on capital; the debt premium only hits the state |
@@ -94,12 +94,13 @@ After the calibration an independent pass checked whether the mechanisms of vari
 
 ## Limits of variant C
 
-- **Only part of the values is researched.** Fifteen values of variant C were researched or calibrated after the review ([CALIBRATION.md](CALIBRATION.md)). The default gives GDP in 2050 at 4.6 times today's level. Given the assumptions of published studies the model returns their order of magnitude, so the level follows from the scenario; it still depends strongly on values without a basis (the price elasticity of trade, `over`, the cost floors).
+- **Only part of the values is researched.** Fifteen values of variant C were researched or calibrated after the review ([CALIBRATION.md](CALIBRATION.md)). The default gives GDP in 2050 at 3.4 times today's level. Given the assumptions of published studies the model returns their order of magnitude, so the level follows from the scenario; it still depends strongly on values without a basis (the price elasticity of trade, `over`, the cost floors).
 - **One relative price, no price level.** There is a price of Austrian goods against the world, but no inflation. Public accounts and wages are in units of domestic output (findings on prices in the budget and on deflated wages: open or partly).
-- **The world is a reduced form.** It produces with the same technology as the home country, and its consumption saturates in the same way; but it has no accounts, no prices and no policy of its own.
-- **Saturation leaves a gap that prices do not close.** Prices move until as much stays unsold at home as abroad. The gap at home therefore follows the gap abroad: about 9% of possible output in 2050 and growing afterwards (about 18% in 2060, more than 40% in 2090), because consumption saturates everywhere while possible output keeps rising. Additional public purchases do not close it. In reality people would rather work less; the model does not yet turn saturation into chosen free time but into unemployment. With tight saturation and no shift to services by people (`cmax` 1.5 and `sppl` 0) GDP falls back to today's trend level.
+- **The world is the same model with the same values.** It is calculated as a closed economy with its own pace. It takes all values of the home country, including those of policy: who introduces a levy at home introduces it abroad as well in the model. Only its labour force does not shrink. There are no regions of the world with different paces.
+- **Monetary and demand policy is an assumption that decides the result.** Without it (`kpol` 0) demand stays missing for good in the closed world economy, and unemployment reaches about 39% in 2050. With it the gap stays below 16% until 2090. It is a reduced form: households spend more of their income; interest, money and public budgets of the world are not shown one by one. There is no basis for its speed.
+- **Working hours fall a lot.** With the default values people in work have 43% shorter hours in 2050 (20 points by law, the rest by choice) and about 70% in 2060. This follows from the saturation limit (`cmax`) and the speed `hsat`, for which there is no basis. The rule looks at all households together, not at who is saturated. After 2050 wages rise to a multiple in the model, because the few hours of people remain the bottleneck; these figures are not reliable.
 - **Limits remain.** The relative price is held between 0.3 and 3; with the default values the limit is no longer reached until 2090. The series `lim` counts the steps in which this happens.
-- **Without fiscal policy a closed economy keeps a gap** of about 24% in 2050; prices and interest alone do not close it fully.
+- **Without fiscal policy a closed economy keeps a gap** of about 10% in 2050.
 - **Poverty risk is a rough indicator**, derived from the incomes of the groups, not from a distribution.
 - **The political brake** looks at each kind of work, not at exposed and sheltered industries; a reaction through redistribution exists only as the tax share of the package.
 - **Energy and land** are not inputs; the fund's return carries no risk; the provider margin still falls with the calendar.

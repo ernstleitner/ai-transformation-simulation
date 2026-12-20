@@ -33,13 +33,13 @@ These figures are not inputs but results of the model. Tests in `test/modelc.tes
 | Figure | Model | Published | Source |
 |---|---|---|---|
 | Effect of 1% of GDP of extra public purchases on GDP, peak | 0.74 | 0.85 | [Čapek, Crespo Cuaresma, Holler and Schuster, Fiskalrat 2019](https://www.fiskalrat.at/publikationen/studien-des-bueros/working-papers-uebersicht/201910_2.html) |
-| the same effect, average over five years | 0.49 | 0.68 (median 0.60) | [Čapek, Crespo Cuaresma, Holler and Schuster, Fiskalrat 2019](https://www.fiskalrat.at/publikationen/studien-des-bueros/working-papers-uebersicht/201910_2.html) |
+| the same effect, average over five years | 0.55 | 0.68 (median 0.60) | [Čapek, Crespo Cuaresma, Holler and Schuster, Fiskalrat 2019](https://www.fiskalrat.at/publikationen/studien-des-bueros/working-papers-uebersicht/201910_2.html) |
 | Half-life of a price deviation against the world | 4.3 years | 3 to 5 years | [Rogoff, The Purchasing Power Parity Puzzle](https://web.williams.edu/Economics/macro/rogoff.pdf), [Cashin and McDermott, IMF Staff Papers](https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf) |
-| Additional unemployment per percent of GDP lost, after three years, in a slump of about 2% of GDP (smaller dips cost hardly any jobs) | about 0.4 points | not researched | |
-| GDP gain in ten years when a quarter of all tasks can be automated | 11.7% | 7% (world) to 15% (USA) | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
-| GDP gain in ten years with a small share (6% adopted), without robots and the research effect | 1.8% | 0.9 to 1.2% | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
+| Additional unemployment per percent of GDP lost, after three years, in a slump of about 2% of GDP (smaller dips cost hardly any jobs) | about 0.5 points | not researched | |
+| GDP gain in ten years when a quarter of all tasks can be automated | 9.4% | 7% (world) to 15% (USA) | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
+| GDP gain in ten years with a small share (6% adopted), without robots and the research effect | 1.4% | 0.9 to 1.2% | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
 
-The last two rows are the most important check: given the assumptions of the published studies, the model returns their order of magnitude; for the small share it has been somewhat above the published range since the four corrections (below), because new tasks now make the work of people worth more. The high result of the default values (GDP in 2050 at 4.6 times today’s level, 44% above the path without AI after only ten years) therefore follows from the scenario that AI can technically do 90% of cognitive work at the end of 2029, and not from a peculiarity of the calculation. Those studies assume 5 to 25%.
+The last two rows are the most important check: given the assumptions of the published studies, the model returns their order of magnitude; for the small share it is somewhat above the published range, because new tasks make the work of people worth more. The high result of the default values (GDP in 2050 at 3.4 times today’s level, 29% above the path without AI after only ten years) therefore follows from the scenario that AI can technically do 90% of cognitive work at the end of 2029, and not from a peculiarity of the calculation. Those studies assume 5 to 25%.
 
 ## What the calibration changed
 
@@ -73,11 +73,35 @@ After the calibration the mechanisms were evaluated a second time ([REVIEW.md](R
 
 Wages rise more because new tasks are now additional demand for labour. The price falls less because part of the output stays unsold abroad as well. After 2050 the gap keeps growing in the model (about 18% in 2060) because consumption saturates at home and abroad; this is a limit of the model and described in [REVIEW.md](REVIEW.md).
 
+## What the calculation of the world and saturation as free time changed
+
+The position against the rest of the world was the weakest point: the world bought at once everything it could make, up to saturation, while demand at home was sluggish. A country exactly like the world thus got a current-account surplus of 16% of GDP, and the pace abroad had almost no effect. Three changes followed:
+
+- The world is calculated with the same model as the home country, as a closed economy with its own pace.
+- A common monetary and demand policy closes missing demand over time (`kpol`). Without it, demand stays missing for good in a closed economy in the model.
+- Saturation becomes free time (`hsat`): what nobody wants to buy, nobody needs to make; working hours fall.
+
+| Result 2050 | Before | Now |
+|---|---|---|
+| GDP (2027 = 1) | 4.60 | 3.35 |
+| Peak additional unemployment | 9.5% (2050) | 14.2% (2042) |
+| Additional unemployment in 2050 | 8.9% | 6.4% |
+| Exports against the trend | 6.1 times | 2.9 times (world economy: 3.0 times) |
+| Current account | +15.7% of GDP | −2.7% of GDP |
+| Price against the world | 0.70 | 0.94 |
+| Working hours per person in work | −17% | −43% (20 points by law, the rest by choice) |
+| Wage for cognitive work against the trend | +252% | +239% |
+| Public debt | 11% of GDP | 23% of GDP |
+
+A country that is like the world now keeps its price (0.87 to 1.00) and its current account (deviation below 2 points). The pace abroad matters: if it is twice as fast as Austria, the price of Austrian goods rises to 1.03 and the current account falls to −2.8%; if it takes twice as long, the price falls to 0.63 and the current account rises to +1.2%. GDP changes little, because a faster world is also a larger market.
+
+There is no empirical basis for `kpol` and `hsat`, and both act strongly: without `kpol` unemployment reaches about 39% in 2050; without `hsat` it is 10.3% in 2050 instead of 6.4%, and working hours fall by 27% only.
+
 ## What remains open
 
-- **The price elasticity of foreign trade (`elast`) decides the result, and its range is wide.** The value of 1.5 is the middle of what was found; at 1.0, the long-run estimate for Austria alone, GDP in 2050 is 4.43 and unemployment peaks at 10.6%; at 2.0 it is 4.54 and 9.2%. Since prices only react to the gap against other countries, the result depends far less on this value than before (3.21 to 4.10). Below 1 a lower price no longer earns more abroad, and the model has no other way to close the gap. The original papers were not read in full.
+- **The price elasticity of foreign trade (`elast`) decides the result, and its range is wide.** The value of 1.5 is the middle of what was found; at 1.0, the long-run estimate for Austria alone, GDP in 2050 is 3.28 and unemployment peaks at 15.7%; at 2.0 it is 3.32 and 13.5%. Since prices only react to the gap against other countries, the result depends far less on this value than before. Below 1 a lower price no longer earns more abroad, and the model has no other way to close the gap. The original papers were not read in full.
 - **The cost of AI** (`kcf`) hardly matters in variant C: costs soon reach their floor (`cfl`), which has no basis.
-- **Ceiling and cost floors** (`over`, `cfl`, `rfl`) are scenario assumptions without measurement but act strongly: `over` at 0% gives 5.71, at 30% it gives 3.05.
+- **Ceiling and cost floors** (`over`, `cfl`, `rfl`) are scenario assumptions without measurement but act strongly: `over` at 0% gives 3.80, at 30% it gives 2.62.
 - **New tasks** (`newt`): the majority of today’s employment is in occupations that emerged only after 1940 ([Autor, Chin, Salomons and Seegmiller, New Frontiers](https://nber.org/papers/w30389)); a rate for the model cannot be derived from this directly.
 - **Consumption in unemployment**: spending falls by 6% at job loss and by 12% when benefits run out; of one dollar of unemployment benefit 38 cents are spent on nondurables at once ([Ganong and Noel, Consumer Spending during Unemployment](https://www.nber.org/papers/w25417.pdf)). The model uses a fixed 95% over the year; the direction fits, but it is not fitted to this.
 - **Without a basis** remain: precautionary saving (`prec`), payout (`pay`), retraining time and mobility (`retr`, `immob`), early retirement (`early`), immigration (`mig`), conversion costs (`conv`), acceptance by price (`hpr`), demand effect (`phic`), absorption of world knowledge (`iabs`), public purchases following GDP (`gy`) and short-time work (`kua`).

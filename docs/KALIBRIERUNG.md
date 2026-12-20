@@ -33,13 +33,13 @@ Diese Kennzahlen sind nicht eingegeben, sondern Ergebnisse des Modells. Tests in
 | Kennzahl | Modell | Veröffentlicht | Quelle |
 |---|---|---|---|
 | Wirkung von 1 % des BIP zusätzlicher Staatskäufe auf das BIP, Spitze | 0,74 | 0,85 | [Čapek, Crespo Cuaresma, Holler and Schuster, Fiskalrat 2019](https://www.fiskalrat.at/publikationen/studien-des-bueros/working-papers-uebersicht/201910_2.html) |
-| dieselbe Wirkung, Mittel über fünf Jahre | 0,49 | 0,68 (Median 0,60) | [Čapek, Crespo Cuaresma, Holler and Schuster, Fiskalrat 2019](https://www.fiskalrat.at/publikationen/studien-des-bueros/working-papers-uebersicht/201910_2.html) |
+| dieselbe Wirkung, Mittel über fünf Jahre | 0,55 | 0,68 (Median 0,60) | [Čapek, Crespo Cuaresma, Holler and Schuster, Fiskalrat 2019](https://www.fiskalrat.at/publikationen/studien-des-bueros/working-papers-uebersicht/201910_2.html) |
 | Halbwertszeit einer Preisabweichung gegenüber der Welt | 4,3 Jahre | 3 bis 5 Jahre | [Rogoff, The Purchasing Power Parity Puzzle](https://web.williams.edu/Economics/macro/rogoff.pdf), [Cashin and McDermott, IMF Staff Papers](https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf) |
-| Zusätzliche Arbeitslosigkeit je Prozent BIP-Verlust nach drei Jahren, in einem Einbruch von rund 2 % des BIP (kleinere Dellen kosten kaum Stellen) | rund 0,4 Punkte | nicht recherchiert | |
-| BIP-Gewinn in zehn Jahren, wenn ein Viertel der Aufgaben automatisierbar ist | 11,7 % | 7 % (Welt) bis 15 % (USA) | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
-| BIP-Gewinn in zehn Jahren bei kleinem Anteil (6 % umgesetzt), ohne Roboter und Forschungseffekt | 1,8 % | 0,9 bis 1,2 % | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
+| Zusätzliche Arbeitslosigkeit je Prozent BIP-Verlust nach drei Jahren, in einem Einbruch von rund 2 % des BIP (kleinere Dellen kosten kaum Stellen) | rund 0,5 Punkte | nicht recherchiert | |
+| BIP-Gewinn in zehn Jahren, wenn ein Viertel der Aufgaben automatisierbar ist | 9,4 % | 7 % (Welt) bis 15 % (USA) | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
+| BIP-Gewinn in zehn Jahren bei kleinem Anteil (6 % umgesetzt), ohne Roboter und Forschungseffekt | 1,4 % | 0,9 bis 1,2 % | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
 
-Die beiden letzten Zeilen sind die wichtigste Prüfung: Mit den Annahmen der veröffentlichten Studien liefert das Modell deren Größenordnung; beim kleinen Anteil liegt es seit den vier Korrekturen (unten) etwas über der veröffentlichten Spanne, weil neue Aufgaben die Arbeit der Menschen jetzt mehr wert machen. Das hohe Ergebnis der Ausgangswerte (BIP 2050 das 4,6-Fache von heute, 44 % über dem Pfad ohne KI schon nach zehn Jahren) folgt also aus dem Szenario, dass KI Ende 2029 technisch 90 % der Denkarbeit leisten kann, und nicht aus einer Eigenheit der Rechnung. Diese Studien nehmen 5 bis 25 % an.
+Die beiden letzten Zeilen sind die wichtigste Prüfung: Mit den Annahmen der veröffentlichten Studien liefert das Modell deren Größenordnung; beim kleinen Anteil liegt es etwas über der veröffentlichten Spanne, weil neue Aufgaben die Arbeit der Menschen mehr wert machen. Das hohe Ergebnis der Ausgangswerte (BIP 2050 das 3,4-Fache von heute, 29 % über dem Pfad ohne KI schon nach zehn Jahren) folgt also aus dem Szenario, dass KI Ende 2029 technisch 90 % der Denkarbeit leisten kann, und nicht aus einer Eigenheit der Rechnung. Diese Studien nehmen 5 bis 25 % an.
 
 ## Was sich durch die Kalibrierung geändert hat
 
@@ -73,11 +73,35 @@ Nach der Kalibrierung wurden die Mechanismen ein zweites Mal geprüft ([PRUEFUNG
 
 Die Löhne steigen stärker, weil neue Aufgaben jetzt zusätzliche Nachfrage nach Arbeit sind. Der Preis fällt weniger, weil auch im Ausland ein Teil unverkauft bleibt. Nach 2050 wächst die Lücke im Modell weiter (rund 18 % im Jahr 2060), weil der Konsum im In- und Ausland sättigt; das ist eine Grenze des Modells und in [PRUEFUNG.md](PRUEFUNG.md) beschrieben.
 
+## Was die Rechnung der Welt und die Sättigung als Freizeit geändert haben
+
+Die Einordnung gegenüber dem Rest der Welt war die schwächste Stelle: Die Welt kaufte bis zur Sättigung sofort alles, was sie erzeugen konnte, während im Inland die Nachfrage träge war. Ein Land, das der Welt genau glich, bekam so einen Leistungsbilanzüberschuss von 16 % des BIP, und das Tempo des Auslands war fast ohne Wirkung. Drei Änderungen folgten:
+
+- Die Welt wird mit demselben Modell gerechnet wie das Inland, als geschlossene Wirtschaft mit eigenem Tempo.
+- Eine gemeinsame Geld- und Konjunkturpolitik schließt fehlende Nachfrage über die Zeit (`kpol`). Ohne sie bleibt in einer geschlossenen Wirtschaft im Modell dauerhaft Nachfrage aus.
+- Sättigung wird Freizeit (`hsat`): Was niemand kaufen will, muss niemand erzeugen; die Arbeitszeit sinkt.
+
+| Ergebnis 2050 | Vorher | Jetzt |
+|---|---|---|
+| BIP (2027 = 1) | 4,60 | 3,35 |
+| Höchste zusätzliche Arbeitslosigkeit | 9,5 % (2050) | 14,2 % (2042) |
+| Zusätzliche Arbeitslosigkeit 2050 | 8,9 % | 6,4 % |
+| Exporte gegenüber dem Trend | 6,1-fach | 2,9-fach (Weltwirtschaft: 3,0-fach) |
+| Leistungsbilanz | +15,7 % des BIP | −2,7 % des BIP |
+| Preis gegenüber der Welt | 0,70 | 0,94 |
+| Arbeitszeit je Beschäftigtem | −17 % | −43 % (20 Punkte gesetzlich, der Rest freiwillig) |
+| Lohn für Denkarbeit gegenüber dem Trend | +252 % | +239 % |
+| Staatsschuld | 11 % des BIP | 23 % des BIP |
+
+Ein Land, das der Welt gleicht, behält jetzt seinen Preis (0,87 bis 1,00) und seine Leistungsbilanz (Abweichung unter 2 Punkten). Das Tempo des Auslands wirkt: Ist es doppelt so schnell wie Österreich, steigt der Preis österreichischer Waren auf 1,03 und die Leistungsbilanz fällt auf −2,8 %; braucht es doppelt so lang, sinkt der Preis auf 0,63 und die Leistungsbilanz steigt auf +1,2 %. Das BIP ändert sich dabei wenig, weil eine schnellere Welt auch ein größerer Markt ist.
+
+Für `kpol` und `hsat` gibt es keine empirische Grundlage, und beide wirken stark: ohne `kpol` erreicht die Arbeitslosigkeit 2050 rund 39 %; ohne `hsat` liegt sie 2050 bei 10,3 % statt 6,4 %, und die Arbeitszeit sinkt nur um 27 %.
+
 ## Was offen bleibt
 
-- **Die Preiselastizität des Außenhandels (`elast`) entscheidet das Ergebnis, und ihre Spanne ist breit.** Der Wert 1,5 ist die Mitte des Gefundenen; mit 1,0, der langfristigen Schätzung für Österreich allein, liegt das BIP 2050 bei 4,43 und die Arbeitslosigkeit erreicht 10,6 %; mit 2,0 sind es 4,54 und 9,2 %. Seit die Preise nur noch auf die Lücke gegenüber dem Ausland reagieren, hängt das Ergebnis weit weniger an diesem Wert als zuvor (3,21 bis 4,10). Unter 1 bringt ein niedrigerer Preis im Ausland nicht mehr ein, und das Modell hat keinen anderen Weg, die Lücke zu schließen. Die Originalarbeiten wurden nicht im Volltext gelesen.
+- **Die Preiselastizität des Außenhandels (`elast`) entscheidet das Ergebnis, und ihre Spanne ist breit.** Der Wert 1,5 ist die Mitte des Gefundenen; mit 1,0, der langfristigen Schätzung für Österreich allein, liegt das BIP 2050 bei 3,28 und die Arbeitslosigkeit erreicht 15,7 %; mit 2,0 sind es 3,32 und 13,5 %. Seit die Preise nur noch auf die Lücke gegenüber dem Ausland reagieren, hängt das Ergebnis weit weniger an diesem Wert als zuvor. Unter 1 bringt ein niedrigerer Preis im Ausland nicht mehr ein, und das Modell hat keinen anderen Weg, die Lücke zu schließen. Die Originalarbeiten wurden nicht im Volltext gelesen.
 - **Die Kosten der KI** (`kcf`) spielen in Variante C kaum eine Rolle: die Kosten liegen bald an ihrer Untergrenze (`cfl`), für die es keine Grundlage gibt.
-- **Obergrenze und Kostenuntergrenze** (`over`, `cfl`, `rfl`) sind Szenario-Annahmen ohne Messung, wirken aber stark: `over` 0 % ergibt 5,71, 30 % ergibt 3,05.
+- **Obergrenze und Kostenuntergrenze** (`over`, `cfl`, `rfl`) sind Szenario-Annahmen ohne Messung, wirken aber stark: `over` 0 % ergibt 3,80, 30 % ergibt 2,62.
 - **Neue Aufgaben** (`newt`): Die Mehrheit der heutigen Beschäftigung liegt in Berufen, die erst nach 1940 entstanden sind ([Autor, Chin, Salomons and Seegmiller, New Frontiers](https://nber.org/papers/w30389)); eine Rate für das Modell lässt sich daraus nicht direkt ableiten.
 - **Konsum bei Arbeitslosigkeit**: Die Ausgaben fallen beim Jobverlust um 6 % und beim Auslaufen der Leistung um 12 %; von einem Dollar Arbeitslosengeld werden 38 Cent sofort für Verbrauchsgüter ausgegeben ([Ganong and Noel, Consumer Spending during Unemployment](https://www.nber.org/papers/w25417.pdf)). Das Modell rechnet mit festen 95 % über das Jahr; das passt in der Richtung, ist aber nicht daran angepasst.
 - **Ohne Grundlage** bleiben: Vorsichtssparen (`prec`), Ausschüttung (`pay`), Umschulungsdauer und Beweglichkeit (`retr`, `immob`), Frühpension (`early`), Zuwanderung (`mig`), Umstellungskosten (`conv`), Akzeptanz nach Preis (`hpr`), Nachfragewirkung (`phic`), Aufnahme des Weltwissens (`iabs`), Staatskäufe nach BIP (`gy`) und Kurzarbeit (`kua`).

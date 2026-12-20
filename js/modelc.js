@@ -5,11 +5,16 @@
 // capital and the claims on other countries are stocks that react, so that supply and demand find each other.
 // Input and output have the same form as in js/model.js; the additional series are listed at the end.
 function simulateC(p){
+  // The rest of the world is calculated first, with the same model: a closed economy (no trade, no owners or suppliers outside) that changes
+  // over at its own pace (fspeed). What it sells is the demand for our exports, its unsold share the yardstick for our prices, its adoption
+  // the yardstick for our costs. It uses the same values as the home country, also for policy; only its labour force does not shrink.
+  const isW=!!p._world,pace=isW?p.fspeed:1;
+  const W=isW?null:simulateC({...p,_world:1,eshare:0,elast:0,fown:0,pshift:0,krimp:0,kleak:0,demog:0,age:0,gx:0,zp0:1,dmon:p.xabs>100?0:p.dmon});
   const t0=2027,t1=p.t1||2050,dt=p.dt||0.1,n=Math.round((t1-t0)/dt); // t1 and dt can be set for tests
   // Fixed assumptions (see docs/ASSUMPTIONS.md): wage share, capital share in production, wear of capital, investment and public
   // purchases as shares of GDP, household wealth and net foreign assets in GDPs, usual profit tax abroad, share of research in
   // cognitive work, life of computing hardware and of robots in years, share of transfers that is spent.
-  const WAGE=0.58,ALPHA=0.3,DELTA=0.07,I0=0.22,G0=0.20,WH0=4,NFA0=0.2,TAXW=0.25,RSH=0.05,LC=5,LR=8,MPCT=0.95;
+  const WAGE=0.58,ALPHA=0.3,DELTA=0.07,I0=0.22,G0=0.20,WH0=4,NFA0=isW?0:0.2,TAXW=0.25,RSH=0.05,LC=5,LR=8,MPCT=0.95;
   const w=[0.40,0.35,0.25],wr=[0.35,0.35,0.30],tau=[p.tauP,p.tauR,p.tauO],over=[1,2,2].map(k=>Math.min(1,k*p.over));
   const ppl=p.hsh,cog=0.55*(1-ppl),phys=0.45*(1-ppl),sh=[cog,phys,ppl];
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -37,15 +42,15 @@ function simulateC(p){
   const Cs0=p.resp*WAGE*(1-p.abg)+MPCT*(T0+p.psh+oth)+p.cprof*Yo0,kc=C0/Cs0,nu=WH0/YD0,finc0=p.fown*(Yo0-p.zins*p.debt0-p.zins*NFA0);
 
   // ---- State
-  let Ui=[p.U0,p.U0,p.U0],Uf=[p.U0,p.U0,p.U0],Ur=[0,0,0],Urf=[0,0,0],Uh=0,Fr=robOn?p.R0:0,Kb=p.Cr0,Ipr=0,Kd=-1;
+  let Ui=[p.U0,p.U0,p.U0],Ur=[0,0,0],Uh=0,Fr=robOn?p.R0:0,Kb=p.Cr0,Ipr=0,Kd=-1;
   let Ue=[p.U0,0,0],NT=0,hab=0,Q=1,Qw=1;                  // adoption that already works, new tasks, habit, level from new products
   let N=[1,1,1],L=[1-p.U0,1-p.U0,1-p.U0],wc=[1,1,1],eff=[1,1,1],RT=[0,0,0],moved=[0,0,0],ER=0; // people, wages, retraining
-  let hs=0,hf=[0,0,0],zavg=1,dist=[0,0,0];                // hours: by law, by choice; usual utilisation; hardship that politics sees
+  let hs=0,hf=[0,0,0],hfi=[0,0,0],hz=0,satA=0,stim=0,zavg=1,dist=[0,0,0];                // hours: by law, by choice; usual utilisation; hardship that politics sees
   let K=K0,Ye=1,Cs=Cs0,YDs=YD0,Wh=WH0,NFA=NFA0,D=p.debt0,Dn=p.debt0,S=0,Kp=0,use=0,reff=p.zins,rT=p.zins;
   let rks=RK0,rB=p.zins,gapW=0,prs=1,zp=p.zp0||1,wantP=1,Xv=X0,yw=1,WfP=null,rates=[0,0,0],gapS=0,Yprev=1,lim=0;
   let YDw=WAGE*(1-p.abg),YDd=T0,YDp=p.psh+oth,YDo=Yo0,A=p.U0,mai0=0,gs=1,m0=0,mpl0=null,nrm=null,omS=0;
   const names='t F C U A G T B D R L E Z Y Yt qe brake om Hs Yl S P ret Fr Cr Ur V Uf X Dt Dn Bn Div Pd sold M In Nx IJ fo Ks Po Fi NI Ic Ir Kw Kb Mc Mi cc cr h Hj NJ Gs Lv Pc pen Uh Fh wc wp wh uc up uh ls cw cg un xu lz '+
-    'Cq Iq Gq Xq Mq CA NFA Wh pr rr Kq yw Yp iw id ip io pov part fte rt lim ts res sv gw'.split(' ').join(' ');
+    'Cq Iq Gq Xq Mq CA NFA Wh pr rr Kq yw Yp iw id ip io pov part fte rt lim ts res sv gw gs Qw hz st wr'.split(' ').join(' ');
   const out={Us:[[],[],[]],Urs:[[],[],[]]};for(const k of names.split(' '))out[k]=[];
 
   for(let s=0;s<=n;s++){
@@ -55,11 +60,12 @@ function simulateC(p){
     // providers; both fall, but not below a floor. Robots are bought and owned; their capacity follows from investment.
     const Cw=p.C0*Math.pow(1+p.g,x),C=Math.min(1,Cw),Crw=!robOn?0:ivr?Kb:p.Cr0*Math.pow(1+p.gr,x),Cr=Math.min(1,Crw);
     const mk=Math.pow(1-p.kfall,x),cc=p.kc0>0?Math.max(p.cfl,p.kc0*Math.pow(1-p.kcf,x)*(1+mk)/2):0,cr=p.kr0>0?Math.max(p.rfl,p.kr0*Math.pow(1-p.krf,x)):0;
-    const U=dot(w,Ui),UrT=dot(wr,Ur),Ufs=dot(w,Uf),UrfT=dot(wr,Urf);
+    const U=dot(w,Ui),UrT=dot(wr,Ur),Ufs=isW?U:W.U[s],UrfT=isW?UrT:W.Ur[s];   // adoption in the world
     // Thinking power for research: only what is bought counts. A research budget buys 1/cc times as much work from machines as from people,
     // limited by the capacity the world has left. Its doublings (dbl) lift the level of what the world can produce (Qw) and speed up the changeover.
     const M=1+F*Math.max(0,Math.min(Math.max(0,Cw-Ufs)/RSH,cc>0?1/cc-1:1e6)),dbl=Math.log2(M),mS=1+p.iacc*dbl;
-    Qw+=(Math.pow(1+p.ix,dbl*(1-p.iphys*(1-UrfT)))-Qw)/2*dt;
+    if(isW)Qw+=(Math.pow(1+p.ix,dbl*(1-p.iphys*(1-UrfT)))-Qw)/2*dt;else Qw=W.Qw[s];
+    out.Qw.push(Qw);
     const Qo=Q;Q+=(1+(Qw-1)*(p.iabs+(1-p.iabs)*Math.min(1.2,U/Math.max(1e-6,Ufs)))-Q)*dt;
     // New tasks for people arise with new products and are automated later like the old ones. They do not undo what machines do:
     // they come on top, make the work of people worth more (ntA) and are things that people want in addition.
@@ -97,11 +103,13 @@ function simulateC(p){
     // of their income, with a delay, and part of their wealth; fear of losing the job makes people in work save more.
     const mw=p.resp*Math.max(0.5,1-p.prec*Math.max(0,A-p.U0)),craw=mw*YDw+MPCT*(YDd+YDp)+p.cprof*YDo,YDn=YDw+YDd+YDp+YDo;
     Cs+=(craw-Cs)/p.sav*dt;YDs+=(YDn-YDs)/p.sav*dt;
-    const Cdes=Math.max(0.2*C0*Yt,kc*Cs+p.omega*(Wh*(1+0.5*(1/zp-1))-nu*YDs)); // lower prices make savings worth more
+    const stm=isW?stim:W.st[s];out.st.push(stm);      // stance of demand policy (see section I)
+    const Cdes=Math.max(0.2*C0*Yt,kc*Cs*(1+stm)+p.omega*(Wh*(1+0.5*(1/zp-1))-nu*YDs)); // lower prices make savings worth more
     // Saturation: goods can reach cmax times today's level at most; the ceiling moves up with new products. Of what is not spent on goods,
     // the share sppl buys services from people instead; the rest is saved and stays in wealth.
     const cb=C0*Yt,cx=Math.max(0,Cdes/cb-1),cxs=sat(cx,1+(p.cmax-1)*Q*(1+ntA)),Uns=cb*(cx-cxs),Csv=ppl>0?p.sppl*Uns:0;
     let Cn=Math.min(Cdes,cb)+cb*cxs+Csv;
+    satA=clamp((Uns-Csv)/Math.max(1e-9,Cdes),0,1);    // share of what households would spend that finds nothing they want
     // Investment: firms want capital in proportion to what they expect to sell, less when interest is high. Robots and data centres are
     // built as far as they are needed and affordable. Converting work to machines costs money before it pays (conv).
     Ye+=(Yprev-Ye)*dt;
@@ -133,7 +141,7 @@ function simulateC(p){
     if(!demandOn){Cn+=Ys-Dg;Dg=Ys;}            // switch off: everything that can be made is bought
     if(Dg>Ys)Mx=Dg-Ys;                 // more is wanted than can be made: the rest is imported
     const Yg=Math.min(Dg,Ys),ut=Yg/Ys;
-    const aiSpend=cc*WAGE*Yt*use0*ut,Mai=aiSpend*(1-Ksh*(1-p.kleak)),Y=Yg-Mai,Mall=Mf+Mr+Mdc+Mx+Mai;
+    const aiSpend=cc*WAGE*Yt*use0*ut,Mai=isW?0:aiSpend*(1-Ksh*(1-p.kleak)),Y=Yg-Mai,Mall=Mf+Mr+Mdc+Mx+Mai;
     gapS=1-Dg/Yp;const G=Math.max(0,1-Yg/Yp);
     // ---- D. Incomes
     const WB=PW*Yt*dot(sh,L.map((v,i)=>v*hpp[i]*(1+p.hcomp*hs/(1-hs))*wc[i])),Tkua=p.q*(1-p.abg)*PW*Yt*dot(sh,L.map((v,i)=>v*wc[i]*(1-hs)*(1-hf[i])*hk));
@@ -158,7 +166,7 @@ function simulateC(p){
     const uk=N.map((v,i)=>sh[i]>0?Math.max(0,1-Lall[i]/v):0),iw=YDw/Emp/((WAGE*(1-p.abg))/(1-p.U0)),idp=nd>1e-9?YDd/nd/((WAGE*(1-p.abg))/(1-p.U0)):p.q,ipn=YDp/np/((p.psh+oth)/0.35);
     const pov=0.14+0.5*nd/heads*clamp((0.6*iw-idp)/(0.3*iw),0,1)+0.25*np/heads*clamp((0.9*iw-ipn*0.9)/(0.4*iw),0,1);
     const d=Ui.map((u,i)=>0),m={};let br='sectors';// filled in below
-    out.t.push(t);out.F.push(F);out.C.push(C);out.U.push(U);Ui.forEach((u,i)=>out.Us[i].push(u));out.Uf.push(Uf[0]);
+    out.t.push(t);out.F.push(F);out.C.push(C);out.U.push(U);Ui.forEach((u,i)=>out.Us[i].push(u));out.Uf.push(isW?Ui[0]:W.Us[0][s]);
     out.Fr.push(Fr);out.Cr.push(Cr);out.Ur.push(UrT);Ur.forEach((u,i)=>out.Urs[i].push(u));out.Uh.push(Uh);
     out.A.push(Math.max(0,A-p.U0));out.G.push(G);out.Yl.push(G);out.sold.push(clamp(Yg/Yp,0,1));out.Y.push(Y);out.Yt.push(Yt);out.Yp.push(Yp);out.NI.push(NI);
     out.T.push((T+Tkua+Tr)/Y);out.L.push(Math.max(0,p.abg*(PW*Yt*(1-p.U0)-WB))/Y);out.R.push(R/Y);out.E.push(E/Y);out.Z.push(Z/Y);out.B.push(Badd/Y);out.D.push((D-Dn)/Y);
@@ -167,7 +175,7 @@ function simulateC(p){
     out.om.push(wav);out.wc.push(wc[0]);out.wp.push(wc[1]);out.wh.push(wc[2]);out.uc.push(Math.max(0,uk[0]-p.U0));out.up.push(Math.max(0,uk[1]-p.U0));out.uh.push(Math.max(0,uk[2]-p.U0));out.ls.push((WB+Cpj)/Y);
     out.Hs.push((WAGE*(1-p.abg)*Yt-YDw)/Y);out.Pd.push(dist_*(1-p.fown)/Y);out.M.push(M);out.In.push(1-1/Q);out.Nx.push(nt);out.IJ.push(nt*(cog*Ue[0]+phys*Ue[1]+ppl*Ue[2]));
     out.fo.push(1-Ksh*(1-p.kleak));out.Ks.push(Ksh);out.Po.push((Mai+lost)/Y);out.Mc.push((aiSpend+Ir+Idc)/Y);out.Mi.push((Mai+Mr+Mdc)/Y);out.Ic.push(Idc/Y);out.Ir.push(Ir/Y);out.Kw.push(Cw);out.Kb.push(Crw);out.cc.push(cc);out.cr.push(cr);
-    out.h.push(hsum);out.Hj.push(hs);out.NJ.push(Lpub);out.V.push(0);out.lz.push(lz);out.cw.push(1+cx);out.cg.push(Math.min(Cdes,cb)/cb+cxs);out.un.push(Uns*(1-(ppl>0?p.sppl:0))/Y);
+    out.h.push(hsum);out.Hj.push(hs);out.NJ.push(Lpub);out.V.push(0);out.lz.push(lz);out.hz.push(hz);out.cw.push(1+cx);out.cg.push(Math.min(Cdes,cb)/cb+cxs);out.un.push(Uns*(1-(ppl>0?p.sppl:0))/Y);
     out.Cq.push(Cn/Y);out.Iq.push(Inv/Y);out.Gq.push(Gv/Y);out.Xq.push(Xv/Y);out.Mq.push(Mall/Y);out.CA.push(CA/Y);out.NFA.push(NFA/Y);out.Wh.push(Wh/Y);out.pr.push(pr());out.rr.push(rT);out.Kq.push(kq);out.yw.push(yw);
     out.iw.push(iw);out.id.push(idp);out.ip.push(ipn);out.io.push(YDo/(Yo0*Yt));out.pov.push(pov);out.part.push(LF+RTt);out.fte.push(Math.max(0,1-dot(sh,Lall.map((v,i)=>v*hpp[i]))/((1-p.U0)*(LF+RTt))));out.rt.push(RTt);out.ts.push(Tx/Y);
     out.res.push(((YD-Cn)+(Pnet-dist_)+dep+Icv-Inv+(R-(Sp0-contrib)-Div)-CA-payF)/Y);out.sv.push((YD-Cn+(1-p.fown)*(Pnet-dist_))/Y);
@@ -190,7 +198,10 @@ function simulateC(p){
     wc=wc.map((v,i)=>{const tg=wstar[i]*Math.max(0.3,1-p.wu*Math.max(0,uk[i]-p.U0));return tg>v?v+(tg-v)*p.wsp*dt:Math.max(Math.min(v,p.wfl),v+(tg-v)/4*dt);});
     // Hours: by law while unemployment is high (and back when it is low); by choice as wages rise (hinc); short-time work while sales fall.
     if(A-p.U0>p.hthr)hs=Math.min(p.hmax,hs+0.02*dt);else if(A-p.U0<p.hthr/2)hs=Math.max(0,hs-0.02*dt);
-    const rich=Math.max(1,Wh/YDs/nu/1.15);hf=hf.map((v,i)=>v+(Math.min(0.5,1-Math.pow(Math.max(1,wc[i])*rich,-p.hinc))-v)/3*dt);
+    const rich=Math.max(1,Wh/YDs/nu/1.15);hfi=hfi.map((v,i)=>v+(Math.min(0.5,1-Math.pow(Math.max(1,wc[i])*rich,-p.hinc))-v)/3*dt);
+    // Saturation: while households find nothing to buy for part of what they would spend, nobody needs that output, and people work less
+    // (hsat: speed). Hours come back slowly once everything finds a buyer again. At most 70% of the hours are given up this way.
+    hz=clamp(hz+((p.hsat||0)*satA*(1-hz)-0.05*hz*Math.max(0,1-satA/0.01))*dt,0,0.7);hf=hfi.map(v=>1-(1-v)*(1-hz));
     zavg+=(Math.min(1,want)-zavg)/2*dt;wantP=want;
     // People change to the kind of work with better prospects: after retraining (retr years), only the mobile part, less productive at first.
     const v_=wc.map((v,i)=>v*(1-uk[i]));
@@ -214,7 +225,7 @@ function simulateC(p){
     dist=dist.map((v,i)=>v+(uk[i]+Math.max(0,1-wc[i])-v)*dt);
     const mP=dist.map(v=>1/(1+p.pol*Math.max(0,v-p.theta)/p.theta)),mF=1-p.sigma*(1-F),mD=clamp(1-p.phic*G,0.2,1.5),mL=1-p.lbrake*p.lrate;
     const im=(a,top)=>1-p.imi+p.imi*Math.min(2,2*a/Math.max(1e-6,top)),ok=wcost.map((v,i)=>Math.min(1.5,v)*gk[i]);
-    for(let i=0;i<3;i++){const top=F*(1-over[i]);d[i]=Math.max(0,top-Ui[i])/(tau[i]+p.law)*mF*mD*mP[0]*mL*mS*ok[0]*im(Ui[i],top)*dt;}
+    for(let i=0;i<3;i++){const top=F*(1-over[i]);d[i]=Math.max(0,top-Ui[i])/pace/(tau[i]+p.law)*mF*mD*mP[0]*mL*mS*ok[0]*im(Ui[i],top)*dt;}
     d[2]=Math.min(d[2],p.attr*(1-Ui[2])*dt);           // the public sector only sheds posts as people leave
     let dU=dot(w,d),sC=1;if(dU>0&&U+dU>C)sC=Math.max(0,C-U)/dU;
     Object.assign(m,{compute:sC,politics:mP[0],demand:mD,immature:mF,levy:mL,cost:gk[0]});
@@ -222,32 +233,29 @@ function simulateC(p){
     if(dU<1e-6&&F*(1-over[0])-Ui[0]<0.02)br='none';
     out.brake.push(br);
     Ui=Ui.map((u,i)=>u+d[i]*sC);dU*=sC;
-    const fb=1-p.fbrake*(1-Math.min(1,mD)*mP[0]);
-    const df=Uf.map((u,i)=>{const top=F*(1-over[i]);return Math.max(0,top-u)/((tau[i]+p.law)*p.fspeed)*mF*fb*mS*Math.max(0,1-cc)*im(u,top)*dt;});
-    const dfs=dot(w,df),sf=dfs>0&&Ufs+dfs>C?Math.max(0,C-Ufs)/dfs:1;Uf=Uf.map((u,i)=>u+df[i]*sf);
     const topB=Fr*(1-over[0]);
-    const dr=Ur.map((u,i)=>Math.max(0,topB-u)/(p.tr*(i+1)+p.law)*mD*mP[1]*mL*mS*ok[1]*im(u+0.02,topB)*dt);
-    const drf=Urf.map((u,i)=>Math.max(0,topB-u)/((p.tr*(i+1)+p.law)*p.fspeed)*fb*mS*Math.max(0,1-cr)*im(u+0.02,topB)*dt);
-    let dUr=dot(wr,dr);const sr=dUr>0&&UrT+dUr>Cr?Math.max(0,Cr-UrT)/dUr:1,drfs=dot(wr,drf),srf=drfs>0&&UrfT+drfs>Cr?Math.max(0,Cr-UrfT)/drfs:1;
-    Ur=Ur.map((u,i)=>u+dr[i]*sr);Urf=Urf.map((u,i)=>u+drf[i]*srf);dUr*=sr;
+    const dr=Ur.map((u,i)=>Math.max(0,topB-u)/pace/(p.tr*(i+1)+p.law)*mD*mP[1]*mL*mS*ok[1]*im(u+0.02,topB)*dt);
+    let dUr=dot(wr,dr);const sr=dUr>0&&UrT+dUr>Cr?Math.max(0,Cr-UrT)/dUr:1;
+    Ur=Ur.map((u,i)=>u+dr[i]*sr);dUr*=sr;
     // Work with people: customers accept machines for the share hacc; more when the human service gets dearer (hpr) and as they get used to it.
-    const acc=Math.min(1,p.hacc*(1+p.hpr*Math.max(0,wc[2]-1))+hab),dUh=Math.max(0,acc*F-Uh)/(p.tauH+p.law)*mF*mD*mP[2]*mL*mS*ok[2]*dt;
+    const acc=Math.min(1,p.hacc*(1+p.hpr*Math.max(0,wc[2]-1))+hab),dUh=Math.max(0,acc*F-Uh)/pace/(p.tauH+p.law)*mF*mD*mP[2]*mL*mS*ok[2]*dt;
     Uh+=dUh;hab+=0.02*Uh*dt;rates=[dU/dt,dUr/dt,dUh/dt];
     if(robOn)Fr+=Math.LN2/p.hr*F*(1-Fr)*dt;
     // ---- I. Prices, the world and interest
-    // Our price against the world: cost advantage from machines at home and abroad, wages above what clears the market, and slack:
+    // Our price against the world: cost advantage from machines at home and abroad, wages above what clears the market (here against there), and slack:
     // while a larger share of what could be made stays unsold at home than in the world, prices give way (pflex).
-    const kx=1-p.lexp*p.lrate,wrel=Math.sqrt(dot(sh,wcost)/dot(sh,wstar));
+    const kx=1-p.lexp*p.lrate,wr0=Math.sqrt(dot(sh,wcost)/dot(sh,wstar)),wrel=isW?1:wr0/W.wr[s];out.wr.push(wr0);
     const prT=Math.max(0.2,(1-p.eadv*kx*Math.max(0,U-p.U0)-p.eadvR*kx*UrT)/Math.max(0.2,1-p.eadv*Math.max(0,Ufs-p.U0)-p.eadvR*UrfT)*wrel);
-    prs+=(prT-prs)/2*dt;const zn=zp*Math.exp(-p.pflex*(gapS-gapW)*dt);zp=clamp(zn,0.3,3);if(zp!==zn)lim++;
-    // The world grows with its own changeover; of what it could make in addition the share xabs becomes demand, and it saturates as well.
-    // The world produces with the same technology: its robots are those it builds; capital, working hours and new tasks follow as here.
-    const aF=[Ufs,UrfT,Uh],capW=robOn?Math.max(Wr,1e-9):1e9;
-    const gF=Qw*Math.pow(kq,ALPHA)*Math.pow(outer([0,1,2].map(i=>kind(i,aF[i],el[i]*(1+(i===1?0:p.aug*aF[0]/(i?2:1)))*(1+ntA),Math.max(1,wc[i]),i===1?capW:1e9))),1-ALPHA)-1;
-    const xW=p.xabs*Math.max(0,gF),sW=sat(xW,1+(p.cmax-1)*Qw*(1+ntA));
-    // World demand: consumption saturates as at home; of the additional output, investment takes the same share as at home.
-    yw=Math.min(1+Math.max(0,gF),1+(sW+(ppl>0?p.sppl:0)*(xW-sW))*(1-I0-G0)/clamp(1-G0-Inv/Y,0.2,1));gapW=clamp(1-yw/(1+Math.max(0,gF)),0,0.9);
-    out.X.push(1-Xv/(X0*Yt));out.gw.push(gapW);out.xu.push(Math.max(0,1+gF-yw)*Xv/Y);
+    prs+=(prT-prs)/2*dt;const zn=isW?1:zp*Math.exp(-p.pflex*(gapS-gapW)*dt);zp=clamp(zn,0.3,3);if(zp!==zn)lim++;
+    // Monetary and demand policy is common to the world: while part of what the world could make stays unsold, it makes households spend
+    // a larger share of their income (kpol: speed), less so where they are saturated. The home country receives the stance of the world.
+    stim=clamp(stim+(p.kpol||0)*gapS*(1-satA)*dt,-0.3,1.5);
+    // The world: what it sells beyond its trend pulls our exports (xabs: the share of that growth that is demand for goods like ours);
+    // the share of its possible output that stays unsold is the yardstick for our prices.
+    const k=Math.min(s+1,W?W.Y.length-1:0);
+    yw=isW?1:Math.max(0.2,1+(p.xabs>100?1:p.xabs)*(W.Y[k]/W.Y[0]/(Yt*Math.pow(1+p.trend,dt))-1));gapW=isW?0:W.gs[s];
+    out.gs.push(gapS);
+    out.X.push(1-Xv/(X0*Yt));out.gw.push(gapW);out.xu.push(0);
     Xv+=(X0*Yt*yw*Math.pow(pr(),-p.elast)-Xv)/3*dt;
     // Interest follows the return on capital at home (half of its change) and falls a little in a slump; the state pays more as its debt ratio rises;
     // the debt is refinanced over about eight years.
