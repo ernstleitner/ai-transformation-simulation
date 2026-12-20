@@ -190,6 +190,7 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 |---|---|---|---|---|
 | Cost of AI per job replaced today | `kc0` | 20% | Rough estimate | A rough estimate without a source, in line with the share of 20% in the labour market mechanism. The cost depends strongly on how much computing a task needs. |
 | Cost decline of AI per year | `kcf` | 30% | From memory, not verified | The price per unit of computing has fallen much faster in recent years; in return, more demanding tasks need more of it. 30% is a cautious judgement call. |
+| Cost decline of AI per year, in variant C | `kcf` | 50% | Researched, source in docs/CALIBRATION.md | The price of a given AI performance falls 9 to 900 times a year, two years after release still 4.7 times (Epoch AI); the best models, however, get dearer. Halving every year is cautious by comparison. Sources in docs/CALIBRATION.md. |
 | Cost of a robot per job replaced today | `kr0` | 70% | Rough estimate | A rough estimate without a source for a versatile robot including maintenance and energy, spread over its lifetime. Uncertain by a factor of two. |
 | Cost decline of robots per year | `krf` | 12% | Judgement call | Based on industrial learning curves: costs fall by a fixed share with every doubling of units produced. Not a measurement for versatile robots. |
 | Import share of robots | `krimp` | 70% | Rough estimate | A rough estimate: Austria builds machinery and components, but hardly any versatile robots. |
@@ -237,6 +238,7 @@ No starting value is a verified official figure. Anyone who can substantiate or 
 | Brakes also apply abroad | `fbrake` | 0% | Judgement call | Starting value 0: other countries do not brake. Their brakes are derived from the Austrian ones, not from a labour market of their own. |
 | Cost advantage at full conversion | `eadv` | 20% | Judgement call | Rough calculation: cognitive work is 30% of costs, times a 70% saving. |
 | Price sensitivity of exports | `elast` | 1.5 | Judgement call | Usual estimates lie roughly between 1 and 2. |
+| Price sensitivity of exports, in variant C | `elast` | 1.5 | Researched, source in docs/CALIBRATION.md | For Austria: 0.3 to 0.6 in the short run (OeNB 2017), about 1.0 in the long run (WIFO); in general 1.75 to 2.25 after seven to ten years (Boehm, Levchenko, Pandalai-Nayar 2023). 1.5 lies in the middle of this range. Sources in docs/CALIBRATION.md. |
 | Share of GDP that depends on exports | `eshare` | 38% | Calculated from search results | Exports of goods and services in 2025 about 55% of GDP, of which about 70% is domestic value added. The value-added share comes from an older report. |
 | GDP loss at which politics gives up the brake | `egive` | 3% | Judgement call | No empirical basis. |
 

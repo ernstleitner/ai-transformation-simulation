@@ -54,5 +54,8 @@ const SWITCH={comp:{C0:1},newwork:{eta:0},hours:{hmax:0},cons:{mult:0,phi:0,dmon
 const ONLY={labour:[0],newwork:[0],wage:[0],hours:[0,2],innov:[0,2],prod:[1,2],mkt:[2],wealth:[2],lab:[2],tec:[2],ext:[2],gov:[2]};
 // Controls of a shared group that a way of calculating does not use; they are hidden there. test/variants.test.js keeps this list honest.
 const UNUSED={0:[],1:['beta','vac'],2:['mult','phi','sfree','pass','dom','gsave','beta','iexp','ihum','ic0','icm','vac','egive']};
-function defaultParams(){const p={U0:.03};for(const [,items] of CTL)for(const [id,,,,def,unit] of items)p[id]=unit==='%'?def/100:def;return p;}
-if(typeof module!=='undefined')module.exports={CTL,PRESETS,POLICY,SWITCH,FLAGS,ONLY,UNUSED,defaultParams};
+// Starting values that differ in variant C (see docs/CALIBRATION.md), in the units of the controls.
+const DEFC={elast:1.5,kcf:50};
+// Starting values of all controls as the model reads them; v = 2 gives those of variant C.
+function defaultParams(v){const p={U0:.03};for(const [,items] of CTL)for(const [id,,,,def,unit] of items){const d=v===2&&id in DEFC?DEFC[id]:def;p[id]=unit==='%'?d/100:d;}return p;}
+if(typeof module!=='undefined')module.exports={CTL,PRESETS,POLICY,SWITCH,FLAGS,ONLY,UNUSED,DEFC,defaultParams};

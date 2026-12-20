@@ -75,7 +75,7 @@ Das sind Fehler, keine Modellentscheidungen. Sie bleiben in A und B, damit früh
 
 ## Grenzen der Variante C
 
-- **Nur ein Teil der Werte ist recherchiert.** Dreizehn Werte der Variante C wurden nach der Prüfung recherchiert oder kalibriert ([KALIBRIERUNG.md](KALIBRIERUNG.md)). Die Startwerte ergeben ein BIP 2050 vom 3,9-Fachen des heutigen. Mit den Annahmen veröffentlichter Studien liefert das Modell deren Größenordnung, das Niveau folgt also aus dem Szenario; es hängt aber weiter stark an Werten ohne Grundlage (Preiselastizität des Handels, `over`, die Kostenuntergrenzen).
+- **Nur ein Teil der Werte ist recherchiert.** Fünfzehn Werte der Variante C wurden nach der Prüfung recherchiert oder kalibriert ([KALIBRIERUNG.md](KALIBRIERUNG.md)). Die Startwerte ergeben ein BIP 2050 vom 3,9-Fachen des heutigen. Mit den Annahmen veröffentlichter Studien liefert das Modell deren Größenordnung, das Niveau folgt also aus dem Szenario; es hängt aber weiter stark an Werten ohne Grundlage (Preiselastizität des Handels, `over`, die Kostenuntergrenzen).
 - **Ein relativer Preis, kein Preisniveau.** Es gibt einen Preis österreichischer Güter gegenüber der Welt, aber keine Inflation. Staatsrechnung und Löhne sind in Einheiten inländischer Produktion gerechnet (Ergebnisse zu Preisen im Budget und zu preisbereinigten Löhnen: offen oder teilweise).
 - **Die Welt ist eine verkürzte Form.** Die Nachfrage im Ausland folgt der Umstellung dort; die Welt hat keine eigene Buchhaltung.
 - **Begrenzungen bleiben.** Der relative Preis wird zwischen 0,3 und 3 gehalten; nach etwa 2070 wird die untere Grenze erreicht. Die Reihe `lim` zählt die Schritte, in denen das geschieht.

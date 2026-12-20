@@ -85,10 +85,10 @@ test('the review is documented in both languages with the same findings', () => 
 
 test('the calibration is documented in both languages and matches the defaults', () => {
   const en = read('docs/CALIBRATION.md'), de = read('docs/KALIBRIERUNG.md');
-  const { CTL } = require('../js/config.js');
-  const def = Object.fromEntries(CTL.flatMap(([, list]) => list.map((c) => [c[0], c[4]])));
+  const { CTL, DEFC } = require('../js/config.js');
+  const def = { ...Object.fromEntries(CTL.flatMap(([, list]) => list.map((c) => [c[0], c[4]]))), ...DEFC };
   const rows = (s) => s.split('\n').filter((l) => /^\| `[a-z]+` \|/.test(l)).map((l) => l.split('|').map((c) => c.trim()));
-  assert.equal(rows(en).length, 13);
+  assert.equal(rows(en).length, 15);
   assert.deepEqual(rows(en).map((r) => r[1]), rows(de).map((r) => r[1]));
   for (const r of rows(en)) assert.equal(parseFloat(r[3]), def[r[1].replace(/`/g, '')], r[1]);
   for (const [, id] of en.matchAll(/`([a-z]+)`/g)) assert.ok(id in def, id);

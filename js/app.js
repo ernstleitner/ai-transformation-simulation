@@ -32,7 +32,11 @@ function setGroup(g,on,open){
 }
 const GROUPS=[];
 let VB=0;const VUI={btn:[]},VKEY=['a','b','c'],CTLBOX={};// way of calculating: 0 = variant A, 1 = variant B, 2 = variant C
-function setVariant(v){const ch=VB!==v;VB=v;if(ch)TXT.forEach(f=>f());GROUPS.forEach(g=>g.box.hidden=ONLY[g.key]!=null&&!ONLY[g.key].includes(VB));VUI.pol.hidden=VB!==0;
+const defOf=(id,v)=>v===2&&id in DEFC?DEFC[id]:DEFS[id];
+function setVariant(v){const ch=VB!==v;
+  // a control with its own starting value in variant C follows the variant, unless the user has moved it
+  if(ch)for(const id in DEFC)if(+$(id).value===defOf(id,VB))$(id).value=defOf(id,v);
+  VB=v;if(ch)TXT.forEach(f=>f());GROUPS.forEach(g=>g.box.hidden=ONLY[g.key]!=null&&!ONLY[g.key].includes(VB));VUI.pol.hidden=VB!==0;
   for(const id in CTLBOX)CTLBOX[id].hidden=UNUSED[VB].includes(id);
   VUI.btn.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===VB)));VUI.hint.textContent=T.variants[VKEY[VB]][1];}
 const TXT=[];// functions that (re)write language-dependent texts of the controls
@@ -42,7 +46,7 @@ function buildControls(){
     TXT.push(()=>b.textContent=T.presets[key]);
     b.addEventListener('click',()=>{for(const k in vals){$(k).value=vals[k];}update();});pre.append(b);});
   const rs=el('button',{type:'button',id:'reset'});TXT.push(()=>rs.textContent=T.reset);
-  rs.addEventListener('click',()=>{for(const k in DEFS)$(k).value=DEFS[k];GROUPS.forEach(g=>setGroup(g,true));update();});pre.append(rs);
+  rs.addEventListener('click',()=>{for(const k in DEFS)$(k).value=defOf(k,VB);GROUPS.forEach(g=>setGroup(g,true));update();});pre.append(rs);
   // policy scenarios: they set every policy lever and switch all mechanisms on, so that the result does not depend on earlier settings
   const pol=el('div',{class:'presets',id:'policies'}),pl=el('span',{class:'plabel'});TXT.push(()=>pl.textContent=T.policyLabel);pol.append(pl);
   POLICY.forEach(([key,vals],i)=>{const b=el('button',{type:'button',id:'policy'+i,'aria-pressed':'false'});

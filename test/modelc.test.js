@@ -7,7 +7,7 @@ const { simulateC } = require('../js/modelc.js');
 const { simulate } = require('../js/model.js');
 const { defaultParams, SWITCH, CTL, ONLY } = require('../js/config.js');
 
-const run = (over = {}) => simulateC({ ...defaultParams(), ...over });
+const run = (over = {}) => simulateC({ ...defaultParams(2), ...over });
 const last = (a) => a[a.length - 1];
 const max = (a) => Math.max(...a);
 const min = (a) => Math.min(...a);
@@ -144,7 +144,7 @@ test('review finding 2, external side: ownership, profit shifting and the price 
 test('review finding 3, labour: one equation – jobs need both a wage that pays and sales', () => {
   // where machines replace people well, a wage that cannot give way costs jobs in that kind of work ...
   const dear = run({ sigi: 1, xmob: 0, wfl: 1 }), soft = run({ sigi: 1, xmob: 0, wfl: 0.85 });
-  assert.ok(max(dear.uc) > max(soft.uc) + 0.05 && min(soft.wc) < 0.86, 'wages that cannot give way cost jobs');
+  assert.ok(max(dear.uc) > max(soft.uc) + 0.05 && min(soft.wc) < 0.87, 'wages that cannot give way cost jobs');
   // ... but lower wages are also lower demand: overall unemployment hardly falls
   assert.ok(Math.abs(max(dear.A) - max(soft.A)) < 0.02, 'wage cuts do not cure missing demand');
   assert.ok(max(run({ pflex: 0 }).A) > max(D.A), 'missing sales cost jobs');
@@ -369,7 +369,7 @@ test('robustness: every switch alone, all switches together and the corners of e
 
 test('regression: key figures of the default scenario', () => {
   const snap = { Y: last(D.Y), NI: last(D.NI), A: max(D.A), G: max(D.G), Dt: last(D.Dt), U: last(D.U), Ur: last(D.Ur), ls: last(D.ls), wc: last(D.wc), pr: last(D.pr), CA: last(D.CA), fte: max(D.fte) };
-  const want = { Y: 3.8836, NI: 3.6963, A: 0.0832, G: 0.0736, Dt: 0.1661, U: 0.7716, Ur: 0.7837, ls: 0.3387, wc: 2.4331, pr: 0.6035, CA: 0.0841, fte: 0.1651 };
+  const want = { Y: 3.8935, NI: 3.7058, A: 0.0834, G: 0.0740, Dt: 0.1642, U: 0.7722, Ur: 0.7840, ls: 0.3384, wc: 2.4451, pr: 0.6026, CA: 0.0843, fte: 0.1674 };
   for (const k of Object.keys(want)) near(snap[k], want[k], 5e-4, k);
 });
 
@@ -396,7 +396,7 @@ test('calibration: a slump costs jobs and wages in the measured order of magnitu
   const i = 60, dy = (g.Y[i] - b.Y[i]) / b.Y[i], du = g.A[i] - b.A[i];
   assert.ok(dy < -0.005 && du > 0 && du / -dy > 0.2 && du / -dy < 0.7, 'Okun ratio ' + du / -dy);
   // wage curve with elasticity -0.1: when unemployment rises from 3% to 11%, the wage that is aimed at falls by 12%
-  near(1 - defaultParams().wu * 0.08, Math.pow(11 / 3, -0.1), 0.01, 'wage curve');
+  near(1 - defaultParams(2).wu * 0.08, Math.pow(11 / 3, -0.1), 0.01, 'wage curve');
   assert.ok(g.wc[80] < b.wc[80] && g.wc[80] > 0.98, 'only overpayments melt');
 });
 

@@ -4,7 +4,7 @@
 
 Stand Dezember 2026. Dieses Dokument sagt, welche Werte der Variante C aus veröffentlichten Schätzungen stammen, welche am Modell eingestellt wurden und welche weiterhin Setzungen sind. Die Quellen wurden über Websuchen gefunden und anhand der Zusammenfassungen ausgewertet, nicht im Volltext geprüft. Die vollständige Liste aller Werte steht in [ANNAHMEN.md](ANNAHMEN.md).
 
-Geändert wurden nur Werte, die allein Variante C verwendet. Die Varianten A und B rechnen unverändert.
+Die Varianten A und B rechnen unverändert. Zwei Regler, die alle Varianten teilen, haben in Variante C einen eigenen Ausgangswert (`elast`, `kcf`); beim Wechsel der Variante auf der Seite folgen sie ihr, außer sie wurden von Hand verstellt.
 
 ## Recherchierte Werte
 
@@ -23,6 +23,8 @@ Geändert wurden nur Werte, die allein Variante C verwendet. Die Varianten A und
 | `attr` | 4 % | 3,5 % | 44 % der Bundesbediensteten gehen in 13 Jahren in Pension. | [Bundeskanzleramt, December 2025](https://www.bundeskanzleramt.gv.at/bundeskanzleramt/nachrichten-der-bundesregierung/2025/12/effizienzsteigerung-durch-digitalisierung-bundesregierung-setzt-auf-modernisierung-im-bundesdienst.html) |
 | `rprem` | 0,2 | 0,3 | Rund 3 Basispunkte je Prozentpunkt Schulden (Zinsaufschläge im Euroraum; USA 2 bis 3, eine Schätzung 5,8). | [Pamies, Carnot and Patarau, European Commission DP 141](https://economy-finance.ec.europa.eu/system/files/2021-06/dp141_en.pdf), [IMF WP 2025/142](https://www.imf.org/-/media/files/publications/wp/2025/english/wpiea2025142-source-pdf.pdf.md) |
 | `pflex` | 0,5 | 0,7 | Kalibriert: eine Preisabweichung gegenüber der Welt ist im Modell nach 4,1 Jahren halbiert. Forschung: drei bis fünf Jahre. | [Rogoff, The Purchasing Power Parity Puzzle](https://web.williams.edu/Economics/macro/rogoff.pdf), [Cashin and McDermott, IMF Staff Papers](https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf) |
+| `elast` | 1,5 | 1,5 | Österreich: kurzfristig 0,3 bis 0,6 (OeNB), langfristig rund 1,0 (WIFO, laut Suchergebnis); unter 1 in einer älteren Arbeit der Kommission; in einer neueren Studie unter den höchsten im Euroraum. Allgemein 0,76 im ersten Jahr und 1,75 bis 2,25 nach sieben bis zehn Jahren. 1,5 ist die Mitte der Spanne von 1,0 bis 2,0 für einen Zeitraum von 23 Jahren. Bestätigt, mit breiter Spanne. | [OeNB, Monetary Policy & the Economy Q2/17](https://www.oenb.at/dam/jcr:d60886aa-b5bb-4122-8acf-2ad6d3b75470/mop_2017_q2_analyses_koehler_url_glauninger.pdf), [Boehm, Levchenko and Pandalai-Nayar, AER 2023](https://www.aeaweb.org/doi/10.1257/aer.20210225), [Keil 2023](https://onlinelibrary.wiley.com/doi/10.1111/twec.13333), [European Commission, Trade Elasticities (2010)](https://ec.europa.eu/economy_finance/publications/economic_paper/2010/pdf/ecp432_en.pdf) |
+| `kcf` | 30 % | 50 % | Der Preis für eine gegebene KI-Leistung fällt um das 9- bis 900-Fache pro Jahr, zwei Jahre nach Erscheinen noch um das 4,7-Fache; die Kosten der besten Modelle steigen. Eine Halbierung pro Jahr ist dagegen vorsichtig. Nur in Variante C. | [Epoch AI, LLM inference price trends](https://epoch.ai/blog/llm-inference-price-trends), [Epoch AI, The plunging price of thought](https://epoch.ai/publications/the-plunging-price-of-thought), [The Price of Progress (arXiv 2511.23455)](https://arxiv.org/abs/2511.23455) |
 
 ## Was das Modell jetzt trifft
 
@@ -34,20 +36,20 @@ Diese Kennzahlen sind nicht eingegeben, sondern Ergebnisse des Modells. Tests in
 | dieselbe Wirkung, Mittel über fünf Jahre | 0,49 | 0,68 (Median 0,60) | [Čapek, Crespo Cuaresma, Holler and Schuster, Fiskalrat 2019](https://www.fiskalrat.at/publikationen/studien-des-bueros/working-papers-uebersicht/201910_2.html) |
 | Halbwertszeit einer Preisabweichung gegenüber der Welt | 4,1 Jahre | 3 bis 5 Jahre | [Rogoff, The Purchasing Power Parity Puzzle](https://web.williams.edu/Economics/macro/rogoff.pdf), [Cashin and McDermott, IMF Staff Papers](https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf) |
 | Zusätzliche Arbeitslosigkeit je Prozent BIP-Verlust nach drei Jahren | rund 0,5 Punkte | nicht recherchiert | |
-| BIP-Gewinn in zehn Jahren, wenn ein Viertel der Aufgaben automatisierbar ist | 6,5 % | 7 % (Welt) bis 15 % (USA) | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
-| BIP-Gewinn in zehn Jahren bei kleinem Anteil (6 % umgesetzt), ohne Roboter und Forschungseffekt | 1,0 % | 0,9 bis 1,2 % | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
+| BIP-Gewinn in zehn Jahren, wenn ein Viertel der Aufgaben automatisierbar ist | 6,6 % | 7 % (Welt) bis 15 % (USA) | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
+| BIP-Gewinn in zehn Jahren bei kleinem Anteil (6 % umgesetzt), ohne Roboter und Forschungseffekt | 1,1 % | 0,9 bis 1,2 % | [Acemoglu, The Simple Macroeconomics of AI](https://nber.org/papers/w32487), [Goldman Sachs (report)](https://investing.com/news/stock-market-news/goldman-sees-significant-economic-upside-from-ai-adoption-432SI-3471422) |
 
-Die beiden letzten Zeilen sind die wichtigste Prüfung: Mit den Annahmen der veröffentlichten Studien liefert das Modell deren Größenordnung. Das hohe Ergebnis der Ausgangswerte (BIP 2050 das 3,9-Fache von heute, 28 % über dem Pfad ohne KI schon nach zehn Jahren) folgt also aus dem Szenario, dass KI Ende 2029 technisch 90 % der Denkarbeit leisten kann, und nicht aus einer Eigenheit der Rechnung. Diese Studien nehmen 5 bis 25 % an.
+Die beiden letzten Zeilen sind die wichtigste Prüfung: Mit den Annahmen der veröffentlichten Studien liefert das Modell deren Größenordnung. Das hohe Ergebnis der Ausgangswerte (BIP 2050 das 3,9-Fache von heute, 29 % über dem Pfad ohne KI schon nach zehn Jahren) folgt also aus dem Szenario, dass KI Ende 2029 technisch 90 % der Denkarbeit leisten kann, und nicht aus einer Eigenheit der Rechnung. Diese Studien nehmen 5 bis 25 % an.
 
 ## Was sich durch die Kalibrierung geändert hat
 
 | Ergebnis 2050 | Vorher | Jetzt |
 |---|---|---|
-| BIP (2027 = 1) | 3,37 | 3,88 |
+| BIP (2027 = 1) | 3,37 | 3,89 |
 | Höchste zusätzliche Arbeitslosigkeit | 8,9 % | 8,3 % |
-| Staatsschuld | 23 % des BIP | 17 % des BIP |
+| Staatsschuld | 23 % des BIP | 16 % des BIP |
 | Lohnquote | 37 % | 34 % |
-| Lohn für Denkarbeit gegenüber dem Trend | +170 % | +143 % |
+| Lohn für Denkarbeit gegenüber dem Trend | +170 % | +145 % |
 | Preis gegenüber der Welt | 0,70 | 0,60 |
 | Freiwillig aufgegebene Arbeitszeit | 19 % | 9 % |
 
@@ -55,8 +57,8 @@ Das BIP ist gestiegen, weil die Menschen bei höherem Lohn weniger Arbeitszeit a
 
 ## Was offen bleibt
 
-- **Die Preiselastizität des Außenhandels (`elast`, 1,5) entscheidet das Ergebnis und ist nicht belegt.** Mit 0,5 liegt das BIP 2050 bei 0,84 und die Arbeitslosigkeit bei 43 %, mit 3 bei 4,21 und 6 %. Die Suche hat für Österreich keine Zahl geliefert, nur Hinweise: Die Elastizität ist im Handel innerhalb des Euroraums etwa doppelt so hoch wie außerhalb ([IMF: Euro Area Export Performance and Competitiveness](https://www.imf.org/en/publications/wp/issues/2016/12/31/euro-area-export-performance-and-competitiveness-24977), [ECB Working Paper 1941](https://ecb.europa.eu/pub/pdf/scpwps/ecbwp1941.et.pdf)). Der Regler gehört auch zu A und B und blieb deshalb unverändert.
-- **Die Kosten der KI fallen in den Daten viel schneller als im Modell.** Der Preis für eine gegebene Leistung fällt um das 9- bis 900-Fache pro Jahr, im Mittel etwa das 13-Fache ([Epoch AI, LLM inference price trends](https://epoch.ai/blog/llm-inference-price-trends), [Epoch AI, The plunging price of thought](https://epoch.ai/publications/the-plunging-price-of-thought)); das Modell rechnet mit 30 % pro Jahr (`kcf`). Die Kosten der jeweils besten Modelle steigen allerdings. In Variante C ändert ein Wert von 60 % das BIP 2050 kaum (3,90), weil die Kosten ohnehin bald an ihrer Untergrenze liegen. Der Regler gehört auch zu A und B und blieb unverändert.
+- **Die Preiselastizität des Außenhandels (`elast`) entscheidet das Ergebnis, und ihre Spanne ist breit.** Der Wert 1,5 ist die Mitte des Gefundenen; mit 1,0, der langfristigen Schätzung für Österreich allein, liegt das BIP 2050 bei 3,21 und die Arbeitslosigkeit erreicht 14,8 %; mit 2,0 sind es 4,10 und 6,9 %. Unter 1 bringt ein niedrigerer Preis im Ausland nicht mehr ein, und das Modell hat keinen anderen Weg, die Lücke zu schließen. Die Originalarbeiten wurden nicht im Volltext gelesen.
+- **Die Kosten der KI** (`kcf`) spielen in Variante C kaum eine Rolle: die Kosten liegen bald an ihrer Untergrenze (`cfl`), für die es keine Grundlage gibt.
 - **Obergrenze und Kostenuntergrenze** (`over`, `cfl`, `rfl`) sind Szenario-Annahmen ohne Messung, wirken aber stark: `over` 0 % ergibt 4,54, 30 % ergibt 2,88.
 - **Neue Aufgaben** (`newt`): Die Mehrheit der heutigen Beschäftigung liegt in Berufen, die erst nach 1940 entstanden sind ([Autor, Chin, Salomons and Seegmiller, New Frontiers](https://nber.org/papers/w30389)); eine Rate für das Modell lässt sich daraus nicht direkt ableiten.
 - **Konsum bei Arbeitslosigkeit**: Die Ausgaben fallen beim Jobverlust um 6 % und beim Auslaufen der Leistung um 12 %; von einem Dollar Arbeitslosengeld werden 38 Cent sofort für Verbrauchsgüter ausgegeben ([Ganong and Noel, Consumer Spending during Unemployment](https://www.nber.org/papers/w25417.pdf)). Das Modell rechnet mit festen 95 % über das Jahr; das passt in der Richtung, ist aber nicht daran angepasst.

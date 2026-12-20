@@ -4,7 +4,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { CTL, SWITCH, PRESETS, POLICY, ONLY, UNUSED } = require('../../js/config.js');
+const { CTL, SWITCH, PRESETS, POLICY, ONLY, UNUSED, DEFC } = require('../../js/config.js');
 const { I18N } = require('../../js/i18n.js');
 
 let chromium;
@@ -336,6 +336,27 @@ for (const lang of ['de', 'en']) {
     await close();
   });
 }
+
+test('variants: controls with their own starting value in variant C follow the variant unless moved by hand', opts, async () => {
+  const { page, errors, close } = await open('en');
+  const def = Object.fromEntries(CTL.flatMap(([, list]) => list.map((c) => [c[0], c[4]])));
+  const val = (id) => page.locator('#' + id).evaluate((e) => +e.value);
+  for (const id of Object.keys(DEFC)) assert.equal(await val(id), def[id], id);
+  await page.click('#variant2');
+  for (const id of Object.keys(DEFC)) assert.equal(await val(id), DEFC[id], id);
+  assert.ok((await page.locator('#kcf_o').innerText()).includes(String(DEFC.kcf)));
+  await page.click('#variant1');
+  for (const id of Object.keys(DEFC)) assert.equal(await val(id), def[id], id);
+  await setRange(page, 'kcf', 40);
+  await page.click('#variant2');
+  assert.equal(await val('kcf'), 40, 'a value set by hand stays');
+  await page.click('#reset');
+  assert.equal(await val('kcf'), DEFC.kcf, 'reset gives the starting value of the variant shown');
+  await page.click('#variant0');
+  assert.equal(await val('kcf'), def.kcf);
+  assert.deepEqual(errors, []);
+  await close();
+});
 
 test('variants: every switch can be turned off in variant C without errors', opts, async () => {
   const { page, errors, close } = await open('en');

@@ -2,7 +2,7 @@
 // Tests of the control definitions, scenarios and switches.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { CTL, PRESETS, POLICY, SWITCH, FLAGS, ONLY, UNUSED, defaultParams } = require('../js/config.js');
+const { CTL, PRESETS, POLICY, SWITCH, FLAGS, ONLY, UNUSED, DEFC, defaultParams } = require('../js/config.js');
 const { LEVERS } = require('../tools/optimize.js');
 
 const items = CTL.flatMap(([, list]) => list);
@@ -91,4 +91,18 @@ test('variants: groups of one variant exist, and variant B has no policy lever o
     assert.ok(g && (!ONLY[g[0]] || ONLY[g[0]].includes(v)), `${v}: ${id}`);
   }
   assert.equal(defaultParams().vb, undefined, 'variant A is the default');
+});
+
+test('starting values of variant C: valid, reachable, and only variant C gets them', () => {
+  const ctl = Object.fromEntries(CTL.flatMap(([, list]) => list.map((c) => [c[0], c])));
+  const a = defaultParams(), b = defaultParams(1), c = defaultParams(2);
+  assert.deepEqual(a, b);
+  for (const [id, v] of Object.entries(DEFC)) {
+    const [, lo, hi, step, , unit] = ctl[id];
+    assert.ok(v >= lo && v <= hi && Math.abs((v - lo) / step - Math.round((v - lo) / step)) < 1e-9, id);
+    assert.ok(!UNUSED[2].includes(id), id + ' is used by variant C');
+    assert.equal(c[id], unit === '%' ? v / 100 : v, id);
+  }
+  for (const id of Object.keys(a)) if (!(id in DEFC)) assert.equal(c[id], a[id], id);
+  assert.ok(Object.keys(DEFC).some((id) => c[id] !== a[id]));
 });

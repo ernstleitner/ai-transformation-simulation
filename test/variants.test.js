@@ -27,7 +27,7 @@ for (const v of [0, 1, 2]) {
       for (const [id, lo, hi, , , unit] of items) {
         let moved = false;
         for (const bg of SITUATIONS) {
-          const base = { ...defaultParams(), ...bg }, ref = sig(run(v, base));
+          const base = { ...defaultParams(v), ...bg }, ref = sig(run(v, base));
           if ([lo, hi].some((x) => sig(run(v, { ...base, [id]: value(unit, x) })) !== ref)) { moved = true; break; }
         }
         assert.equal(moved, !UNUSED[v].includes(id), `${id} in variant ${'ABC'[v]}`);
@@ -38,7 +38,7 @@ for (const v of [0, 1, 2]) {
   test(`variant ${'ABC'[v]}: every switch shown changes the result`, () => {
     for (const [g, off] of Object.entries(SWITCH)) {
       if (ONLY[g] && !ONLY[g].includes(v)) continue;
-      const moved = SITUATIONS.some((bg) => { const base = { ...defaultParams(), ...bg }; return sig(run(v, base)) !== sig(run(v, { ...base, ...off })); });
+      const moved = SITUATIONS.some((bg) => { const base = { ...defaultParams(v), ...bg }; return sig(run(v, base)) !== sig(run(v, { ...base, ...off })); });
       assert.ok(moved, g);
     }
   });

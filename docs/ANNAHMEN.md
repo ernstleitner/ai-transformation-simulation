@@ -190,6 +190,7 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 |---|---|---|---|---|
 | Kosten der KI je ersetzter Stelle heute | `kc0` | 20 % | Überschlag | Grobe Schätzung ohne Quelle, passend zum Anteil von 20 % im Baustein Arbeitsmarkt. Die Kosten hängen stark davon ab, wie viel Rechenleistung eine Aufgabe braucht. |
 | Kostensenkung der KI pro Jahr | `kcf` | 30 % | Aus dem Gedächtnis, nicht geprüft | Der Preis je Rechenleistung ist in den letzten Jahren deutlich schneller gefallen; dafür brauchen anspruchsvollere Aufgaben mehr davon. 30 % ist eine vorsichtige Setzung. |
+| Kostensenkung der KI pro Jahr, in Variante C | `kcf` | 50 % | Recherchiert, Quelle in docs/KALIBRIERUNG.md | Der Preis für eine gegebene KI-Leistung fällt um das 9- bis 900-Fache pro Jahr, zwei Jahre nach Erscheinen noch um das 4,7-Fache (Epoch AI); die besten Modelle werden dagegen teurer. Eine Halbierung pro Jahr ist dagegen vorsichtig. Quellen in docs/KALIBRIERUNG.md. |
 | Kosten eines Roboters je ersetzter Stelle heute | `kr0` | 70 % | Überschlag | Grobe Schätzung ohne Quelle für einen vielseitigen Roboter samt Wartung und Energie, verteilt über die Lebensdauer. Um den Faktor zwei unsicher. |
 | Kostensenkung der Roboter pro Jahr | `krf` | 12 % | Setzung | Angelehnt an Lernkurven der Industrie: Die Kosten sinken mit jeder Verdopplung der Stückzahl um einen festen Anteil. Kein Messwert für vielseitige Roboter. |
 | Importanteil bei Robotern | `krimp` | 70 % | Überschlag | Grobe Schätzung: Österreich baut Maschinen und Teile, aber kaum vielseitige Roboter. |
@@ -237,6 +238,7 @@ Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder 
 | Bremsen wirken auch im Ausland | `fbrake` | 0 % | Setzung | Ausgangswert 0: das Ausland bremst nicht. Die Bremsen des Auslands werden aus den österreichischen abgeleitet, nicht aus einem eigenen Arbeitsmarkt. |
 | Kostenvorteil bei voller Umstellung | `eadv` | 20 % | Setzung | Überschlag: 30 % Anteil der Denkarbeit an den Kosten mal 70 % Ersparnis. |
 | Preisempfindlichkeit der Exporte | `elast` | 1,5 | Setzung | Übliche Schätzungen liegen etwa zwischen 1 und 2. |
+| Preisempfindlichkeit der Exporte, in Variante C | `elast` | 1,5 | Recherchiert, Quelle in docs/KALIBRIERUNG.md | Für Österreich: kurzfristig 0,3 bis 0,6 (OeNB 2017), langfristig rund 1,0 (WIFO); allgemein nach sieben bis zehn Jahren 1,75 bis 2,25 (Boehm, Levchenko, Pandalai-Nayar 2023). 1,5 liegt in der Mitte dieser Spanne. Quellen in docs/KALIBRIERUNG.md. |
 | Anteil des BIP, der an Exporten hängt | `eshare` | 38 % | Aus Suchergebnissen berechnet | Exporte von Waren und Dienstleistungen 2025 rund 55 % des BIP, davon rund 70 % heimische Wertschöpfung. Der Wertschöpfungsanteil stammt aus einem älteren Bericht. |
 | BIP-Verlust, bei dem die Politik die Bremse aufgibt | `egive` | 3 % | Setzung | Keine empirische Grundlage. |
 

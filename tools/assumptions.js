@@ -4,7 +4,7 @@
 // Usage: node tools/assumptions.js en|de   (prints to stdout)   or   node tools/assumptions.js --write
 const fs = require('node:fs');
 const path = require('node:path');
-const { CTL } = require('../js/config.js');
+const { CTL, DEFC } = require('../js/config.js');
 const { I18N } = require('../js/i18n.js');
 
 // Status of a starting value.
@@ -156,6 +156,11 @@ const SRC = {
   rprem: ['source', { de: 'EU-Kommission (Pamies, Carnot, Patarau 2021): ein Prozentpunkt mehr Schulden erhöht den Zinsaufschlag um rund 3 Basispunkte, also 0,3 Punkte je 10 Punkte Schuldenquote; bei hohen Schulden bis zum Doppelten.', en: 'European Commission (Pamies, Carnot, Patarau 2021): one percentage point more debt raises the spread by about 3 basis points, that is 0.3 points per 10 points of the debt ratio; up to twice that at high debt.' }],
 };
 // Assumptions fixed in js/model.js: [assumption, value, status, rationale], each text in both languages.
+// Rationale of the starting values that differ in variant C (DEFC in js/config.js)
+const SRCC = {
+  elast: { de: 'Für Österreich: kurzfristig 0,3 bis 0,6 (OeNB 2017), langfristig rund 1,0 (WIFO); allgemein nach sieben bis zehn Jahren 1,75 bis 2,25 (Boehm, Levchenko, Pandalai-Nayar 2023). 1,5 liegt in der Mitte dieser Spanne. Quellen in docs/KALIBRIERUNG.md.', en: 'For Austria: 0.3 to 0.6 in the short run (OeNB 2017), about 1.0 in the long run (WIFO); in general 1.75 to 2.25 after seven to ten years (Boehm, Levchenko, Pandalai-Nayar 2023). 1.5 lies in the middle of this range. Sources in docs/CALIBRATION.md.' },
+  kcf: { de: 'Der Preis für eine gegebene KI-Leistung fällt um das 9- bis 900-Fache pro Jahr, zwei Jahre nach Erscheinen noch um das 4,7-Fache (Epoch AI); die besten Modelle werden dagegen teurer. Eine Halbierung pro Jahr ist dagegen vorsichtig. Quellen in docs/KALIBRIERUNG.md.', en: 'The price of a given AI performance falls 9 to 900 times a year, two years after release still 4.7 times (Epoch AI); the best models, however, get dearer. Halving every year is cautious by comparison. Sources in docs/CALIBRATION.md.' },
+};
 const FIXED = [
   [{ de: 'Anteil der Erwerbstätigen mit überwiegend Denkarbeit', en: 'Share of the workforce doing mainly cognitive work' }, { de: '55 %', en: '55%' }, 'search', { de: 'Akademische Berufe, Techniker und Bürokräfte laut Mikrozensus 2025 (Statistik Austria), dazu rund 5 % Führungskräfte als Schätzung. Nicht gegen die Originaltabelle geprüft.', en: 'Professionals, technicians and clerical workers according to the 2025 microcensus (Statistics Austria), plus about 5% managers as an estimate. Not checked against the original table.' }],
   [{ de: 'Lohnquote', en: 'Wage share' }, { de: '58 % des BIP', en: '58% of GDP' }, 'search', { de: 'Arbeitnehmerentgelte laut WIFO, BIP aus dem Gedächtnis, hochgerechnet auf alle Erwerbstätigen einschließlich Selbständiger.', en: 'Compensation of employees according to WIFO, GDP from memory, scaled up to the whole workforce including the self-employed.' }],
@@ -185,6 +190,7 @@ const TXT = {
   de: {
     file: 'ANNAHMEN.md', other: 'English: [ASSUMPTIONS.md](ASSUMPTIONS.md)', title: 'Annahmen',
     intro: 'Diese Liste wird mit `npm run assumptions` aus `js/config.js` und `js/i18n.js` erzeugt. Die Spalte „Status“ sagt, worauf ein Ausgangswert beruht:',
+    inC: ', in Variante C',
     legend: { source: 'Aus einer veröffentlichten Schätzung oder Statistik übernommen; die Quelle wurde über eine Websuche gefunden, nicht im Volltext geprüft.', fit: 'So eingestellt, dass das Modell eine veröffentlichte Kennzahl trifft.', scenario: 'Vorgabe des untersuchten Szenarios, keine Schätzung.', choice: 'Vom Modell gewählt, ohne belastbare empirische Grundlage.', rough: 'Grob hergeleitet, mit großer Unsicherheit.', memory: 'Bekannte Größenordnung, die noch gegen die Originalquelle zu prüfen ist.', search: 'Aus Zahlen in Suchergebnissen gerechnet, nicht gegen die Originaltabelle geprüft.' },
     note: 'Kein Ausgangswert ist eine geprüfte amtliche Zahl. Wer einen Wert belegen oder verbessern kann, ist eingeladen, das beizutragen.',
     head: '| Regler | Kennung | Ausgangswert | Status | Begründung |', fixedTitle: 'Feste Annahmen im Modell', fixedHead: '| Annahme | Wert | Status | Begründung |',
@@ -193,6 +199,7 @@ const TXT = {
   en: {
     file: 'ASSUMPTIONS.md', other: 'Deutsch: [ANNAHMEN.md](ANNAHMEN.md)', title: 'Assumptions',
     intro: 'This list is generated from `js/config.js` and `js/i18n.js` with `npm run assumptions`. The “Status” column says what a starting value rests on:',
+    inC: ', in variant C',
     legend: { source: 'Taken from a published estimate or statistic; the source was found through a web search and not checked in full text.', fit: 'Set so that the model reproduces a published figure.', scenario: 'Given by the scenario under study, not an estimate.', choice: 'Chosen for the model, without a solid empirical basis.', rough: 'Roughly derived, with large uncertainty.', memory: 'A known order of magnitude that still has to be checked against the original source.', search: 'Calculated from figures in search results, not checked against the original table.' },
     note: 'No starting value is a verified official figure. Anyone who can substantiate or improve a value is invited to contribute.',
     head: '| Control | Id | Starting value | Status | Rationale |', fixedTitle: 'Assumptions fixed in the model', fixedHead: '| Assumption | Value | Status | Rationale |',
@@ -211,6 +218,7 @@ function render(lang) {
       const src = SRC[id];
       if (!src) throw new Error('No origin for ' + id);
       out.push(`| ${T.ctl[id][0]} | \`${id}\` | ${t.num(def)}${t.unit(def, u)} | ${STATUS[src[0]][lang]} | ${src[1][lang]} |`);
+      if (id in DEFC) out.push(`| ${T.ctl[id][0]}${t.inC} | \`${id}\` | ${t.num(DEFC[id])}${t.unit(DEFC[id], u)} | ${STATUS.source[lang]} | ${SRCC[id][lang]} |`);
     }
     out.push('');
   }
@@ -226,4 +234,4 @@ if (require.main === module) {
   else if (TXT[arg]) process.stdout.write(render(arg));
   else { console.error('Usage: node tools/assumptions.js en|de|--write'); process.exit(1); }
 }
-module.exports = { render, SRC, FIXED, STATUS, FILES: { de: TXT.de.file, en: TXT.en.file } };
+module.exports = { render, SRC, SRCC, FIXED, STATUS, FILES: { de: TXT.de.file, en: TXT.en.file } };

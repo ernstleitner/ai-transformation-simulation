@@ -75,7 +75,7 @@ These are errors, not modelling choices. They are left in A and B so that earlie
 
 ## Limits of variant C
 
-- **Only part of the values is researched.** Thirteen values of variant C were researched or calibrated after the review ([CALIBRATION.md](CALIBRATION.md)). The default gives GDP in 2050 at 3.9 times today's level. Given the assumptions of published studies the model returns their order of magnitude, so the level follows from the scenario; it still depends strongly on values without a basis (the price elasticity of trade, `over`, the cost floors).
+- **Only part of the values is researched.** Fifteen values of variant C were researched or calibrated after the review ([CALIBRATION.md](CALIBRATION.md)). The default gives GDP in 2050 at 3.9 times today's level. Given the assumptions of published studies the model returns their order of magnitude, so the level follows from the scenario; it still depends strongly on values without a basis (the price elasticity of trade, `over`, the cost floors).
 - **One relative price, no price level.** There is a price of Austrian goods against the world, but no inflation. Public accounts and wages are in units of domestic output (findings on prices in the budget and on deflated wages: open or partly).
 - **The world is a reduced form.** Demand abroad follows the changeover abroad; the world has no accounts of its own.
 - **Limits remain.** The relative price is held between 0.3 and 3; beyond about 2070 the lower limit is reached. The series `lim` counts the steps in which this happens.
