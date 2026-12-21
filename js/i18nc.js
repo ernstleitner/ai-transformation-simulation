@@ -95,7 +95,7 @@ de:{
  notes:{xq:v=>'Exporte: '+v+' des BIP',mq:v=>'Importe: '+v+' des BIP',caN:v=>'Leistungsbilanz: '+v+' des BIP',nfa:v=>'Auslandsvermögen: '+v+' des BIP',prN:v=>'Preis gegenüber dem Ausland: '+v,whN:v=>'Vermögen der Haushalte: '+v+' des BIP',rrN:v=>'Zins: '+v,
   io:v=>'Einkommen der Eigentümer (2027 = 100, Trend): '+v,povN:v=>'Armutsgefährdung (Näherung): '+v,fteN:v=>'Fehlende Vollzeitstellen: '+v,rtN:v=>'In Umschulung: '+v,tsN:v=>'Steuern des Sparpakets: '+v+' des BIP'},
  info:{
-  half:"Das Jahr, in dem Maschinen die Hälfte der Denkarbeit erledigen, die KI im Jahr 2050 leisten kann. Je früher, desto schneller läuft die Umstellung an.",
+  half:"Das Jahr, in dem Maschinen erstmals die Hälfte der Denkarbeit erledigen, die in diesem Jahr anfällt. Gemessen wird am Bedarf des jeweiligen Jahres, nicht an heute: Die Menge der Denkarbeit ändert sich über die Zeit. Gezählt wird der Anteil der Aufgaben; „nach 2050“ heißt, dass die Hälfte bis 2050 nicht erreicht wird.",
   cog:"Anteil der gesamten Denkarbeit, den Maschinen Anfang 2050 tatsächlich erledigen, über alle Sektoren. Die Zeile darunter nennt das Jahr, in dem 90 % des technisch Möglichen umgesetzt sind.",
   phys:"Anteil der körperlichen Arbeit, den Roboter Anfang 2050 erledigen. Er kann weder die Fähigkeit der Roboter noch die Zahl der vorhandenen Roboter übersteigen.",
   ppl:"Anteil der Arbeit mit Menschen (Pflege, Beratung, Unterricht), den Maschinen Anfang 2050 erledigen. Er hängt davon ab, wie viel Kunden einer Maschine überlassen.",
@@ -257,7 +257,7 @@ en:{
  notes:{xq:v=>'Exports: '+v+' of GDP',mq:v=>'Imports: '+v+' of GDP',caN:v=>'Current account: '+v+' of GDP',nfa:v=>'Net foreign assets: '+v+' of GDP',prN:v=>'Price against other countries: '+v,whN:v=>'Household wealth: '+v+' of GDP',rrN:v=>'Interest: '+v,
   io:v=>'Income of owners (2027 = 100, trend): '+v,povN:v=>'At risk of poverty (approximation): '+v,fteN:v=>'Missing full-time jobs: '+v,rtN:v=>'In retraining: '+v,tsN:v=>'Taxes of the package: '+v+' of GDP'},
  info:{
-  half:"The year in which machines do half of the cognitive work that AI is able to do in 2050. The earlier, the faster the changeover gets going.",
+  half:"The year in which machines first do half of the cognitive work that arises in that year. The yardstick is the need of the year in question, not today: the amount of cognitive work changes over time. What is counted is the share of tasks; “after 2050” means that half is not reached by 2050.",
   cog:"Share of all cognitive work that machines actually do at the start of 2050, across all sectors. The line below gives the year in which 90% of what is technically possible is in use.",
   phys:"Share of physical work that robots do at the start of 2050. It can exceed neither what robots are able to do nor the number of robots that exist.",
   ppl:"Share of the work with people (care, advice, teaching) that machines do at the start of 2050. It depends on how much customers leave to a machine.",

@@ -173,7 +173,7 @@ function update(){
   const p=readParams(),o=VB===2?simulateC(p):simulate(p),n=o.t.length,L=T.tiles,S=T.series,N=T.notes;
   for(const id in T.sections)$('rib_'+id).textContent=infoOf(id);   // the explanation of a chart can differ in variant C
   const Fe=o.F[n-1];const when=f=>{const i=o.U.findIndex(u=>u>=f*Fe-1e-9);return i<0?null:i;};
-  const i50=when(.5),i90=when(.9);
+  const h50=o.U.findIndex(u=>u>=.5-1e-9),i50=h50<0?null:h50,i90=when(.9);// half of the cognitive work of that year; 90% of what AI is able to do in 2050
   const yr=i=>i==null?T.after2050:String(Math.floor(o.t[i]+1e-9));
   const xm=Math.max(...o.X),ix=o.X.indexOf(xm),xn=Math.min(...o.X),in_=o.X.indexOf(xn),gain=-xn>xm,gp=o.Uf.map((u,i)=>u-o.Us[0][i]);const am=Math.max(...o.A),ia=o.A.indexOf(am),bm=Math.max(...o.B),qm=Math.min(...o.qe),njm=Math.max(...o.NJ),pom=Math.max(...o.Po),idv=o.Div.findIndex(v=>v>1e-4),pmn=Math.min(...o.pen),gmx=Math.max(...o.G);
   const B=VB>=1,CV=VB===2,gr=o.Y.map((y,i)=>i<10?0:y/o.Y[i-10]-1),grm=Math.max(...gr),ucm=Math.max(...o.uc),upm=Math.max(...o.up);
@@ -181,7 +181,7 @@ function update(){
   for(let i=0;i<lim;i++)cnt[o.brake[i]]=(cnt[o.brake[i]]||0)+1;
   const top=Object.entries(cnt).filter(e=>e[0]!=='none').sort((a,b)=>b[1]-a[1])[0]||['none',0];
   $('tiles').replaceChildren(
-    tile('half',L.half,yr(i50),L.halfSub(pct(Fe))),
+    tile('half',L.half,yr(i50),L.halfSub(pct(o.F[i50==null?n-1:i50]))),
     tile('cog',L.cog,pct(o.U[n-1]),L.cogSub(yr(i90))),
     ON.rob?tile('phys',L.phys,pct(o.Ur[n-1]),L.physSub(pct(o.Fr[n-1]))):tile('phys',L.phys,T.off,L.physOff),
     ON.ppl?tile('ppl',L.ppl,pct(o.Uh[n-1]),L.pplSub(pct(p.hsh),pct(p.hacc))):tile('ppl',L.ppl,T.off,L.pplOff),
