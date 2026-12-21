@@ -123,7 +123,7 @@ de:{
  presets:{asym:'Asymptotisch gegen 100 %',p95:'95 % ab Ende 2029',p100:'100 % ab Ende 2029',p80:'80 % ab Ende 2029'},
  brakes:{cost:'Kosten der Maschinen',levy:'Abgabe',compute:'Rechenleistung',politics:'Politik',demand:'Nachfrage',immature:'Unreife KI',sectors:'Verzögerung der Sektoren',none:'keine'},
  tiles:{
-  half:'Hälfte der Denkarbeit bei Maschinen',halfSub:f=>'50 % der Denkarbeit, die in diesem Jahr anfällt; können würde KI dann '+f,
+  half:'Hälfte der Denkarbeit bei Maschinen',
   cog:'Denkarbeit ersetzt 2050',cogSub:y=>'90 % der Fähigkeit erreicht: '+y,
   phys:'Körperliche Arbeit ersetzt 2050',physSub:f=>'Fähigkeit der Roboter dann: '+f,physOff:'Roboter sind ausgeschaltet',
   ppl:'Arbeit mit Menschen ersetzt 2050',pplSub:(a,b)=>'das sind '+a+' der Erwerbstätigen; Kunden überlassen Maschinen höchstens '+b,pplOff:'Arbeit mit Menschen ist ausgeschaltet',
@@ -328,7 +328,7 @@ en:{
  presets:{asym:'Asymptotic towards 100%',p95:'95% from end of 2029',p100:'100% from end of 2029',p80:'80% from end of 2029'},
  brakes:{cost:'Cost of machines',levy:'Levy',compute:'Computing power',politics:'Politics',demand:'Demand',immature:'Immature AI',sectors:'Sector delays',none:'none'},
  tiles:{
-  half:'Half of cognitive work with machines',halfSub:f=>'50% of the cognitive work of that year; AI would then be able to do '+f,
+  half:'Half of cognitive work with machines',
   cog:'Cognitive work replaced in 2050',cogSub:y=>'90% of capability reached: '+y,
   phys:'Physical work replaced in 2050',physSub:f=>'Robot capability by then: '+f,physOff:'Robots are switched off',
   ppl:'Work with people replaced in 2050',pplSub:(a,b)=>'that is '+a+' of the workforce; customers leave at most '+b+' to machines',pplOff:'Work with people is switched off',

@@ -181,7 +181,7 @@ function update(){
   for(let i=0;i<lim;i++)cnt[o.brake[i]]=(cnt[o.brake[i]]||0)+1;
   const top=Object.entries(cnt).filter(e=>e[0]!=='none').sort((a,b)=>b[1]-a[1])[0]||['none',0];
   $('tiles').replaceChildren(
-    tile('half',L.half,yr(i50),L.halfSub(pct(o.F[i50==null?n-1:i50]))),
+    tile('half',L.half,yr(i50)),
     tile('cog',L.cog,pct(o.U[n-1]),L.cogSub(yr(i90))),
     ON.rob?tile('phys',L.phys,pct(o.Ur[n-1]),L.physSub(pct(o.Fr[n-1]))):tile('phys',L.phys,T.off,L.physOff),
     ON.ppl?tile('ppl',L.ppl,pct(o.Uh[n-1]),L.pplSub(pct(p.hsh),pct(p.hacc))):tile('ppl',L.ppl,T.off,L.pplOff),
