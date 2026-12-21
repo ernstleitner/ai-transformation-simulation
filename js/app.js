@@ -97,7 +97,10 @@ function setLang(l){
   for(const e of document.querySelectorAll('[data-i18n]'))e.textContent=T[e.dataset.i18n];
   for(const e of document.querySelectorAll('[data-i18n-html]'))e.innerHTML=T[e.dataset.i18nHtml];
   for(const id in T.sections){const sec=$(id).closest('section'),[h,sub,aria]=T.sections[id];
-    sec.querySelector('h2').textContent=h;sec.querySelector('.sub').textContent=sub;$(id).setAttribute('aria-label',aria+' '+T.arrowKeys);}
+    sec.querySelector('h2').textContent=h;sec.querySelector('.sub').textContent=sub;$(id).setAttribute('aria-label',aria+' '+T.arrowKeys);
+    // (i) next to the heading: what the chart shows and how to read it
+    let ip=$('rib_'+id);if(!ip){ip=el('div',{class:'grp-i',id:'rib_'+id});ip.hidden=true;sec.querySelector('.sub').after(ip);const hd=el('div',{class:'ch'});sec.querySelector('h2').before(hd);hd.append(sec.querySelector('h2'));}
+    ip.textContent=infoOf(id);const ob=$('ri_'+id);if(ob)ob.remove();sec.querySelector('.ch').append(infoBtn(id,h,ip));}
   TXT.forEach(f=>f());setVariant(VB);update();
 }
 function readParams(){
@@ -161,9 +164,14 @@ function legend(id,series,ref){
   for(const s of series){const sp=el('span');const k=el('i',{class:s.dash?'key dash':'key'});if(!s.dash)k.style.borderColor=s.color;sp.append(k,document.createTextNode(s.name));h.append(sp);}
   if(ref){const sp=el('span');sp.append(el('i',{class:'key dash'}),document.createTextNode(ref.name+' ('+pct(ref.value)+')'));h.append(sp);}
 }
-function tile(label,value,sub){const d=el('div',{class:'tile'});d.append(el('div',{class:'l'},label),el('div',{class:'v'},value),el('div',{class:'s'},sub||''));return d;}
+const infoOf=k=>(VB===2&&T.infoC[k])||T.info[k],OPENI=new Set();// explanations of the result boxes; the open ones stay open when the figures change
+function infoBtn(key,name,panel){const b=el('button',{type:'button',class:'info ib',id:'ri_'+key,'aria-controls':panel.id,'aria-expanded':String(!panel.hidden),'aria-label':T.infoBtn(name),title:T.infoBtn(name)});
+  b.addEventListener('click',()=>{panel.hidden=!panel.hidden;b.setAttribute('aria-expanded',String(!panel.hidden));if(panel.hidden)OPENI.delete(key);else OPENI.add(key);});return b;}
+function tile(key,label,value,sub){const d=el('div',{class:'tile'}),ip=el('div',{class:'grp-i',id:'rib_'+key},infoOf(key)),h=el('div',{class:'th'});ip.hidden=!OPENI.has(key);
+  h.append(el('div',{class:'l'},label),infoBtn(key,label,ip));d.append(h,el('div',{class:'v'},value),el('div',{class:'s'},sub||''),ip);return d;}
 function update(){
   const p=readParams(),o=VB===2?simulateC(p):simulate(p),n=o.t.length,L=T.tiles,S=T.series,N=T.notes;
+  for(const id in T.sections)$('rib_'+id).textContent=infoOf(id);   // the explanation of a chart can differ in variant C
   const Fe=o.F[n-1];const when=f=>{const i=o.U.findIndex(u=>u>=f*Fe-1e-9);return i<0?null:i;};
   const i50=when(.5),i90=when(.9);
   const yr=i=>i==null?T.after2050:String(Math.floor(o.t[i]+1e-9));
@@ -173,36 +181,36 @@ function update(){
   for(let i=0;i<lim;i++)cnt[o.brake[i]]=(cnt[o.brake[i]]||0)+1;
   const top=Object.entries(cnt).filter(e=>e[0]!=='none').sort((a,b)=>b[1]-a[1])[0]||['none',0];
   $('tiles').replaceChildren(
-    tile(L.half,yr(i50),L.halfSub(pct(Fe))),
-    tile(L.cog,pct(o.U[n-1]),L.cogSub(yr(i90))),
-    ON.rob?tile(L.phys,pct(o.Ur[n-1]),L.physSub(pct(o.Fr[n-1]))):tile(L.phys,T.off,L.physOff),
-    ON.ppl?tile(L.ppl,pct(o.Uh[n-1]),L.pplSub(pct(p.hsh),pct(p.hacc))):tile(L.ppl,T.off,L.pplOff),
-    tile(L.brake,T.brakes[top[0]],L.brakeSub(nf(0).format(top[1]/10),nf(0).format(lim/10))),
-    tile(L.unemp,pct(am,1),L.unempSub(Math.floor(o.t[ia]),pct(o.A[n-1],1))),
-    B?tile(L.wcog,spct(o.wc[n-1]-1),L.wSub(pct(ucm,1),Math.floor(o.t[o.uc.indexOf(ucm)]+1e-9))):ON.newwork?tile(L.nw,L.nwVal(pct(o.NJ[n-1],1)),L.nwSub(pct(njm,1),Math.floor(o.t[o.NJ.indexOf(njm)]+1e-9))):tile(L.nw,T.off,L.nwOff),
-    B?tile(L.wphys,spct(o.wp[n-1]-1),L.wSub(pct(upm,1),Math.floor(o.t[o.up.indexOf(upm)]+1e-9))):!ON.hours?tile(L.hours,T.off,L.hoursOff):tile(L.hours,spct(-o.h[n-1]),o.h[n-1]>0?L.hoursSub(pct(o.Hj[n-1],1),pct(o.h[n-1]*(1-p.hcomp),1)):L.hoursNone),
-    ON.fund?tile(L.fund,L.ofGdp(pct(o.S[n-1])),L.fundSub(pct(o.P[n-1],1))):tile(L.fund,T.off,L.fundOff),
-    tile(L.debt,L.ofGdp((o.Dt[n-1]<-.005?'−':'')+pct(Math.abs(o.Dt[n-1]))),L.debtSub(pct(o.Dt[0]),pct(o.Dn[n-1]))),
-    !ON.div?tile(L.div,T.off,L.divOff):tile(L.div,L.ofGdp(pct(o.Div[n-1],1)),idv<0?L.divNone:L.divSub(Math.floor(o.t[idv]+1e-9))),
-    ON.levy?tile(L.levy,L.ofGdp(pct(o.Lv[n-1],1)),L.levySub(pct(p.lrate,p.lrate*1000%10?1:0))):tile(L.levy,T.off,L.levyOff),
-    tile(L.repl,pct(qm),qm<p.q-1e-6?L.replCut(pct(p.q)):ON.limit?L.replOk:L.replOff),
-    !ON.pens?tile(L.pens,T.off,L.pensOff):tile(L.pens,L.pensVal(pct(pmn)),pmn<1-1e-6?L.pensSub(Math.floor(o.t[o.pen.indexOf(pmn)]+1e-9),pct(Math.max(...o.E),1)):L.pensOk(pct(Math.max(...o.E),1))),
-    !ON.exp?tile(L.exp,T.off,L.expOff):gain?tile(L.expGain,spct(-xn,1),L.expSub(Math.floor(o.t[in_]),pct(-xn*p.eshare,1))):tile(L.exp,pct(Math.max(0,xm),1),L.expSub(Math.floor(o.t[ix]),pct(Math.max(0,xm)*p.eshare,1))),
-    !ON.cons?tile(L.gap,T.off,L.gapOff):tile(L.gap,L.ofGdp(pct(gmx,1)),L.gapSub(Math.floor(o.t[o.G.indexOf(gmx)]),pct(Math.max(...o.Yl),1))),
-    B?tile(L.lshare,L.ofGdp(pct(o.ls[n-1])),L.lshareSub(pct(o.ls[0]),spct(o.om[n-1]-1))):!ON.wage?tile(L.wage,T.off,L.wageOff):tile(L.wage,'−'+pct(1-o.om[n-1],1),L.wageSub(pct(p.prem/(1+p.prem),1))),
-    B||ON.innov?tile(L.think,L.thinkVal(mult(o.M[n-1])),L.thinkSub(nf(1).format(Math.log2(o.M[n-1])))):tile(L.think,T.off,L.thinkOff),
-    B?tile(L.grow,pct(grm,1),L.growSub(Math.floor(o.t[gr.indexOf(grm)]+1e-9))):ON.innov?tile(L.inn,L.ofGdp(pct(o.In[n-1],1)),L.innSub(pct(o.Nx[n-1],1),pct(o.IJ[n-1],1))):tile(L.inn,T.off,L.innOff),
-    ON.nat?tile(L.out,L.outVal(pct(o.fo[n-1])),L.outSub(pct(o.fo[0]),pct(o.Ks[n-1]))):tile(L.out,T.off,L.outOff(pct(o.fo[0]))),
-    ON.inv?tile(L.mach,L.ofGdp(pct(o.Mc[n-1],1)),L.machSub(pct(o.Mi[n-1],1),small(o.cc[n-1]),small(o.cr[n-1]))):tile(L.mach,T.off,L.machOff),
-    ON.capx&&ON.inv?tile(L.capx,L.ofGdp(pct(Math.max(...o.Ic.map((v,i)=>v+o.Ir[i])),1)),L.capxSub(pct(o.Ic[n-1],1),pct(o.Ir[n-1],1),pct(o.Ks[n-1]))):tile(L.capx,T.off,ON.inv?L.capxOff:L.capxNoCost),
-    ON.sat?tile(L.sat,L.satVal(nf(2).format(o.cg[n-1])),L.satSub(nf(2).format(o.cw[n-1]),pct(o.lz[n-1]),pct(o.xu[n-1],1))):tile(L.sat,T.off,L.satOff(pct(o.xu[n-1],1))),
-    tile(L.gdp,L.gdpVal(pct(o.Y[n-1]-1)),L.gdpSub(pct(o.Yt[n-1]-1))),
-    tile(L.ni,L.gdpVal(pct(o.NI[n-1]-1)),L.niSub(pct(pom,1),Math.floor(o.t[o.Po.indexOf(pom)]+1e-9))));
+    tile('half',L.half,yr(i50),L.halfSub(pct(Fe))),
+    tile('cog',L.cog,pct(o.U[n-1]),L.cogSub(yr(i90))),
+    ON.rob?tile('phys',L.phys,pct(o.Ur[n-1]),L.physSub(pct(o.Fr[n-1]))):tile('phys',L.phys,T.off,L.physOff),
+    ON.ppl?tile('ppl',L.ppl,pct(o.Uh[n-1]),L.pplSub(pct(p.hsh),pct(p.hacc))):tile('ppl',L.ppl,T.off,L.pplOff),
+    tile('brake',L.brake,T.brakes[top[0]],L.brakeSub(nf(0).format(top[1]/10),nf(0).format(lim/10))),
+    tile('unemp',L.unemp,pct(am,1),L.unempSub(Math.floor(o.t[ia]),pct(o.A[n-1],1))),
+    B?tile('wcog',L.wcog,spct(o.wc[n-1]-1),L.wSub(pct(ucm,1),Math.floor(o.t[o.uc.indexOf(ucm)]+1e-9))):ON.newwork?tile('nw',L.nw,L.nwVal(pct(o.NJ[n-1],1)),L.nwSub(pct(njm,1),Math.floor(o.t[o.NJ.indexOf(njm)]+1e-9))):tile('nw',L.nw,T.off,L.nwOff),
+    B?tile('wphys',L.wphys,spct(o.wp[n-1]-1),L.wSub(pct(upm,1),Math.floor(o.t[o.up.indexOf(upm)]+1e-9))):!ON.hours?tile('hours',L.hours,T.off,L.hoursOff):tile('hours',L.hours,spct(-o.h[n-1]),o.h[n-1]>0?L.hoursSub(pct(o.Hj[n-1],1),pct(o.h[n-1]*(1-p.hcomp),1)):L.hoursNone),
+    ON.fund?tile('fund',L.fund,L.ofGdp(pct(o.S[n-1])),L.fundSub(pct(o.P[n-1],1))):tile('fund',L.fund,T.off,L.fundOff),
+    tile('debt',L.debt,L.ofGdp((o.Dt[n-1]<-.005?'−':'')+pct(Math.abs(o.Dt[n-1]))),L.debtSub(pct(o.Dt[0]),pct(o.Dn[n-1]))),
+    !ON.div?tile('div',L.div,T.off,L.divOff):tile('div',L.div,L.ofGdp(pct(o.Div[n-1],1)),idv<0?L.divNone:L.divSub(Math.floor(o.t[idv]+1e-9))),
+    ON.levy?tile('levy',L.levy,L.ofGdp(pct(o.Lv[n-1],1)),L.levySub(pct(p.lrate,p.lrate*1000%10?1:0))):tile('levy',L.levy,T.off,L.levyOff),
+    tile('repl',L.repl,pct(qm),qm<p.q-1e-6?L.replCut(pct(p.q)):ON.limit?L.replOk:L.replOff),
+    !ON.pens?tile('pens',L.pens,T.off,L.pensOff):tile('pens',L.pens,L.pensVal(pct(pmn)),pmn<1-1e-6?L.pensSub(Math.floor(o.t[o.pen.indexOf(pmn)]+1e-9),pct(Math.max(...o.E),1)):L.pensOk(pct(Math.max(...o.E),1))),
+    !ON.exp?tile('exp',L.exp,T.off,L.expOff):gain?tile('expGain',L.expGain,spct(-xn,1),L.expSub(Math.floor(o.t[in_]),pct(-xn*p.eshare,1))):tile('exp',L.exp,pct(Math.max(0,xm),1),L.expSub(Math.floor(o.t[ix]),pct(Math.max(0,xm)*p.eshare,1))),
+    !ON.cons?tile('gap',L.gap,T.off,L.gapOff):tile('gap',L.gap,L.ofGdp(pct(gmx,1)),L.gapSub(Math.floor(o.t[o.G.indexOf(gmx)]),pct(Math.max(...o.Yl),1))),
+    B?tile('lshare',L.lshare,L.ofGdp(pct(o.ls[n-1])),L.lshareSub(pct(o.ls[0]),spct(o.om[n-1]-1))):!ON.wage?tile('wage',L.wage,T.off,L.wageOff):tile('wage',L.wage,'−'+pct(1-o.om[n-1],1),L.wageSub(pct(p.prem/(1+p.prem),1))),
+    B||ON.innov?tile('think',L.think,L.thinkVal(mult(o.M[n-1])),L.thinkSub(nf(1).format(Math.log2(o.M[n-1])))):tile('think',L.think,T.off,L.thinkOff),
+    B?tile('grow',L.grow,pct(grm,1),L.growSub(Math.floor(o.t[gr.indexOf(grm)]+1e-9))):ON.innov?tile('inn',L.inn,L.ofGdp(pct(o.In[n-1],1)),L.innSub(pct(o.Nx[n-1],1),pct(o.IJ[n-1],1))):tile('inn',L.inn,T.off,L.innOff),
+    ON.nat?tile('out',L.out,L.outVal(pct(o.fo[n-1])),L.outSub(pct(o.fo[0]),pct(o.Ks[n-1]))):tile('out',L.out,T.off,L.outOff(pct(o.fo[0]))),
+    ON.inv?tile('mach',L.mach,L.ofGdp(pct(o.Mc[n-1],1)),L.machSub(pct(o.Mi[n-1],1),small(o.cc[n-1]),small(o.cr[n-1]))):tile('mach',L.mach,T.off,L.machOff),
+    ON.capx&&ON.inv?tile('capx',L.capx,L.ofGdp(pct(Math.max(...o.Ic.map((v,i)=>v+o.Ir[i])),1)),L.capxSub(pct(o.Ic[n-1],1),pct(o.Ir[n-1],1),pct(o.Ks[n-1]))):tile('capx',L.capx,T.off,ON.inv?L.capxOff:L.capxNoCost),
+    ON.sat?tile('sat',L.sat,L.satVal(nf(2).format(o.cg[n-1])),L.satSub(nf(2).format(o.cw[n-1]),pct(o.lz[n-1]),pct(o.xu[n-1],1))):tile('sat',L.sat,T.off,L.satOff(pct(o.xu[n-1],1))),
+    tile('gdp',L.gdp,L.gdpVal(pct(o.Y[n-1]-1)),L.gdpSub(pct(o.Yt[n-1]-1))),
+    tile('ni',L.ni,L.gdpVal(pct(o.NI[n-1]-1)),L.niSub(pct(pom,1),Math.floor(o.t[o.Po.indexOf(pom)]+1e-9))));
   if(CV){const pvm=Math.max(...o.pov),fm=Math.max(...o.fte);$('tiles').append(
-    tile(L.ca,L.ofGdp(spct(o.CA[n-1],1)),L.caSub(mpct(o.NFA[n-1]),mpct(o.NFA[0]))),
-    tile(L.price,spct(o.pr[n-1]-1),L.priceSub(mpct(o.rr[n-1],1),pct(o.Wh[n-1]))),
-    tile(L.pov,pct(pvm),L.povSub(Math.floor(o.t[o.pov.indexOf(pvm)]+1e-9),pct(o.pov[0]),pct(o.pov[n-1]))),
-    tile(L.fte,pct(fm),L.fteSub(Math.floor(o.t[o.fte.indexOf(fm)]+1e-9),pct(o.h[n-1]),pct(o.rt[n-1],1))));}
+    tile('ca',L.ca,L.ofGdp(spct(o.CA[n-1],1)),L.caSub(mpct(o.NFA[n-1]),mpct(o.NFA[0]))),
+    tile('price',L.price,spct(o.pr[n-1]-1),L.priceSub(mpct(o.rr[n-1],1),pct(o.Wh[n-1]))),
+    tile('pov',L.pov,pct(pvm),L.povSub(Math.floor(o.t[o.pov.indexOf(pvm)]+1e-9),pct(o.pov[0]),pct(o.pov[n-1]))),
+    tile('fte',L.fte,pct(fm),L.fteSub(Math.floor(o.t[o.fte.indexOf(fm)]+1e-9),pct(o.h[n-1]),pct(o.rt[n-1],1))));}
   // show or hide sections first: a chart takes its width from the visible page
   $('c10').closest('section').hidden=!B;$('c11').closest('section').hidden=!CV;$('c12').closest('section').hidden=!CV;$('cR').closest('section').hidden=!ON.rob;$('c7').closest('section').hidden=!ON.exp;$('c9').closest('section').hidden=!ON.cons;
   const s1=[{name:S.F,color:'var(--s2)',v:o.F},{name:S.C,color:'var(--s3)',v:o.C},{name:S.U,color:'var(--s1)',v:o.U,area:true,end:true}];

@@ -51,6 +51,20 @@ for (const lang of ['de', 'en']) {
     assert.equal(new Set(Object.values(T.ctl).map((c) => c[0])).size >= ids.length - 2, true, 'labels are distinct');
   });
 
+  test(`${lang}: every result box has an explanation: all key figures and all charts`, () => {
+    const app = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'js', 'app.js'), 'utf8');
+    const keys = [...new Set([...app.matchAll(/tile\('(\w+)',L\.(\w+),/g)].map((m) => { assert.equal(m[1], m[2]); return m[1]; }))];
+    assert.ok(keys.length >= 34, 'key figures found in js/app.js: ' + keys.length);
+    assert.ok(!/tile\(L\./.test(app), 'every key figure is created with its key');
+    for (const k of [...keys, ...Object.keys(T.sections)]) {
+      assert.ok(typeof T.info[k] === 'string' && T.info[k].length > 60 && /[.“”]$/.test(T.info[k]), k);
+      assert.ok(T.tiles[k] || T.sections[k], k);
+    }
+    assert.equal(Object.keys(T.info).length, keys.length + 12, 'no explanation without a box');
+    for (const k of Object.keys(T.infoC)) assert.ok(T.info[k] && T.infoC[k] !== T.info[k] && T.infoC[k].length > 60, k);
+    assert.ok(!/undefined|NaN/.test(Object.values(T.info).join(' ')));
+  });
+
   test(`${lang}: brakes, table columns and chart sections are complete`, () => {
     for (const b of ['cost', 'levy', 'compute', 'politics', 'demand', 'immature', 'sectors', 'none']) assert.ok(T.brakes[b], b);
     assert.equal(T.cols.length, 39);

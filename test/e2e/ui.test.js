@@ -339,6 +339,41 @@ for (const lang of ['de', 'en']) {
   });
 }
 
+for (const v of [0, 1, 2]) {
+  test(`explanations: every result box of variant ${'ABC'[v]} has an (i) that opens and closes`, opts, async () => {
+    const { page, errors, close } = await open('de', {}, v);
+    const T = I18N.de, n = await page.locator('.tile').count();
+    assert.equal(await page.locator('.tile .info').count(), n);
+    assert.equal(await page.locator('section.card .info').count(), 12);
+    const before = await tiles(page);
+    const ids = await page.$$eval('.tile .info, section.card:not([hidden]) .info', (els) => els.map((e) => e.id));
+    assert.equal(new Set(ids).size, ids.length);
+    for (const id of ids) {
+      const key = id.slice(3), panel = page.locator('#rib_' + key), btn = page.locator('#' + id);
+      assert.equal(await panel.isHidden(), true, key);
+      assert.ok((await btn.getAttribute('aria-label')).startsWith('Erklärung: '), key);
+      await btn.click();
+      assert.equal(await btn.getAttribute('aria-expanded'), 'true');
+      assert.equal(await panel.innerText(), (v === 2 && T.infoC[key]) || T.info[key], key);
+      await btn.click();
+      assert.equal(await panel.isHidden(), true, key);
+    }
+    assert.deepEqual(await tiles(page), before, 'closed explanations leave the key figures as they were');
+    // an open explanation stays open when a control moves, and follows the language
+    await page.click('#ri_gdp'); await page.click('#ri_c5');
+    await setRange(page, 'trend', 2);
+    assert.equal(await page.locator('#rib_gdp').isVisible(), true);
+    assert.equal(await page.getAttribute('#ri_gdp', 'aria-expanded'), 'true');
+    await page.click('button[data-lang=en]');
+    assert.equal(await page.locator('#rib_gdp').innerText(), I18N.en.info.gdp);
+    assert.equal(await page.locator('#rib_c5').innerText(), I18N.en.info.c5);
+    assert.equal(await page.locator('#rib_c5').isVisible(), true);
+    assert.equal(await page.locator('section.card .info').count(), 12, 'no second button after a change of language');
+    assert.deepEqual(errors, []);
+    await close();
+  });
+}
+
 test('variants: the page starts in variant C, with its starting values and results', opts, async () => {
   const { page, errors, close } = await open('en', {}, 2);
   assert.equal(await page.getAttribute('#variant2', 'aria-pressed'), 'true');

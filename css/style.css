@@ -110,3 +110,9 @@ header .tag{color:var(--ink);font-size:17px;font-weight:500;margin-bottom:6px}
 .grp-i[hidden]{display:none}
 .grp-i p{margin:0}
 .tiles .tile:last-child:nth-child(4n+1){grid-column:1/-1}
+
+/* (i) of the result boxes: the letter comes from CSS, so that the text of a tile stays label, value, note */
+.info.ib::before{content:'i'}
+.tile .th,.card .ch{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.tile .info.ib{width:18px;height:18px;font-size:11px;border-width:1px}
+.tile .grp-i{margin-top:6px;font-size:12px;padding:8px 10px}

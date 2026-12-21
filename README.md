@@ -10,7 +10,7 @@ An interactive model for the question: how fast does AI replace work, and what f
 
 ## Using it
 
-The page needs no server and no installation: open `index.html` in a browser. Every mechanism has a switch and can be opened to adjust it, so you can see what it does on its own. The ⓘ next to each mechanism explains what it does and why it is in the model. Every slider movement recalculates the whole model in the browser; no data is stored or sent anywhere. The language follows the browser and can be changed at the top right (`index.html#en`, `index.html#de`).
+The page needs no server and no installation: open `index.html` in a browser. Every mechanism has a switch and can be opened to adjust it, so you can see what it does on its own. The ⓘ next to each mechanism explains what it does and why it is in the model; the ⓘ in each key figure and chart explains what is shown there and how to read it. Every slider movement recalculates the whole model in the browser; no data is stored or sent anywhere. The language follows the browser and can be changed at the top right (`index.html#en`, `index.html#de`).
 
 Two buttons under “Optimised policy” set the levers that politics can decide (regulation, working hours, taxes, levy, wage replacement, data centres, sovereign wealth fund) to the values that give the highest national income in 2050, or the lowest peak of additional unemployment. All starting values stay as they are, and wage replacement is never searched below today’s level. `node tools/optimize.js` reproduces both sets. They are optima of this model, not recommendations: the model contains neither risk nor the limits of what can be financed on the market.
 
